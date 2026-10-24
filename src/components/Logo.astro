@@ -1,0 +1,13 @@
+---
+import Mark from './Mark.astro';
+interface Props {
+  href: string;
+  label: string;
+}
+const { href, label } = Astro.props;
+---
+
+<a href={href} class="logo inline-flex min-h-11 items-center gap-2.5" aria-label={label} data-title="Kurogan">
+  <Mark class="size-7 shrink-0" />
+  <span class="text-[1.05rem] font-extrabold tracking-[0.08em] [font-stretch:125%]">KUROGAN</span>
+</a>

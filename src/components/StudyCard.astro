@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'studies'>;
+  href: string;
+}
+const { lang, entry, href } = Astro.props;
+const s = t(lang).studies;
+const e = entry.data;
+---
+
+<a href={href} class="row study-card grid content-start gap-4 pb-6 pt-6" data-title={e.title}>
+  <span class="row__tick" aria-hidden="true"></span>
+  <span class="row__slide"><span class="grid gap-4">
+    <span class="text-xs text-muted">{e.client ?? s.anonymous}, {e.industry}</span>
+    <span class="stamp block text-xl leading-none text-ink">{e.result.value}</span>
+    <span class="text-ui text-muted">{e.result.label}</span>
+    <span class="text-m font-semibold">{e.title}</span>
+    {e.draft && <span class="ph w-fit"><span class="ph__tag">Draft</span>{t(lang).ui.placeholder}</span>}
+  </span></span>
+</a>

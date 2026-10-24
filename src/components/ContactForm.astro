@@ -1,0 +1,62 @@
+---
+import { site } from '../data/site';
+import { t, type Lang } from '../i18n';
+import Placeholder from './Placeholder.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = t(lang).contact;
+const connected = Boolean(site.contactEndpoint);
+---
+
+<form
+  class="grid gap-8"
+  method="post"
+  action={site.contactEndpoint ?? undefined}
+  data-contact
+  data-connected={String(connected)}
+  data-msg-sending={c.sending}
+  data-msg-sent={c.sent}
+  data-msg-failed={c.failed}
+  data-msg-not-connected={c.notConnected}
+>
+  <input type="hidden" name="lang" value={lang} />
+  <div class="field">
+    <label for={`problem-${lang}`} class="label text-muted">{c.problem}</label>
+    <textarea id={`problem-${lang}`} name="problem" required maxlength="2000" rows="3" placeholder={c.problemHint}></textarea>
+  </div>
+  <div class="grid gap-8 md:grid-cols-2 md:gap-x-[var(--spacing-gutter)]">
+    <div class="field">
+      <label for={`email-${lang}`} class="label text-muted">{c.email}</label>
+      <input id={`email-${lang}`} name="email" type="email" required maxlength="200" autocomplete="email" />
+    </div>
+    <div class="field">
+      <label for={`name-${lang}`} class="label text-muted">{c.name}</label>
+      <input id={`name-${lang}`} name="name" type="text" maxlength="200" autocomplete="organization" />
+    </div>
+  </div>
+  <div class="hp" aria-hidden="true">
+    <label for={`website-${lang}`}>Website</label>
+    <input id={`website-${lang}`} name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+    <button type="submit" class="btn btn--primary" data-fill>
+      <span class="btn__fill" aria-hidden="true"></span>{c.submit}<span class="btn__arrow" aria-hidden="true">→</span>
+    </button>
+    <p class="text-xs text-muted">{c.privacyNote}</p>
+  </div>
+  {!connected && <p class="text-ui"><Placeholder label={c.notConnected} /></p>}
+  <p class="text-ui font-semibold" role="status" data-status></p>
+</form>
+
+<style>
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+</style>
