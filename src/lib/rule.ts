@@ -2,7 +2,9 @@ export type Lang = 'sk' | 'en';
 
 const SPAN = 14 * 24 * 60;
 
-export const rulePosition = (minutes: number) => Math.log(Math.max(1, minutes)) / Math.log(SPAN);
+const K = 10;
+
+export const rulePosition = (minutes: number) => Math.log1p(Math.max(0, minutes) / K) / Math.log1p(SPAN / K);
 
 export function responseDeadline(now: Date) {
   const at = new Date(now.getTime() + 30 * 60_000);

@@ -7,7 +7,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const r = t(lang).rule;
-const minor = [2, 5, 10, 15, 120, 480, 720, 4320, 7200];
+const minor = [5, 10, 15, 120, 480, 720, 4320, 7200];
 const pos = (m: number) => rulePosition(m).toFixed(4);
 const first = r.promises[0];
 ---

@@ -531,7 +531,6 @@ a.row:focus-visible .row__slide {
 
 /* The steel rule (hero signature): labels above the line, graduations hang below, stamps in two rows */
 .rule {
-  --sel: 0.343;
   position: relative;
 }
 .rule__track {
@@ -604,7 +603,7 @@ a.row:focus-visible .row__slide {
 }
 .rule__marks {
   position: relative;
-  height: 12.5rem;
+  height: 7rem;
 }
 .mark {
   --drop: 1.4rem;
@@ -622,9 +621,6 @@ a.row:focus-visible .row__slide {
   translate: -1px 0;
   cursor: pointer;
   transition: border-color 0.25s;
-}
-.mark:nth-child(even) {
-  --drop: 6.6rem;
 }
 .mark {
   pointer-events: none;
@@ -667,7 +663,7 @@ a.row:focus-visible .row__slide {
   .mark:hover .mark__value {
     translate: 0.4rem 0;
   }
-  .mark:last-child:hover .mark__value {
+  .mark:nth-child(n + 3):hover .mark__value {
     translate: -0.4rem 0;
   }
 }
@@ -686,7 +682,7 @@ a.row:focus-visible .row__slide {
   scale: 1 0;
   transition: scale 0.4s var(--ease-strike);
 }
-.mark:last-child::before {
+.mark:nth-child(n + 3)::before {
   left: auto;
   right: -2px;
 }
@@ -707,23 +703,22 @@ a.row:focus-visible .row__slide {
 .mark[aria-pressed='true'] .mark__label {
   color: var(--ink);
 }
-.mark:last-child {
-  left: auto;
-  right: 0;
-  translate: 1px 0;
+/* Marks past the middle hang their text to the left of their tick so the row never collides. */
+.mark:nth-child(n + 3) {
+  translate: calc(-100% + 1px) 0;
   border-left: 0;
   border-right: 2px solid var(--ink);
   padding: var(--drop) 0.75rem 0.25rem 0.25rem;
   justify-items: end;
   text-align: right;
 }
-.mark:last-child[aria-pressed='true'] {
+.mark:nth-child(n + 3)[aria-pressed='true'] {
   border-color: var(--color-zerava);
 }
 .rule__caption {
   min-height: 3em;
 }
-@media (max-width: 1023px) {
+@media (max-width: 1279px) {
   .rule {
     display: grid;
     grid-template-columns: 5.25rem minmax(0, 1fr);
@@ -777,8 +772,7 @@ a.row:focus-visible .row__slide {
     height: calc(var(--len) + 6rem);
   }
   .mark,
-  .mark:nth-child(even),
-  .mark:last-child {
+  .mark:nth-child(n + 3) {
     top: calc(var(--pos) * var(--len));
     left: 0;
     right: 0;
@@ -790,8 +784,12 @@ a.row:focus-visible .row__slide {
     justify-items: start;
     text-align: left;
   }
+  .mark:nth-child(n + 3)::before {
+    left: -2px;
+    right: auto;
+  }
   .mark[aria-pressed='true'],
-  .mark:last-child[aria-pressed='true'] {
+  .mark:nth-child(n + 3)[aria-pressed='true'] {
     border-color: var(--color-zerava);
   }
   .mark__label {

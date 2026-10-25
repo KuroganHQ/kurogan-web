@@ -4,12 +4,15 @@ import { isPublished, showReferences } from './publish';
 
 describe('rulePosition', () => {
   it('maps now to the start and 2 weeks to the end of the rule', () => {
-    expect(rulePosition(1)).toBe(0);
+    expect(rulePosition(0)).toBe(0);
     expect(rulePosition(14 * 24 * 60)).toBe(1);
   });
-  it('places marks by their real duration on a log scale', () => {
-    expect(rulePosition(30)).toBeCloseTo(0.343, 2);
-    expect(rulePosition(2 * 24 * 60)).toBeCloseTo(0.804, 2);
+  it('spreads the four promises across the rule by their real duration', () => {
+    const marks = [30, 240, 2880, 20160].map(rulePosition);
+    expect(marks[0]).toBeCloseTo(0.182, 2);
+    expect(marks[2]).toBeCloseTo(0.745, 2);
+    const gaps = marks.map((m, i) => m - (marks[i - 1] ?? 0));
+    expect(Math.min(...gaps)).toBeGreaterThan(0.15);
   });
 });
 

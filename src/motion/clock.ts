@@ -68,7 +68,7 @@ export const startClock = () =>
         .from(rule.querySelectorAll('.rule__now'), { autoAlpha: 0, duration: 0.3 }, 0.3);
       marks.forEach((m, i) => {
         const at = 0.35 + i * 0.16;
-        tl.from(m, { yPercent: -30, autoAlpha: 0, duration: 0.2, ease: ease.fall }, at);
+        tl.from(m, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.22, ease: ease.fall }, at);
       });
       intro.add(tl, 0.2);
     }
