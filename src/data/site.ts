@@ -11,7 +11,7 @@ export const site = {
   icDph: null as string | null,
   register: null as string | null, // "Obchodný register Mestského súdu …, oddiel Sro, vložka č. …"
   email: null as string | null,
-  calLink: null as string | null, // Cal.com booking URL for the 30 min call
+  calLink: 'https://cal.com/matej-cerny-3qdxg3/30min',
   contactEndpoint: null as string | null, // Cloudflare Worker URL that receives the contact form
   cfBeaconToken: null as string | null, // Cloudflare Web Analytics token (cookieless)
   socials: [
