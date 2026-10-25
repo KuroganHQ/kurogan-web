@@ -100,7 +100,7 @@ Radius 0 everywhere: forged, cut, square. Hairlines only where they are graduati
   - rows (pain points, services, studies, posts): a graduation tick grows from the left edge and the title
     slides 0.5 rem right (measured)
   - utility links: underline/colour only
-- page transition: the hammer face. An iron panel with a straw leading edge falls from the top
+- page transition: the hammer face. An iron panel with a žeravá leading edge falls from the top
   (`power4.in`, 0.45 s), carrying the destination title, then lifts off down (0.7 s).
 - idle: the hero rule's *now* mark is the real clock: the second hand sweeps the first graduation and the
   computed deadline updates every minute. Off screen it stops, under reduced motion it holds still (text
