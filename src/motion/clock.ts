@@ -67,10 +67,10 @@ export const startClock = () =>
         .from(rule.querySelectorAll('.rule__grad'), { autoAlpha: 0, duration: 0.4, stagger: 0.04 }, 0.2)
         .from(rule.querySelectorAll('.rule__now'), { autoAlpha: 0, duration: 0.3 }, 0.3);
       marks.forEach((m, i) => {
-        const at = 0.55 + i * 0.3;
+        const at = 0.35 + i * 0.16;
         tl.from(m, { yPercent: -30, autoAlpha: 0, duration: 0.2, ease: ease.fall }, at);
       });
-      intro.add(tl, 0.35);
+      intro.add(tl, 0.2);
     }
 
     return () => {

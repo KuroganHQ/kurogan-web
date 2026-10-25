@@ -22,7 +22,7 @@ const current = (href: string) => (!href.includes('#') && path.startsWith(href) 
     <nav aria-label={d.ui.navLabel} class="hidden lg:col-span-6 lg:flex lg:justify-center lg:gap-8">
       {
         d.nav.map((item) => (
-          <a href={item.href} class="draw label" aria-current={current(item.href)}>
+          <a href={item.href} class="draw nav-link label" aria-current={current(item.href)}>
             {item.label}
           </a>
         ))

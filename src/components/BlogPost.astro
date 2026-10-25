@@ -38,22 +38,31 @@ const ld = {
     <p slot="meta" class="label col-span-4 text-muted md:col-span-12">
       <a class="prose-link inline-block py-1" href={serviceHref(lang, p.service)}>{d.services.items[p.service].name}</a>
     </p>
-    <dl class="col-span-4 flex flex-wrap gap-x-8 gap-y-2 text-ui text-muted md:col-span-12">
-      <div class="flex gap-2"><dt>{b.published}</dt><dd><time datetime={p.pubDate.toISOString()}>{formatDate(lang, p.pubDate)}</time></dd></div>
-      {
-        p.updatedDate && (
-          <div class="flex gap-2">
-            <dt>{b.updated}</dt>
-            <dd><time datetime={p.updatedDate.toISOString()}>{formatDate(lang, p.updatedDate)}</time></dd>
-          </div>
-        )
-      }
-      <div><dd>{b.readingTime(readingTime(entry.body))}</dd></div>
-    </dl>
   </PageHead>
   <article data-tone="steel" class="py-20 md:py-28">
     <div class="grid-12">
-      <div class="prose col-span-4 md:col-span-8 md:col-start-3 lg:col-span-7 lg:col-start-4"><Content /></div>
+      <aside class="col-span-4 mb-12 self-start md:sticky md:top-28 md:col-span-3 md:mb-0">
+        <dl class="grid gap-4 text-ui">
+          <div>
+            <dt class="text-muted">{b.category}</dt>
+            <dd><a class="prose-link inline-block py-1" href={serviceHref(lang, p.service)}>{d.services.items[p.service].name}</a></dd>
+          </div>
+          <div>
+            <dt class="text-muted">{b.published}</dt>
+            <dd><time datetime={p.pubDate.toISOString()}>{formatDate(lang, p.pubDate)}</time></dd>
+          </div>
+          {
+            p.updatedDate && (
+              <div>
+                <dt class="text-muted">{b.updated}</dt>
+                <dd><time datetime={p.updatedDate.toISOString()}>{formatDate(lang, p.updatedDate)}</time></dd>
+              </div>
+            )
+          }
+        </dl>
+        <p class="mt-4 text-ui text-muted">{b.readingTime(readingTime(entry.body))}</p>
+      </aside>
+      <div class="prose col-span-4 md:col-span-8 md:col-start-5 lg:col-span-7 lg:col-start-5"><Content /></div>
     </div>
   </article>
   <section data-tone="iron" class="py-20 md:py-28">
