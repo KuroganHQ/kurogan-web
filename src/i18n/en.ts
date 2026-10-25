@@ -102,7 +102,10 @@ export const en: Dict = {
         'People retype data from one system into another.',
         'Hours every week, with typos someone has to hunt down later.',
       ],
-      ['The whole company runs on a spreadsheet you are afraid to touch.', ''],
+      [
+        'The whole company runs on a spreadsheet you are afraid to touch.',
+        'One person understands it. When they are on holiday, everyone waits.',
+      ],
       [
         'The quote for your new product says six months and six figures.',
         'And you still do not know if customers want it.',
@@ -200,10 +203,7 @@ export const en: Dict = {
       ],
       ['Your request goes straight to a developer.', 'You file it in Kumiba and it does not wait in somebody’s inbox.'],
       ['You talk directly to the person writing the code.', 'A question does not wait for the next status meeting.'],
-      [
-        'We use AI to write code, not as a slogan.',
-        'It makes us faster, and a person and tests still check every line.',
-      ],
+      ['We use AI to write code, not as a slogan.', 'It makes us faster.'],
       ['Automated tests and deployment.', 'A fix reaches production in minutes, not after the weekly release.'],
       [
         'Small steps.',
@@ -300,7 +300,6 @@ export const en: Dict = {
     register: 'Registered in',
     email: 'Email',
     privacy: 'Privacy',
-    name: 'Kurogan, from the Japanese kurogane (黒鉄): black metal, an old word for iron. Pronounced ku-ro-gan.',
     analytics: 'Analytics without cookies.',
     sitemapLabel: 'Pages',
     socialLabel: 'Profiles',

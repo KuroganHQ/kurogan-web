@@ -93,7 +93,10 @@ export const sk = {
       ['Neviete, na čom dodávateľ práve robí.', 'Stav sa dozviete, až keď sa spýtate. A faktúra príde aj tak.'],
       ['Nikto už nevie, ako starý systém funguje.', 'Každá zmena niečo rozbije, tak sa radšej nemení nič.'],
       ['Ľudia prepisujú dáta z jedného systému do druhého.', 'Hodiny týždenne, s preklepmi, ktoré potom niekto hľadá.'],
-      ['Celá firma stojí na Exceli, ktorého sa bojíte dotknúť.', ''],
+      [
+        'Celá firma stojí na Exceli, ktorého sa bojíte dotknúť.',
+        'Rozumie mu jeden človek. Keď je na dovolenke, čaká sa.',
+      ],
       ['Na nový produkt máte ponuku na pol roka a statisíce.', 'A ešte neviete, či ho zákazníci chcú.'],
       ['Vedenie chce AI, tím nevie, kde začať.', 'A nikto nechce posielať firemné dáta do neznáma.'],
       ['Neviete, či je váš systém bezpečný a kto k čomu má prístup.', 'NIS2 sa vás možno týka a nikto to nepreveril.'],
@@ -179,10 +182,7 @@ export const sk = {
       ],
       ['Požiadavka ide rovno k vývojárovi.', 'Zadáte ju v Kumibe a nečaká v niekoho e-maile.'],
       ['Hovoríte priamo s tým, kto píše kód.', 'Otázka nečaká na ďalší status meeting.'],
-      [
-        'AI používame na písanie kódu, nie ako slogan.',
-        'Vďaka tomu sme rýchlejší, a každý riadok aj tak kontroluje človek a testy.',
-      ],
+      ['AI používame na písanie kódu, nie ako slogan.', 'Vďaka tomu sme rýchlejší.'],
       ['Automatické testy a nasadzovanie.', 'Oprava ide do produkcie za minúty, nie po týždennom release.'],
       [
         'Malé kroky.',
@@ -273,7 +273,6 @@ export const sk = {
     register: 'Zápis',
     email: 'E-mail',
     privacy: 'Ochrana osobných údajov',
-    name: 'Kurogan, z japonského kurogane (黒鉄): čierny kov, staré slovo pre železo. Vyslovuje sa ku-ro-gan.',
     analytics: 'Analytika bez cookies.',
     sitemapLabel: 'Stránky',
     socialLabel: 'Profily',

@@ -298,6 +298,11 @@ html.menu-open .site-header {
   letter-spacing: 0.01em;
   transition: color 0.3s;
 }
+.btn--lg {
+  min-height: 3.75rem;
+  padding: 1em 1.6em;
+  font-size: 1.0625rem;
+}
 .btn__fill {
   position: absolute;
   inset: 0;
