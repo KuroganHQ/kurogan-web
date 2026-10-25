@@ -144,6 +144,7 @@ html[data-theme='dark'] {
   --flood-ink: var(--color-atrament);
   --flood-muted: var(--color-siva);
 }
+html[data-theme='dark'],
 html[data-theme='dark'] [data-tone='base'],
 html[data-theme='dark'] [data-tone='alt'],
 [data-tone='deep'] {
@@ -151,6 +152,7 @@ html[data-theme='dark'] [data-tone='alt'],
   --btn-fg: var(--color-atrament);
   --btn-fill: var(--color-podklad);
 }
+html[data-theme='dark'],
 html[data-theme='dark'] [data-tone='base'],
 html[data-theme='dark'] [data-tone='alt'] {
   --flood: var(--color-atrament);
