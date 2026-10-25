@@ -4,6 +4,8 @@ import overviewLight from '../assets/kumiba/overview-light.png';
 import overviewDark from '../assets/kumiba/overview-dark.png';
 import projectLight from '../assets/kumiba/project-light.png';
 import projectDark from '../assets/kumiba/project-dark.png';
+import reportsLight from '../assets/kumiba/reports-light.png';
+import reportsDark from '../assets/kumiba/reports-dark.png';
 
 interface Props {
   label: string;
@@ -14,6 +16,7 @@ const { label, views } = Astro.props;
 const shots = [
   { id: 'overview', light: overviewLight, dark: overviewDark },
   { id: 'project', light: projectLight, dark: projectDark },
+  { id: 'reports', light: reportsLight, dark: reportsDark },
 ];
 const sizes = '(min-width: 768px) 58vw, 100vw';
 const widths = [840, 1680, 2520];
@@ -110,7 +113,8 @@ const widths = [840, 1680, 2520];
   }
   .kumiba-views__tabs {
     display: flex;
-    gap: 2rem;
+    flex-wrap: wrap;
+    gap: 0 2rem;
     margin-top: 1rem;
   }
   .kumiba-views__tab {
