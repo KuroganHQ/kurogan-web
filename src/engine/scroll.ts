@@ -16,7 +16,8 @@ export function initScroll() {
     if (!lenis) addEventListener('scroll', nativeTick, { passive: true });
     return;
   }
-  lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1, touchMultiplier: 1.2, anchors: { offset: -72 } });
+  lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1, touchMultiplier: 1.2 });
+  document.addEventListener('click', onAnchorClick, true);
   lenis.on('scroll', (l: Lenis) => {
     state.y = l.scroll;
     state.velocity = l.velocity;
@@ -26,6 +27,19 @@ export function initScroll() {
   });
   gsap.ticker.add((time) => lenis?.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
+}
+
+function onAnchorClick(e: MouseEvent) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = (e.target as Element).closest<HTMLAnchorElement>('a[href*="#"]');
+  if (!a || a.target) return;
+  const url = new URL(a.href);
+  if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
+  const el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+  if (!el) return;
+  e.preventDefault();
+  history.replaceState(history.state, '', url.hash);
+  requestAnimationFrame(() => scrollToTarget(el));
 }
 
 function nativeTick() {
@@ -50,11 +64,14 @@ export function resetScroll() {
   state.velocity = 0;
 }
 export function jumpTo(el: HTMLElement) {
-  if (lenis) lenis.scrollTo(el, { immediate: true, force: true, offset: -72 });
+  if (lenis) {
+    lenis.resize();
+    lenis.scrollTo(el, { immediate: true, force: true });
+  }
   else el.scrollIntoView();
 }
 export function scrollToTarget(target: string | HTMLElement | number) {
-  if (lenis) lenis.scrollTo(target, { offset: -72, duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 4) });
+  if (lenis) lenis.scrollTo(target, { duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 4), force: true });
   else if (typeof target === 'number') scrollTo({ top: target });
   else (typeof target === 'string' ? document.querySelector(target) : target)?.scrollIntoView();
 }
