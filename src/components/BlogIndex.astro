@@ -17,7 +17,7 @@ const posts = await getPosts(lang);
 <Base lang={lang} title={b.title} description={b.description} alternates={{ sk: '/blog/', en: '/en/blog/' }}>
   <PageHead title={b.title} intro={b.intro}>
     <p class="col-span-4 md:col-span-12">
-      <a class="prose-link label" href={`${d.routes.blog}rss.xml`}>{b.rss}</a>
+      <a class="prose-link label inline-block py-1" href={`${d.routes.blog}rss.xml`}>{b.rss}</a>
     </p>
   </PageHead>
   <section data-tone="steel" class="py-20 md:py-28">

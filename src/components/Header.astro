@@ -31,7 +31,7 @@ const current = (href: string) => (!href.includes('#') && path.startsWith(href) 
     <div class="col-span-2 flex items-center justify-end gap-5 md:col-span-9 lg:col-span-3">
       <a
         href={alternates[other]}
-        class="draw label inline-flex min-h-11 items-center"
+        class="draw label inline-flex min-h-11 min-w-11 items-center justify-center"
         hreflang={other}
         lang={other}
         data-astro-reload>{d.ui.langSwitch.label}<span class="sr-only"> ({d.ui.langSwitch.aria})</span></a

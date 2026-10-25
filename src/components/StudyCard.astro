@@ -6,19 +6,27 @@ interface Props {
   lang: Lang;
   entry: CollectionEntry<'studies'>;
   href: string;
+  wide?: boolean;
 }
-const { lang, entry, href } = Astro.props;
+const { lang, entry, href, wide = false } = Astro.props;
 const s = t(lang).studies;
 const e = entry.data;
 ---
 
-<a href={href} class="row study-card grid content-start gap-4 pb-6 pt-6" data-title={e.title}>
+<a href={href} class="row block py-8" data-title={e.title}>
   <span class="row__tick" aria-hidden="true"></span>
-  <span class="row__slide"><span class="grid gap-4">
-    <span class="text-xs text-muted">{e.client ?? s.anonymous}, {e.industry}</span>
-    <span class="stamp block text-xl leading-none text-ink">{e.result.value}</span>
-    <span class="text-ui text-muted">{e.result.label}</span>
-    <span class="text-m font-semibold">{e.title}</span>
-    {e.draft && <span class="ph w-fit"><span class="ph__tag">Draft</span>{t(lang).ui.placeholder}</span>}
-  </span></span>
+  <span class="row__slide">
+    <span class:list={['grid gap-x-[var(--spacing-gutter)] gap-y-4', wide && 'md:grid-cols-8']}>
+      <span class:list={['grid content-start gap-2', wide && 'md:col-span-3']}>
+        <span class="stamp block text-xl leading-none">{e.result.value}</span>
+        <span class="text-ui text-muted">{e.result.label}</span>
+      </span>
+      <span class:list={['grid content-start gap-3', wide && 'md:col-span-5']}>
+        <span class="text-xs text-muted">{e.client ?? s.anonymous}, {e.industry}</span>
+        <span class="text-l font-bold [font-stretch:110%]">{e.title}</span>
+        <span class="label">{s.open} <span aria-hidden="true">→</span></span>
+        {e.draft && <span class="ph w-fit"><span class="ph__tag">Draft</span>{t(lang).ui.placeholder}</span>}
+      </span>
+    </span>
+  </span>
 </a>

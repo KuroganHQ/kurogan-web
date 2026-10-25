@@ -19,7 +19,7 @@ export const startClock = () =>
     const applies = rule.querySelector<HTMLElement>('[data-applies]');
     const cond = rule.querySelector<HTMLElement>('[data-cond]');
 
-        let lastSec = -1;
+    let lastSec = -1;
     let lastMin = -1;
     const tick = () => {
       const d = new Date();
@@ -68,12 +68,7 @@ export const startClock = () =>
         .from(rule.querySelectorAll('.rule__now'), { autoAlpha: 0, duration: 0.3 }, 0.3);
       marks.forEach((m, i) => {
         const at = 0.55 + i * 0.3;
-        tl.from(m, { yPercent: -30, autoAlpha: 0, duration: 0.2, ease: ease.fall }, at).fromTo(
-          rule.querySelector('.rule__track'),
-          { y: 3 },
-          { y: 0, duration: 0.3, ease: ease.land },
-          at + 0.2,
-        );
+        tl.from(m, { yPercent: -30, autoAlpha: 0, duration: 0.2, ease: ease.fall }, at);
       });
       intro.add(tl, 0.35);
     }

@@ -67,7 +67,7 @@ const articleLd = {
           <div><dt class="text-muted">{s.industry}</dt><dd>{e.industry}</dd></div>
           <div>
             <dt class="text-muted">{s.service}</dt>
-            <dd><a class="prose-link" href={serviceHref(lang, e.service)}>{d.services.items[e.service].name}</a></dd>
+            <dd><a class="prose-link inline-block py-1" href={serviceHref(lang, e.service)}>{d.services.items[e.service].name}</a></dd>
           </div>
           <div><dt class="text-muted">{s.tech}</dt><dd>{e.technologies.join(', ')}</dd></div>
           <div><dt class="text-muted">{s.published}</dt><dd><time datetime={e.date.toISOString()}>{formatDate(lang, e.date)}</time></dd></div>

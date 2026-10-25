@@ -26,10 +26,10 @@ const groups = services.map((key) => ({ key, items: studies.filter((e) => e.data
           {groups.map((g) => (
             <div id={g.key} class="col-span-4 grid scroll-mt-24 gap-6 md:col-span-12 md:grid-cols-12 md:gap-x-[var(--spacing-gutter)]">
               <h2 class="text-l font-bold [font-stretch:110%] md:col-span-4">{d.services.items[g.key].name}</h2>
-              <ul class="grid gap-[var(--spacing-gutter)] md:col-span-8 md:grid-cols-2">
+              <ul class="md:col-span-8">
                 {g.items.map((e) => (
                   <li>
-                    <StudyCard lang={lang} entry={e} href={studyHref(lang, e.id)} />
+                    <StudyCard lang={lang} entry={e} href={studyHref(lang, e.id)} wide />
                   </li>
                 ))}
               </ul>
