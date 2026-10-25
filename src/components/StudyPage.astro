@@ -1,0 +1,126 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { site } from '../data/site';
+import { contactHref, serviceHref, t, type Lang } from '../i18n';
+import { formatDate, getStudies, studyAlternates, studyHref } from '../lib/content';
+import Base from '../layouts/Base.astro';
+import Button from './Button.astro';
+import PageHead from './PageHead.astro';
+
+interface Props {
+  entry: CollectionEntry<'studies'>;
+}
+const { entry } = Astro.props;
+const e = entry.data;
+const lang = e.lang as Lang;
+const d = t(lang);
+const s = d.studies;
+const { Content } = await render(entry);
+const all = await getStudies(lang);
+const next = all.length > 1 ? all[(all.findIndex((x) => x.id === entry.id) + 1) % all.length] : null;
+const alternates = await studyAlternates(entry);
+const href = studyHref(lang, entry.id);
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: e.title,
+  description: e.description,
+  datePublished: e.date.toISOString(),
+  inLanguage: lang,
+  mainEntityOfPage: new URL(href, site.url).href,
+  author: { '@id': `${site.url}/#org` },
+  publisher: { '@id': `${site.url}/#org` },
+};
+---
+
+<Base lang={lang} title={e.title} description={e.description} alternates={alternates} type="article" jsonLd={[articleLd]} noindex={e.draft}>
+  <PageHead title={e.title} draft={e.draft || !e.consent} draftText={d.ui.draftBanner}>
+    <p slot="meta" class="label col-span-4 text-muted md:col-span-12">
+      {e.client ?? s.anonymous}, {e.industry}
+    </p>
+    <div class="col-span-4 mt-6 grid gap-2 md:col-span-6">
+      <p class="stamp text-mega leading-[0.85] text-hot-lg">{e.result.value}</p>
+      <p class="text-m">{e.result.label}</p>
+    </div>
+  </PageHead>
+
+  <section data-tone="base" class="pb-20">
+    <div class="grid-12">
+      <ol class="col-span-4 grid gap-y-6 border-l-2 border-ink md:col-span-12 md:auto-cols-fr md:grid-flow-col md:border-l-0 md:border-t-2" aria-label={s.timeline}>
+        {
+          e.timeline.map((step) => (
+            <li class="relative grid gap-1 pl-3 pr-4 before:absolute before:left-0 before:top-[0.6em] before:h-[2px] before:w-3 before:bg-ink md:pl-0 md:pt-5 md:before:top-[-2px] md:before:h-4 md:before:w-[2px]">
+              <span class="stamp pl-3 text-m">{step.duration}</span>
+              <span class="pl-3 text-ui text-muted">{step.label}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <article data-tone="alt" class="py-20 md:py-28">
+    <div class="grid-12 gap-y-12">
+      <aside class="col-span-4 self-start md:sticky md:top-28 md:col-span-4">
+        <dl class="grid gap-4 text-ui">
+          <div><dt class="text-muted">{s.client}</dt><dd>{e.client ?? s.anonymous}</dd></div>
+          <div><dt class="text-muted">{s.industry}</dt><dd>{e.industry}</dd></div>
+          <div>
+            <dt class="text-muted">{s.service}</dt>
+            <dd><a class="prose-link inline-block py-1" href={serviceHref(lang, e.service)}>{d.services.items[e.service].name}</a></dd>
+          </div>
+          <div><dt class="text-muted">{s.tech}</dt><dd>{e.technologies.join(', ')}</dd></div>
+          <div><dt class="text-muted">{s.published}</dt><dd><time datetime={e.date.toISOString()}>{formatDate(lang, e.date)}</time></dd></div>
+        </dl>
+      </aside>
+      <div class="col-span-4 grid gap-12 md:col-span-8 md:col-start-5">
+        <section class="grid gap-3">
+          <h2 class="text-l font-bold [font-stretch:110%]">{s.problem}</h2>
+          <p class="max-w-[40rem] text-m">{e.problem}</p>
+        </section>
+        <section class="grid gap-3">
+          <h2 class="text-l font-bold [font-stretch:110%]">{s.whatWeDid}</h2>
+          <p class="max-w-[40rem] text-m">{e.whatWeDid}</p>
+        </section>
+        <div class="prose"><Content /></div>
+        {
+          e.quote && (
+            <figure class="grid gap-4 border-t-2 border-ink pt-6">
+              <blockquote class="max-w-[32ch] text-l font-bold [font-stretch:110%]">„{e.quote.text}“</blockquote>
+              <figcaption class="text-ui text-muted">
+                {e.quote.author}
+                {e.quote.role && `, ${e.quote.role}`}
+              </figcaption>
+            </figure>
+          )
+        }
+        <section class="grid gap-3 border-t border-line pt-8">
+          <h2 class="text-l font-bold [font-stretch:110%]">{s.result}</h2>
+          <p class="stamp text-xl">{e.result.value}</p>
+          <p class="text-m">{e.result.label}</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <section data-tone="deep" class="py-20 md:py-28">
+    <div class="grid-12 items-end gap-y-10">
+      <div class="col-span-4 grid gap-6 md:col-span-6">
+        <h2 class="display text-xl">{d.blog.endTitle}</h2>
+        <p class="max-w-[36rem] text-m">{d.blog.endText}</p>
+        <div><Button href={contactHref(lang)}>{d.ui.cta}</Button></div>
+      </div>
+      {
+        next && next.id !== entry.id && (
+          <a href={studyHref(lang, next.id)} class="row col-span-4 grid gap-2 pt-6 md:col-span-5 md:col-start-8" data-title={next.data.title}>
+            <span class="row__tick" aria-hidden="true" />
+            <span class="row__slide"><span class="grid gap-2">
+              <span class="label text-muted">{s.next}</span>
+              <span class="text-m font-semibold">{next.data.title}</span>
+            </span></span>
+          </a>
+        )
+      }
+    </div>
+  </section>
+</Base>

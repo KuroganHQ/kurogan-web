@@ -1,0 +1,12 @@
+---
+import StudyPage from '../../components/StudyPage.astro';
+import { getStudies, slugOf } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const studies = await getStudies('sk');
+  return studies.map((entry) => ({ params: { slug: slugOf(entry.id) }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+
+<StudyPage entry={entry} />

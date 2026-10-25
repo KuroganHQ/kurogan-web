@@ -1,0 +1,68 @@
+---
+import { t, type Lang } from '../i18n';
+import { rulePosition } from '../lib/rule';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const r = t(lang).rule;
+const minor = [5, 10, 15, 120, 480, 720, 4320, 7200];
+const pos = (m: number) => rulePosition(m).toFixed(4);
+const first = r.promises[0];
+---
+
+<div data-rule style={`--sel:${pos(first.minutes)}`}>
+<div class="rule" role="group" aria-label={r.label}>
+  <div class="rule__track" aria-hidden="true">
+    <div class="rule__line"></div>
+    {minor.map((m) => <span class="rule__grad" style={`--pos:${pos(m)}`}></span>)}
+    {
+      r.ticks.map((tick) => (
+        <>
+          <span class="rule__grad rule__grad--major" style={`--pos:${pos(tick.minutes)};--h:0.85rem`} />
+          <span class="rule__gradlabel" style={`--pos:${pos(tick.minutes)}`}>
+            {tick.label}
+          </span>
+        </>
+      ))
+    }
+    <span class="rule__now">
+      <span>{r.now}</span>
+      <span class="rule__clock"><span data-now>0:00</span>:<span class="rule__sec"><span data-sec>00</span></span></span>
+    </span>
+    <span class="rule__caret"></span>
+  </div>
+  <div class="rule__marks">
+    {
+      r.promises.map((p, i) => (
+        <button
+          type="button"
+          class="mark"
+          data-mark
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          data-mark-applies={p.appliesTo}
+          data-mark-cond={p.condition}
+          style={`--pos:${pos(p.minutes)}`}
+        >
+          <span class="mark__pre">{p.pre}</span>
+          <span class="mark__value stamp">
+            {p.value}
+            {p.tag && <span class="mark__tag"><span class="sr-only"> </span>{p.tag}</span>}
+          </span>
+          <span class="mark__label">{p.label}</span>
+        </button>
+      ))
+    }
+  </div>
+</div>
+<div class="mt-4 grid gap-2 md:grid-cols-12 md:gap-x-[var(--spacing-gutter)] text-ui">
+  <p class="rule__caption md:col-span-7" aria-live="polite">
+    <span class="text-muted">{r.appliesTo}:</span>{' '}<span data-applies>{first.appliesTo}</span>.{' '}<span data-cond>{first.condition}</span>
+  </p>
+  <div class="md:col-span-5 md:col-start-8 grid gap-1 text-muted">
+    <p class="xl:hidden" data-live data-template={r.live('{now}', '{deadline}')}>{r.liveStatic}</p>
+    <p>{r.foreign}</p>
+  </div>
+</div>
+</div>

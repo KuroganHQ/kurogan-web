@@ -1,0 +1,138 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: A;
+        src: url('../public/fonts/archivo-100_900-normal.woff2');
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+      }
+      @font-face {
+        font-family: A;
+        src: url('../public/fonts/archivo-100_900-normal-ext.woff2');
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+        unicode-range: U+0100-017F;
+      }
+      * {
+        margin: 0;
+        box-sizing: border-box;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        background: #f2f1ed;
+        color: #111213;
+        font-family: A;
+        padding: 56px 64px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .logo {
+        display: flex;
+        align-items: flex-end;
+        gap: 0.12em;
+        font-weight: 800;
+        font-stretch: 125%;
+        letter-spacing: 0.07em;
+        font-size: 34px;
+        line-height: 1;
+      }
+      .logo svg {
+        height: 1.04em;
+        width: auto;
+      }
+      .logo span {
+        line-height: 0.72;
+      }
+      h1 {
+        margin-top: 60px;
+        font-size: 112px;
+        line-height: 0.9;
+        letter-spacing: -0.045em;
+        font-weight: 800;
+        font-stretch: 112%;
+        margin-left: -5px;
+      }
+      .rule {
+        margin-top: auto;
+        position: relative;
+        height: 96px;
+        border-top: 3px solid #111213;
+      }
+      .m {
+        position: absolute;
+        top: 0;
+        border-left: 3px solid #111213;
+        padding: 14px 0 0 12px;
+        font-weight: 800;
+        font-stretch: 125%;
+        font-size: 30px;
+        white-space: nowrap;
+      }
+      .m small {
+        display: block;
+        font-size: 15px;
+        font-weight: 500;
+        font-stretch: 100%;
+        color: #55575b;
+        margin-top: 6px;
+      }
+      .m.on {
+        border-color: #e4572e;
+        color: #e4572e;
+      }
+      .m.last {
+        right: 0;
+        border-left: 0;
+        border-right: 3px solid #111213;
+        padding: 14px 12px 0 0;
+        text-align: right;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="logo">
+      <svg viewBox="0 0 44 48">
+        <g fill="#111213">
+          <rect width="12" height="48" />
+          <path d="M18 24 L36 0 H44 V6 L30.5 24 L44 42 V48 H36Z" />
+        </g>
+        <g fill="#f2f1ed">
+          <rect y="5" width="5.5" height="1.7" />
+          <rect y="10.5" width="3.2" height="1.7" />
+          <rect y="16" width="5.5" height="1.7" />
+          <rect y="31" width="3.2" height="1.7" />
+          <rect y="36.5" width="5.5" height="1.7" />
+          <rect y="42" width="3.2" height="1.7" />
+        </g>
+        <rect y="23.2" width="12" height="2" fill="#e4572e" />
+      </svg>
+      <span>UROGAN</span>
+    </div>
+    <h1 id="t">Chyba ráno,<br />oprava poobede.</h1>
+    <div class="rule">
+      <div class="m on" style="left: 0">30 min<small id="a">reakcia, nonstop</small></div>
+      <div class="m" style="left: 38%">pár hodín<small id="b">oprava kritickej chyby</small></div>
+      <div class="m" style="left: 66%">2 dni<small id="c">väčšina funkcií</small></div>
+      <div class="m last">2 týždne<small id="d">prvá verzia produktu</small></div>
+    </div>
+    <script>
+      if (location.search === '?en') {
+        document.documentElement.lang = 'en';
+        t.innerHTML = 'Broken in the morning.<br>Fixed by the afternoon.';
+        t.style.fontSize = '84px';
+        a.textContent = 'response, 24/7';
+        b.textContent = 'critical bug fix';
+        c.textContent = 'most features';
+        d.textContent = 'first product version';
+        document.querySelectorAll('.m')[1].firstChild.textContent = 'hours';
+        document.querySelectorAll('.m')[2].firstChild.textContent = '2 days';
+        document.querySelectorAll('.m')[3].firstChild.textContent = '2 weeks';
+      }
+    </script>
+  </body>
+</html>

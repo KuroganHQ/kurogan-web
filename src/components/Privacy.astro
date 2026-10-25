@@ -1,0 +1,48 @@
+---
+import { site } from '../data/site';
+import { t, type Lang } from '../i18n';
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import Placeholder from './Placeholder.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const sk = lang === 'sk';
+---
+
+<Base lang={lang} title={d.privacy.title} description={d.privacy.description} alternates={{ sk: '/ochrana-osobnych-udajov/', en: '/en/privacy/' }}>
+  <PageHead title={d.privacy.title} />
+  <article data-tone="alt" class="py-20 md:py-28">
+    <div class="grid-12">
+      <div class="prose col-span-4 md:col-span-8 md:col-start-3 lg:col-span-7 lg:col-start-4">
+        <p><Placeholder label={sk ? 'Úplné znenie zásad pripraví a skontroluje právnik pred spustením.' : 'The full policy is to be prepared and reviewed by a lawyer before launch.'} /></p>
+        <h2>{sk ? 'Prevádzkovateľ' : 'Controller'}</h2>
+        <p>
+          {site.legalName}, {d.footer.seat}: {site.seat ?? <Placeholder label={d.footer.seat} />}, {d.footer.ico}:
+          {site.ico ?? <Placeholder label={d.footer.ico} />}, {d.footer.email}: {site.email ?? <Placeholder label={d.footer.email} />}
+        </p>
+        <h2>{sk ? 'Kontaktný formulár' : 'Contact form'}</h2>
+        <p>
+          {
+            sk
+              ? 'Z formulára dostaneme popis problému, váš e-mail a nepovinne meno a firmu. Použijeme ich len na odpoveď na váš dopyt.'
+              : 'The form sends us the problem description, your email and, optionally, your name and company. We use them only to answer your enquiry.'
+          }
+        </p>
+        <h2>{sk ? 'Analytika' : 'Analytics'}</h2>
+        <p>
+          {
+            sk
+              ? 'Návštevnosť meriame cez Cloudflare Web Analytics, bez cookies a bez sledovania naprieč webmi. Preto web nemá cookie lištu.'
+              : 'We measure traffic with Cloudflare Web Analytics, without cookies and without cross-site tracking. That is why the site has no cookie banner.'
+          }
+        </p>
+        <h2>{sk ? 'Doba uchovávania a vaše práva' : 'Retention and your rights'}</h2>
+        <p><Placeholder label={sk ? 'Doba uchovávania, právny základ, práva dotknutej osoby' : 'Retention period, legal basis, data subject rights'} /></p>
+      </div>
+    </div>
+  </article>
+</Base>

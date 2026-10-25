@@ -1,43 +1,46 @@
-# Astro Starter Kit: Minimal
+# Kurogan web
+
+Landing page, case studies and blog for Kurogan (a brand of Cerny Systems s.r.o.). SK at `/`, EN at `/en/`.
+Design system and concept: [DESIGN.md](DESIGN.md).
+
+Stack: Astro 7 (static), Tailwind 4, TypeScript, MDX, GSAP + Lenis, Vite+ (`vp`) for tests, lint and format.
+
+## Commands
 
 ```sh
-pnpm create astro@latest -- --template minimal
+pnpm install
+pnpm dev                       # dev server
+pnpm build                     # production build into dist/ (drafts excluded)
+SHOW_DRAFTS=true pnpm build    # preview build: includes draft case studies and posts
+pnpm exec vp test run          # unit tests
+pnpm exec astro check          # typecheck
+node scripts/og.mjs            # re-render og.png, og-en.png and PNG favicons
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+`SITE_URL` overrides the production URL (`https://kurogan.sk`) for local QA or preview builds.
 
-## 🚀 Project Structure
+## Content
 
-Inside of your Astro project, you'll see the following folders and files:
+| What | Where |
+|---|---|
+| All page copy (SK / EN) | `src/i18n/sk.ts`, `src/i18n/en.ts` |
+| Company data, links, placeholders | `src/data/site.ts` (every `null` renders as a visible placeholder) |
+| Case studies | `src/content/studies/<sk|en>/<slug>.md` |
+| Blog posts | `src/content/blog/<sk|en>/<slug>.md` |
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+- A new case study or post is a new Markdown/MDX file. The schema is in `src/content.config.ts`.
+- The SK and EN versions of one entry share a `translationKey` (hreflang pairs).
+- A case study is published only with `consent: true` and `draft: false`.
+- The homepage "Referencie" section appears from 2 published case studies in that language.
+- Each service lists its case studies once one exists; blog categories are the same 8 services.
+- Files starting with `_` are ignored.
+
+## Deploy
+
+Cloudflare Pages project `kurogan-web` (account "MatCer - personal"), preview deployments only until the
+domains are bought:
+
+```sh
+SHOW_DRAFTS=true SITE_URL=https://preview.kurogan-web.pages.dev pnpm build
+pnpm dlx wrangler pages deploy dist --project-name kurogan-web --branch preview
 ```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

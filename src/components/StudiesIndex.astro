@@ -1,0 +1,49 @@
+---
+import { services } from '../data/site';
+import { contactHref, t, type Lang } from '../i18n';
+import { getStudies, studyHref } from '../lib/content';
+import Base from '../layouts/Base.astro';
+import Button from './Button.astro';
+import PageHead from './PageHead.astro';
+import StudyCard from './StudyCard.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const s = d.studies;
+const studies = await getStudies(lang);
+const groups = services.map((key) => ({ key, items: studies.filter((e) => e.data.service === key) })).filter((g) => g.items.length);
+---
+
+<Base lang={lang} title={s.title} description={s.description} alternates={{ sk: '/pripadove-studie/', en: '/en/case-studies/' }}>
+  <PageHead title={s.title} intro={s.intro} />
+  <section data-tone="alt" class="py-20 md:py-28">
+    {
+      groups.length ? (
+        <div class="grid-12 gap-y-16">
+          {groups.map((g) => (
+            <div id={g.key} class="col-span-4 grid scroll-mt-24 gap-6 md:col-span-12 md:grid-cols-12 md:gap-x-[var(--spacing-gutter)]">
+              <h2 class="text-l font-bold [font-stretch:110%] md:col-span-4">{d.services.items[g.key].name}</h2>
+              <ul class="md:col-span-8">
+                {g.items.map((e) => (
+                  <li>
+                    <StudyCard lang={lang} entry={e} href={studyHref(lang, e.id)} wide />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="grid-12 gap-y-8">
+          <p class="col-span-4 max-w-[30ch] text-l font-bold [font-stretch:110%] md:col-span-8 md:col-start-5">{s.empty}</p>
+          <div class="col-span-4 md:col-span-8 md:col-start-5">
+            <Button href={contactHref(lang)}>{d.ui.cta}</Button>
+          </div>
+        </div>
+      )
+    }
+  </section>
+</Base>
