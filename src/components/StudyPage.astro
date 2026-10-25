@@ -106,7 +106,8 @@ const articleLd = {
   <section data-tone="iron" class="py-20 md:py-28">
     <div class="grid-12 items-end gap-y-10">
       <div class="col-span-4 grid gap-6 md:col-span-6">
-        <p class="text-l font-bold [font-stretch:110%]">{d.blog.endTitle}</p>
+        <h2 class="display text-xl">{d.blog.endTitle}</h2>
+        <p class="max-w-[36rem] text-m">{d.blog.endText}</p>
         <div><Button href={contactHref(lang)}>{d.ui.cta}</Button></div>
       </div>
       {
