@@ -140,6 +140,7 @@ export const en: Dict = {
     states: ['New', 'In progress', 'Done', 'Deployed'],
     statesLabel: 'The path of a request in Kumiba',
     close: 'No waiting for a status meeting. Open Kumiba and you know.',
+    zoom: 'Enlarge screenshot',
     viewsLabel: 'Kumiba views',
     views: [
       {

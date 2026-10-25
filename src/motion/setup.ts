@@ -6,6 +6,7 @@ import { startGauge } from './gauge';
 import { startMenu, closeMenu } from './menu';
 import { startForm } from './form';
 import { startTheme } from './theme';
+import { startServices } from './services';
 import { startViews } from './views';
 
 let destination = '';
@@ -60,4 +61,5 @@ export function setupMotion() {
   startMenu();
   startForm();
   startViews();
+  startServices();
 }

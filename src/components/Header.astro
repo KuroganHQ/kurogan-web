@@ -2,6 +2,7 @@
 import { contactHref, t, type Alternates, type Lang } from '../i18n';
 import Logo from './Logo.astro';
 import Button from './Button.astro';
+import Prefs from './Prefs.astro';
 
 interface Props {
   lang: Lang;
@@ -9,7 +10,6 @@ interface Props {
 }
 const { lang, alternates } = Astro.props;
 const d = t(lang);
-const other: Lang = lang === 'sk' ? 'en' : 'sk';
 const path = Astro.url.pathname;
 const current = (href: string) => (!href.includes('#') && path.startsWith(href) ? 'page' : undefined);
 ---
@@ -29,17 +29,9 @@ const current = (href: string) => (!href.includes('#') && path.startsWith(href) 
       }
     </nav>
     <div class="col-span-2 flex items-center justify-end gap-3 md:col-span-9 lg:col-span-4 xl:gap-4">
-      <a
-        href={alternates[other]}
-        class="draw label inline-flex min-h-11 min-w-11 items-center justify-center"
-        hreflang={other}
-        lang={other}
-        data-astro-reload>{d.ui.langSwitch.label}<span class="sr-only"> ({d.ui.langSwitch.aria})</span></a
-      >
-      <button type="button" class="theme-btn inline-flex min-h-11 min-w-11 items-center justify-center" data-theme-toggle aria-pressed="false" aria-label={d.ui.theme}>
-        <svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M12.5 2.5a7.5 7.5 0 1 0 5 13.1A6.5 6.5 0 0 1 12.5 2.5Z" /></svg>
-        <svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor" /><g stroke="currentColor" stroke-width="1.8"><path d="M10 1v2.5M10 16.5V19M1 10h2.5M16.5 10H19M3.6 3.6l1.8 1.8M14.6 14.6l1.8 1.8M3.6 16.4l1.8-1.8M14.6 5.4l1.8-1.8" /></g></svg>
-      </button>
+      <div class="hidden items-center gap-3 lg:flex xl:gap-4">
+        <Prefs lang={lang} alternates={alternates} />
+      </div>
       <Button href={contactHref(lang)} class="hidden! lg:inline-flex!">{d.ui.cta}</Button>
       <button
         type="button"
@@ -65,12 +57,17 @@ const current = (href: string) => (!href.includes('#') && path.startsWith(href) 
         </li>
       ))
     }
-    <li class="menu__line pt-6">
+  </ul>
+  <div class="menu__foot grid gap-6">
+    <div class="menu__line flex items-center justify-between gap-3 border-t border-line pt-4">
+      <Prefs lang={lang} alternates={alternates} />
+    </div>
+    <div class="menu__line">
       <a href={contactHref(lang)} class="menu__link btn btn--primary">
         <span class="btn__fill" aria-hidden="true"></span>{d.ui.cta}<span class="btn__arrow" aria-hidden="true">→</span>
       </a>
-    </li>
-  </ul>
+    </div>
+  </div>
 </nav>
 
 <style>
