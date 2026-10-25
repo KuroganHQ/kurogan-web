@@ -282,18 +282,15 @@ export const sk = {
     privacyNote: 'Údaje použijeme len na odpoveď na váš dopyt.',
   },
   footer: {
-    brandLine: 'Kurogan je značka spoločnosti Cerny Systems s.r.o.',
+    contactLabel: 'Kontakt',
     seat: 'Sídlo',
     ico: 'IČO',
     dic: 'DIČ',
-    icDph: 'IČ DPH',
-    register: 'Zápis',
     email: 'E-mail',
     privacy: 'Ochrana osobných údajov',
     analytics: 'Analytika bez cookies.',
     sitemapLabel: 'Stránky',
     socialLabel: 'Profily',
-    legalLabel: 'Prevádzkovateľ',
   },
   studies: {
     title: 'Prípadové štúdie',
@@ -333,7 +330,7 @@ export const sk = {
   },
   privacy: {
     title: 'Ochrana osobných údajov',
-    description: 'Ako Kurogan (Cerny Systems s.r.o.) spracúva osobné údaje z kontaktného formulára a analytiky.',
+    description: 'Ako Kurogan (Cerny Systems s. r. o.) spracúva osobné údaje z kontaktného formulára a analytiky.',
   },
   notFound: {
     title: 'Mimo stupnice.',

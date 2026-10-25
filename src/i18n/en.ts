@@ -309,18 +309,15 @@ export const en: Dict = {
     privacyNote: 'We use your details only to answer your enquiry.',
   },
   footer: {
-    brandLine: 'Kurogan is a brand of Cerny Systems s.r.o.',
+    contactLabel: 'Contact',
     seat: 'Registered office',
     ico: 'Company ID (IČO)',
     dic: 'Tax ID (DIČ)',
-    icDph: 'VAT ID',
-    register: 'Registered in',
     email: 'Email',
     privacy: 'Privacy',
     analytics: 'Analytics without cookies.',
     sitemapLabel: 'Pages',
     socialLabel: 'Profiles',
-    legalLabel: 'Operator',
   },
   studies: {
     title: 'Case studies',
@@ -362,7 +359,7 @@ export const en: Dict = {
   },
   privacy: {
     title: 'Privacy',
-    description: 'How Kurogan (Cerny Systems s.r.o.) processes personal data from the contact form and analytics.',
+    description: 'How Kurogan (Cerny Systems s. r. o.) processes personal data from the contact form and analytics.',
   },
   notFound: {
     title: 'Off the scale.',

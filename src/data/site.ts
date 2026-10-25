@@ -2,14 +2,13 @@
 // placeholder instead of inventing a value.
 export const site = {
   name: 'Kurogan',
-  legalName: 'Cerny Systems s.r.o.',
+  legalName: 'Cerny Systems s. r. o.',
   url: 'https://kurogan.sk',
   enUrl: 'https://kurogan.sk/en/',
-  seat: null as string | null,
-  ico: null as string | null,
-  dic: null as string | null,
-  icDph: null as string | null,
-  register: null as string | null, // "Obchodný register Mestského súdu …, oddiel Sro, vložka č. …"
+  seat: 'Športová 542/5, 922 21 Moravany nad Váhom',
+  ico: '57816662',
+  dic: '2123317262',
+  register: 'Obchodný register Okresného súdu Trnava, oddiel Sro, vložka č. 64563/T',
   email: null as string | null,
   calLink: null as string | null, // Cal.com booking URL for the 30 min call
   contactEndpoint: null as string | null, // Cloudflare Worker URL that receives the contact form

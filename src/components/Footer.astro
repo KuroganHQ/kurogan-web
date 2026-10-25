@@ -11,39 +11,17 @@ const { lang } = Astro.props;
 const d = t(lang);
 const f = d.footer;
 const year = new Date().getFullYear();
-const legal: [string, string | null][] = [
-  [f.seat, site.seat],
-  [f.ico, site.ico],
-  [f.dic, site.dic],
-  [f.icDph, site.icDph],
-  [f.register, site.register],
-  [f.email, site.email],
-];
 ---
 
 <footer data-tone="deep" class="pb-8 pt-20 md:pt-28">
   <div class="grid-12 gap-y-12">
-    <div class="col-span-4 grid content-start gap-4 md:col-span-4">
-      <p class="text-m font-semibold">{f.brandLine}</p>
-    </div>
     <div class="col-span-4 md:col-span-4">
-      <h2 class="label mb-4 text-muted">{f.legalLabel}</h2>
-      <dl class="grid gap-2 text-ui">
-        <div class="flex flex-wrap gap-x-3">
-          <dt class="sr-only">{lang === "sk" ? "Obchodné meno" : "Company name"}</dt>
-          <dd class="font-semibold">{site.legalName}</dd>
-        </div>
-        {
-          legal.map(([label, value]) => (
-            <div class="grid grid-cols-[8.5rem_1fr] gap-x-3">
-              <dt class="text-muted">{label}</dt>
-              <dd>{value ?? <Placeholder label={label} />}</dd>
-            </div>
-          ))
-        }
-      </dl>
+      <h2 class="label mb-4 text-muted">{f.contactLabel}</h2>
+      <p class="text-m font-semibold">
+        {site.email ? <a class="draw" href={`mailto:${site.email}`}>{site.email}</a> : <Placeholder label={f.email} />}
+      </p>
     </div>
-    <nav class="col-span-2 md:col-span-2" aria-label={f.sitemapLabel}>
+    <nav class="col-span-2 md:col-span-2 md:col-start-9" aria-label={f.sitemapLabel}>
       <h2 class="label mb-4 text-muted">{f.sitemapLabel}</h2>
       <ul class="grid gap-1 text-ui">
         <li><a class="draw inline-flex min-h-8 items-center" href={d.routes.home}>{d.ui.home}</a></li>
@@ -80,8 +58,10 @@ const legal: [string, string | null][] = [
     <p class="footer-mark lock"><Mark /><span>UROGAN</span></p>
   </div>
   <div class="grid-12 mt-6 gap-y-2 text-xs text-muted">
-    <p class="col-span-4 md:col-span-6">© {year} {site.legalName}</p>
-    <p class="col-span-4 md:col-span-6 md:text-right">{f.analytics}</p>
+    <p class="col-span-4 md:col-span-9">
+      © {year} {site.legalName}, {site.seat} · {f.ico} {site.ico} · {f.dic} {site.dic} · {site.register}
+    </p>
+    <p class="col-span-4 md:col-span-3 md:text-right">{f.analytics}</p>
   </div>
 </footer>
 
