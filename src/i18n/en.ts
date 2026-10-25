@@ -140,7 +140,17 @@ export const en: Dict = {
     states: ['New', 'In progress', 'Done', 'Deployed'],
     statesLabel: 'The path of a request in Kumiba',
     close: 'No waiting for a status meeting. Open Kumiba and you know.',
-    shot: 'Kumiba screenshot, client view (Matej to provide)',
+    viewsLabel: 'Kumiba views',
+    views: [
+      {
+        tab: 'Overview',
+        alt: 'Kumiba client overview: an open invoice, a request waiting for the client and three projects with progress and status.',
+      },
+      {
+        tab: 'Project',
+        alt: 'Kumiba project board: milestones and requests in the columns New, In progress, Done and Deployed.',
+      },
+    ],
   },
   services: {
     title: 'What we do',

@@ -1,0 +1,149 @@
+---
+import { Picture } from 'astro:assets';
+import overviewLight from '../assets/kumiba/overview-light.png';
+import overviewDark from '../assets/kumiba/overview-dark.png';
+import projectLight from '../assets/kumiba/project-light.png';
+import projectDark from '../assets/kumiba/project-dark.png';
+
+interface Props {
+  label: string;
+  views: { tab: string; alt: string }[];
+}
+const { label, views } = Astro.props;
+
+const shots = [
+  { id: 'overview', light: overviewLight, dark: overviewDark },
+  { id: 'project', light: projectLight, dark: projectDark },
+];
+const sizes = '(min-width: 768px) 58vw, 100vw';
+const widths = [840, 1680, 2520];
+---
+
+<div class="kumiba-views" data-kumiba-views>
+  <div class="kumiba-shot__frame">
+    {
+      shots.map((s, i) => (
+        <div
+          role="tabpanel"
+          id={`kumiba-${s.id}`}
+          aria-labelledby={`kumiba-tab-${s.id}`}
+          class="kumiba-views__panel"
+          data-active={i === 0 ? '' : undefined}
+        >
+          <Picture
+            src={s.light}
+            alt={views[i].alt}
+            formats={['avif', 'webp']}
+            {widths}
+            {sizes}
+            loading="lazy"
+            pictureAttributes={{ class: 'shot shot--light' }}
+          />
+          <Picture
+            src={s.dark}
+            alt={views[i].alt}
+            formats={['avif', 'webp']}
+            {widths}
+            {sizes}
+            loading="lazy"
+            pictureAttributes={{ class: 'shot shot--dark' }}
+          />
+        </div>
+      ))
+    }
+  </div>
+  <div role="tablist" aria-label={label} class="kumiba-views__tabs">
+    {
+      shots.map((s, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`kumiba-tab-${s.id}`}
+          aria-controls={`kumiba-${s.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          class="kumiba-views__tab"
+        >
+          <span class="stamp" aria-hidden="true">0{i + 1}</span>
+          {views[i].tab}
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .kumiba-shot__frame {
+    position: relative;
+    display: grid;
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+    border: 1px solid var(--line);
+    background:
+      linear-gradient(var(--ink) 0 0) left top / 1.25rem 2px,
+      linear-gradient(var(--ink) 0 0) left top / 2px 1.25rem,
+      linear-gradient(var(--ink) 0 0) right top / 1.25rem 2px,
+      linear-gradient(var(--ink) 0 0) right top / 2px 1.25rem,
+      linear-gradient(var(--ink) 0 0) left bottom / 1.25rem 2px,
+      linear-gradient(var(--ink) 0 0) left bottom / 2px 1.25rem,
+      linear-gradient(var(--ink) 0 0) right bottom / 1.25rem 2px,
+      linear-gradient(var(--ink) 0 0) right bottom / 2px 1.25rem,
+      repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 2.5rem) left bottom / 100% 0.5rem;
+    background-repeat: no-repeat;
+  }
+  .kumiba-views__panel {
+    grid-area: 1 / 1;
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: var(--ground);
+  }
+  .kumiba-views__panel:not([data-active]) {
+    visibility: hidden;
+  }
+  .kumiba-views__panel :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  :global(html[data-theme='dark']) .kumiba-views__panel :global(.shot--light),
+  :global(html:not([data-theme='dark'])) .kumiba-views__panel :global(.shot--dark) {
+    display: none;
+  }
+  .kumiba-views__tabs {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1rem;
+  }
+  .kumiba-views__tab {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.75rem 0 0;
+    color: var(--muted);
+    font-weight: 600;
+    transition: color 0.3s var(--ease-out-expo);
+  }
+  .kumiba-views__tab::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--line);
+    transition: background-color 0.3s var(--ease-out-expo);
+  }
+  .kumiba-views__tab:hover {
+    color: var(--ink);
+  }
+  .kumiba-views__tab[aria-selected='true'] {
+    color: var(--ink);
+  }
+  .kumiba-views__tab[aria-selected='true']::before {
+    background: var(--color-zerava);
+  }
+  .kumiba-views__tab[aria-selected='true'] .stamp {
+    color: var(--hot-lg);
+  }
+</style>

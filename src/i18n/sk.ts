@@ -121,7 +121,17 @@ export const sk = {
     states: ['Nové', 'Robí sa', 'Hotové', 'Nasadené'],
     statesLabel: 'Cesta požiadavky v Kumibe',
     close: 'Žiadne čakanie na status meeting. Otvoríte Kumibu a viete.',
-    shot: 'Screenshot Kumiby, klientsky pohľad (doplní Matej)',
+    viewsLabel: 'Pohľady v Kumibe',
+    views: [
+      {
+        tab: 'Prehľad',
+        alt: 'Prehľad klienta v Kumibe: otvorená faktúra, požiadavka čakajúca na klienta a tri projekty s postupom a stavom.',
+      },
+      {
+        tab: 'Projekt',
+        alt: 'Projekt v Kumibe: míľniky a požiadavky v stĺpcoch New, In progress, Done a Deployed.',
+      },
+    ],
   },
   services: {
     title: 'Čo robíme',

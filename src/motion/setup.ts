@@ -6,6 +6,7 @@ import { startGauge } from './gauge';
 import { startMenu, closeMenu } from './menu';
 import { startForm } from './form';
 import { startTheme } from './theme';
+import { startViews } from './views';
 
 let destination = '';
 document.addEventListener(
@@ -58,4 +59,5 @@ export function setupMotion() {
   startGauge();
   startMenu();
   startForm();
+  startViews();
 }
