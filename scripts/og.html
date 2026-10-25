@@ -14,7 +14,7 @@
         src: url('../public/fonts/archivo-100_900-normal-ext.woff2');
         font-weight: 100 900;
         font-stretch: 62% 125%;
-        unicode-range: U+0100-02BA;
+        unicode-range: U+0100-017F;
       }
       * {
         margin: 0;
@@ -23,8 +23,8 @@
       body {
         width: 1200px;
         height: 630px;
-        background: #0d0e10;
-        color: #ecece8;
+        background: #f2f1ed;
+        color: #111213;
         font-family: A;
         padding: 56px 64px;
         display: flex;
@@ -33,19 +33,23 @@
       }
       .logo {
         display: flex;
-        align-items: center;
-        gap: 14px;
+        align-items: flex-end;
+        gap: 0.12em;
         font-weight: 800;
         font-stretch: 125%;
-        letter-spacing: 0.08em;
-        font-size: 26px;
+        letter-spacing: 0.07em;
+        font-size: 34px;
+        line-height: 1;
       }
       .logo svg {
-        width: 40px;
-        height: 40px;
+        height: 1.04em;
+        width: auto;
+      }
+      .logo span {
+        line-height: 0.72;
       }
       h1 {
-        margin-top: 64px;
+        margin-top: 60px;
         font-size: 112px;
         line-height: 0.9;
         letter-spacing: -0.045em;
@@ -57,12 +61,12 @@
         margin-top: auto;
         position: relative;
         height: 96px;
-        border-top: 3px solid #ecece8;
+        border-top: 3px solid #111213;
       }
       .m {
         position: absolute;
         top: 0;
-        border-left: 3px solid #ecece8;
+        border-left: 3px solid #111213;
         padding: 14px 0 0 12px;
         font-weight: 800;
         font-stretch: 125%;
@@ -74,17 +78,17 @@
         font-size: 15px;
         font-weight: 500;
         font-stretch: 100%;
-        color: #9a9da1;
+        color: #55575b;
         margin-top: 6px;
       }
       .m.on {
-        border-color: #e2b04a;
-        color: #e2b04a;
+        border-color: #e4572e;
+        color: #e4572e;
       }
       .m.last {
         right: 0;
         border-left: 0;
-        border-right: 3px solid #ecece8;
+        border-right: 3px solid #111213;
         padding: 14px 12px 0 0;
         text-align: right;
       }
@@ -92,13 +96,22 @@
   </head>
   <body>
     <div class="logo">
-      <svg viewBox="0 0 32 32">
-        <path
-          fill="#ececE8"
-          fill-rule="evenodd"
-          d="M0 0H32V32H0Z M8 7H13V14.2L19.6 7H26L17.6 16L26 25H19.6L13 17.8V25H8Z"
-        /></svg
-      >KUROGAN
+      <svg viewBox="0 0 44 48">
+        <g fill="#111213">
+          <rect width="12" height="48" />
+          <path d="M18 24 L36 0 H44 V6 L30.5 24 L44 42 V48 H36Z" />
+        </g>
+        <g fill="#f2f1ed">
+          <rect y="5" width="5.5" height="1.7" />
+          <rect y="10.5" width="3.2" height="1.7" />
+          <rect y="16" width="5.5" height="1.7" />
+          <rect y="31" width="3.2" height="1.7" />
+          <rect y="36.5" width="5.5" height="1.7" />
+          <rect y="42" width="3.2" height="1.7" />
+        </g>
+        <rect y="23.2" width="12" height="2" fill="#e4572e" />
+      </svg>
+      <span>UROGAN</span>
     </div>
     <h1 id="t">Chyba ráno,<br />oprava poobede.</h1>
     <div class="rule">

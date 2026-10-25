@@ -17,6 +17,7 @@ export const en: Dict = {
   },
   ui: {
     skip: 'Skip to content',
+    theme: 'Dark mode',
     menu: 'Menu',
     close: 'Close',
     navLabel: 'Main navigation',

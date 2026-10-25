@@ -42,21 +42,30 @@ Screenshot:  the black hero with "Chyba ráno, oprava poobede." over the engrave
 
 ## Art direction system
 
-### Palette (from the workshop)
+### Palette: direction A "Dielňa" (chosen 2026-10-25)
 
-| Role | Name | Hex | Source |
+Light mode is the default; dark mode follows the system setting and a header toggle (stored in localStorage).
+
+| Role | Name | Light | Dark |
 |---|---|---|---|
-| ground (dark) | iron | `#0D0E10` | forged iron with black mill scale |
-| ground (light) | steel | `#E3E4E1` | cold-rolled, matte steel sheet (neutral, not cream) |
-| ink on iron | bright steel | `#ECECE8` | freshly ground edge |
-| muted on iron | file grey | `#9A9DA1` | 7.1:1 on iron |
-| muted on steel | graphite | `#53565A` | 6.3:1 on steel |
-| line | 14 % ink | `rgb(... / .14)` | engraved graduations |
-| accent | temper straw | `#E2B04A` | the straw oxide colour of correctly tempered steel; marks *now*, focus, selection, stamps. Never text on steel |
-| curtain | iron + straw edge | | the hammer face |
+| base ground | podklad / grafit | `#F2F1ED` | `#2A2B2E` |
+| base ink | atrament / podklad | `#111213` | `#F2F1ED` |
+| base muted | sivá | `#55575B` | `#B4B5B2` |
+| alt section | sekcia / sivá | `#E3E2DD` | `#55575B` |
+| deep block | atrament | `#111213` | `#111213` |
+| accent | žeravá (red-hot iron) | `#E4572E` | `#E4572E` |
 
-Sections declare `data-tone="iron|steel"`; each sets `--ground/--ink/--muted/--line` so all text follows one
-variable set. No scroll-driven background change.
+- Sections declare `data-tone="base|alt|deep"`; each tone sets `--ground/--ink/--muted/--hot/--hot-lg` and the button vars.
+- `#E4572E` is a fill and large-type colour only (3.3:1 on podklad). Small accent text uses `--hot`
+  (`#B8401C` light, `#FF8A5E` dark), checked AA.
+- Primary button: atrament on light tones, žeravá on dark tones; the hover flood is the other one.
+
+### Logo
+
+Forged K (a bar and a wing split by a chisel cut) with ruler graduations cut into the stem and one
+"now" graduation in žeravá, about 1.45x the cap height, followed by UROGAN in Archivo Wide 800 on the
+same baseline: it reads KUROGAN. `src/components/Mark.astro` + `Logo.astro`. Favicon and anything under
+~24 px use the clean forged K without graduations (`public/favicon.svg`).
 
 ### Type
 

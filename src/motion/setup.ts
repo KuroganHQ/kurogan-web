@@ -5,6 +5,7 @@ import { buttonFill } from './fill';
 import { startGauge } from './gauge';
 import { startMenu, closeMenu } from './menu';
 import { startForm } from './form';
+import { startTheme } from './theme';
 
 let destination = '';
 document.addEventListener(
@@ -51,6 +52,7 @@ export function setupMotion() {
     last = y;
   });
 
+  startTheme();
   startClock();
   buttonFill();
   startGauge();

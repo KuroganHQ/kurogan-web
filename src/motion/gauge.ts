@@ -30,11 +30,14 @@ export function startGauge() {
         start: 'top 50%',
         end: 'bottom 50%',
         onToggle: (self) => {
-          if (self.isActive) label.textContent = s.dataset.gaugeLabel ?? '';
+          if (!self.isActive) return;
+          label.textContent = s.dataset.gaugeLabel ?? '';
+          gauge.style.color = getComputedStyle(s).color;
         },
       }),
     );
     label.textContent = sections[0]?.dataset.gaugeLabel ?? '';
+    if (sections[0]) gauge.style.color = getComputedStyle(sections[0]).color;
     p = 0;
     place();
     return () => triggers.forEach((t) => t.kill());

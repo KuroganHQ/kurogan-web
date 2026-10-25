@@ -15,6 +15,7 @@ export const sk = {
   },
   ui: {
     skip: 'Preskočiť na obsah',
+    theme: 'Tmavý režim',
     menu: 'Menu',
     close: 'Zavrieť',
     navLabel: 'Hlavná navigácia',

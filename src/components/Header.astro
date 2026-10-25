@@ -16,10 +16,10 @@ const current = (href: string) => (!href.includes('#') && path.startsWith(href) 
 
 <header class="site-header">
   <div class="grid-12 h-[4.5rem] items-center">
-    <div class="col-span-2 md:col-span-3">
+    <div class="col-span-2 md:col-span-3 lg:col-span-2">
       <Logo href={d.routes.home} label={`Kurogan, ${d.ui.home}`} />
     </div>
-    <nav aria-label={d.ui.navLabel} class="hidden lg:col-span-6 lg:flex lg:justify-center lg:gap-8">
+    <nav aria-label={d.ui.navLabel} class="hidden lg:col-span-6 lg:flex lg:justify-center lg:gap-6 xl:gap-8">
       {
         d.nav.map((item) => (
           <a href={item.href} class="draw nav-link label" aria-current={current(item.href)}>
@@ -28,7 +28,7 @@ const current = (href: string) => (!href.includes('#') && path.startsWith(href) 
         ))
       }
     </nav>
-    <div class="col-span-2 flex items-center justify-end gap-5 md:col-span-9 lg:col-span-3">
+    <div class="col-span-2 flex items-center justify-end gap-3 md:col-span-9 lg:col-span-4 xl:gap-4">
       <a
         href={alternates[other]}
         class="draw label inline-flex min-h-11 min-w-11 items-center justify-center"
@@ -36,6 +36,10 @@ const current = (href: string) => (!href.includes('#') && path.startsWith(href) 
         lang={other}
         data-astro-reload>{d.ui.langSwitch.label}<span class="sr-only"> ({d.ui.langSwitch.aria})</span></a
       >
+      <button type="button" class="theme-btn inline-flex min-h-11 min-w-11 items-center justify-center" data-theme-toggle aria-pressed="false" aria-label={d.ui.theme}>
+        <svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M12.5 2.5a7.5 7.5 0 1 0 5 13.1A6.5 6.5 0 0 1 12.5 2.5Z" /></svg>
+        <svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor" /><g stroke="currentColor" stroke-width="1.8"><path d="M10 1v2.5M10 16.5V19M1 10h2.5M16.5 10H19M3.6 3.6l1.8 1.8M14.6 14.6l1.8 1.8M3.6 16.4l1.8-1.8M14.6 5.4l1.8-1.8" /></g></svg>
+      </button>
       <Button href={contactHref(lang)} class="hidden! lg:inline-flex!">{d.ui.cta}</Button>
       <button
         type="button"
@@ -50,7 +54,7 @@ const current = (href: string) => (!href.includes('#') && path.startsWith(href) 
     </div>
   </div>
 </header>
-<nav id="menu" aria-label={d.ui.navLabel} hidden>
+<nav id="menu" data-tone="deep" aria-label={d.ui.navLabel} hidden>
   <ul class="grid gap-3">
     {
       d.nav.map((item) => (
