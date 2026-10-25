@@ -7,6 +7,7 @@ export const sk = {
     studies: '/pripadove-studie/',
     blog: '/blog/',
     privacy: '/ochrana-osobnych-udajov/',
+    accessibility: '/vyhlasenie-o-pristupnosti/',
   },
   meta: {
     title: 'Kurogan | Opravy, integrácie a systémy pre firmy',
@@ -280,6 +281,7 @@ export const sk = {
     callLink: 'Rezervujte si 30 min hovor zdarma',
     callPlaceholder: 'Cal.com odkaz na 30 min hovor',
     privacyNote: 'Údaje použijeme len na odpoveď na váš dopyt.',
+    company: 'Fakturačné údaje',
   },
   footer: {
     contactLabel: 'Kontakt',
@@ -288,9 +290,10 @@ export const sk = {
     dic: 'DIČ',
     email: 'E-mail',
     privacy: 'Ochrana osobných údajov',
+    accessibility: 'Vyhlásenie o prístupnosti',
+    legalLabel: 'Právne',
     analytics: 'Analytika bez cookies.',
     sitemapLabel: 'Stránky',
-    socialLabel: 'Profily',
   },
   studies: {
     title: 'Prípadové štúdie',
@@ -327,6 +330,10 @@ export const sk = {
     relatedStudies: 'Súvisiace štúdie',
     rss: 'RSS',
     readingTime: (min: number) => `${min} min čítania`,
+  },
+  accessibility: {
+    title: 'Vyhlásenie o prístupnosti',
+    description: 'Ako je web Kurogan prístupný ľuďom so zdravotným znevýhodnením, ako sme to overili a kam nahlásiť prekážku.',
   },
   privacy: {
     title: 'Ochrana osobných údajov',

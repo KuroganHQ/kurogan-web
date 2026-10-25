@@ -1,48 +1,162 @@
 ---
 import { site } from '../data/site';
 import { t, type Lang } from '../i18n';
-import Base from '../layouts/Base.astro';
-import PageHead from './PageHead.astro';
-import Placeholder from './Placeholder.astro';
+import LegalPage, { type Section } from './LegalPage.astro';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const d = t(lang);
-const sk = lang === 'sk';
+const company = `${site.legalName}, ${site.seat}, IČO ${site.ico}, ${site.register}`;
+
+const sections: Record<Lang, Section[]> = {
+  sk: [
+    {
+      h: 'Kto spracúva vaše údaje',
+      p: [
+        `Prevádzkovateľom je ${company}. Kurogan je značka tejto spoločnosti.`,
+        'Zodpovednú osobu sme nevymenovali, so všetkými otázkami o osobných údajoch sa obráťte priamo na nás.',
+      ],
+      email: 'E-mail:',
+    },
+    {
+      h: 'Kontaktný formulár a e-mail',
+      p: [
+        'Keď nám napíšete cez formulár alebo e-mail, spracúvame popis problému, váš pracovný e-mail, a ak ich uvediete, aj meno, firmu a obsah ďalšej komunikácie.',
+        'Účel: odpovedať na váš dopyt a pripraviť návrh riešenia. Právny základ: opatrenia pred uzavretím zmluvy na vašu žiadosť (čl. 6 ods. 1 písm. b GDPR), inak náš oprávnený záujem odpovedať na správy (čl. 6 ods. 1 písm. f GDPR).',
+        'Uchovávame ich 12 mesiacov od poslednej komunikácie. Ak uzavrieme zmluvu, platí doba pre klientov nižšie.',
+      ],
+    },
+    {
+      h: 'Rezervácia hovoru',
+      p: [
+        'Ak si rezervujete 30 min hovor, cez službu Cal.com spracúvame vaše meno, e-mail, zvolený termín a poznámku, ktorú k rezervácii pripíšete.',
+        'Účel: dohodnúť a uskutočniť hovor. Právny základ: opatrenia pred uzavretím zmluvy (čl. 6 ods. 1 písm. b GDPR). Uchovávame ich rovnako ako správy z formulára.',
+      ],
+    },
+    {
+      h: 'Klienti',
+      p: [
+        'Pri spolupráci spracúvame kontaktné údaje ľudí na strane klienta, fakturačné údaje a prístupy do Kumiby, nášho klientskeho systému (meno, e-mail, požiadavky a komentáre).',
+        'Účel: plniť zmluvu a viesť účtovníctvo. Právny základ: plnenie zmluvy (čl. 6 ods. 1 písm. b GDPR) a zákonná povinnosť (čl. 6 ods. 1 písm. c GDPR).',
+        'Údaje k zmluve uchovávame počas spolupráce a potom do uplynutia premlčacích lehôt, účtovné doklady 10 rokov podľa zákona o účtovníctve. Prístup do Kumiby zrušíme po skončení spolupráce.',
+      ],
+    },
+    {
+      h: 'Návštevnosť a prevádzka webu',
+      p: [
+        'Návštevnosť meriame cez Cloudflare Web Analytics. Nepoužíva cookies ani odtlačok prehliadača a vidíme len súhrnné čísla, nie jednotlivých ľudí.',
+        'Web beží na Cloudflare, ktorý pri doručení stránky a ochrane pred útokmi krátkodobo spracúva IP adresu a technické údaje o požiadavke. Právny základ: náš oprávnený záujem na bezpečnom a merateľnom webe (čl. 6 ods. 1 písm. f GDPR).',
+        'Cookies nepoužívame. V prehliadači si ukladáme len to, či ste si zvolili svetlý alebo tmavý režim, a táto voľba k nám neodchádza.',
+      ],
+    },
+    {
+      h: 'Komu údaje poskytujeme',
+      ul: [
+        'Cloudflare, Inc.: hosting webu, analytika a doručenie správ z formulára',
+        'Cal.com, Inc.: rezervácia hovorov',
+        'poskytovateľ našej e-mailovej schránky',
+        'účtovník, ak ide o klientov a faktúry',
+        'orgány verejnej moci, len ak to vyžaduje zákon',
+      ],
+      p: [
+        'Cloudflare a Cal.com sídlia v USA. Prenos chránia štandardné zmluvné doložky Európskej komisie alebo rámec EÚ – USA na ochranu osobných údajov. Údaje nepredávame a nepoužívame ich na automatizované rozhodovanie ani profilovanie.',
+      ],
+    },
+    {
+      h: 'Vaše práva',
+      ul: [
+        'získať prístup k údajom, ktoré o vás máme',
+        'opraviť nepresné údaje',
+        'vymazať údaje, ak už nie je dôvod ich spracúvať',
+        'obmedziť spracúvanie',
+        'dostať údaje v strojovo čitateľnej podobe',
+        'namietať proti spracúvaniu na základe oprávneného záujmu',
+      ],
+      p: [
+        'Žiadosť vybavíme bezplatne do jedného mesiaca. Ak sa domnievate, že s údajmi zaobchádzame nesprávne, môžete podať návrh na Úrad na ochranu osobných údajov SR, Hraničná 12, 820 07 Bratislava, dataprotection.gov.sk.',
+      ],
+      email: 'Žiadosti posielajte na',
+    },
+  ],
+  en: [
+    {
+      h: 'Who processes your data',
+      p: [
+        `The controller is ${company}. Kurogan is a brand of this company.`,
+        'We have not appointed a data protection officer, so please contact us directly with any question about personal data.',
+      ],
+      email: 'Email:',
+    },
+    {
+      h: 'Contact form and email',
+      p: [
+        'When you write to us through the form or by email, we process the problem description, your work email and, if you give them, your name, company and the content of further messages.',
+        'Purpose: to answer your enquiry and prepare a proposal. Legal basis: steps taken at your request before entering into a contract (Art. 6(1)(b) GDPR), otherwise our legitimate interest in answering messages (Art. 6(1)(f) GDPR).',
+        'We keep it for 12 months after the last message. If we sign a contract, the client periods below apply.',
+      ],
+    },
+    {
+      h: 'Booking a call',
+      p: [
+        'If you book a 30 min call, we process your name, email, chosen time and any note you add, through Cal.com.',
+        'Purpose: to arrange and hold the call. Legal basis: steps before entering into a contract (Art. 6(1)(b) GDPR). We keep it like form messages.',
+      ],
+    },
+    {
+      h: 'Clients',
+      p: [
+        'When we work together we process contact details of people at the client, billing details and access to Kumiba, our client system (name, email, requests and comments).',
+        'Purpose: to perform the contract and keep accounts. Legal basis: performance of a contract (Art. 6(1)(b) GDPR) and legal obligation (Art. 6(1)(c) GDPR).',
+        'We keep contract data during the engagement and then until limitation periods expire, accounting records for 10 years under the Slovak Accounting Act. Kumiba access is removed when the engagement ends.',
+      ],
+    },
+    {
+      h: 'Traffic and running the site',
+      p: [
+        'We measure traffic with Cloudflare Web Analytics. It uses no cookies and no browser fingerprinting, and we only see totals, not individual people.',
+        'The site runs on Cloudflare, which briefly processes your IP address and technical request data to deliver pages and block attacks. Legal basis: our legitimate interest in a secure, measurable website (Art. 6(1)(f) GDPR).',
+        'We use no cookies. Your browser only stores whether you chose light or dark mode, and that choice is never sent to us.',
+      ],
+    },
+    {
+      h: 'Who receives the data',
+      ul: [
+        'Cloudflare, Inc.: hosting, analytics and delivery of form messages',
+        'Cal.com, Inc.: call booking',
+        'our email provider',
+        'our accountant, for clients and invoices',
+        'public authorities, only where the law requires it',
+      ],
+      p: [
+        'Cloudflare and Cal.com are based in the USA. Transfers are protected by the European Commission standard contractual clauses or the EU-US Data Privacy Framework. We do not sell data or use it for automated decisions or profiling.',
+      ],
+    },
+    {
+      h: 'Your rights',
+      ul: [
+        'access the data we hold about you',
+        'correct inaccurate data',
+        'have data erased when there is no longer a reason to keep it',
+        'restrict processing',
+        'receive your data in a machine-readable format',
+        'object to processing based on legitimate interest',
+      ],
+      p: [
+        'We handle requests free of charge within one month. If you think we handle your data wrongly, you can complain to the Slovak data protection authority, Úrad na ochranu osobných údajov SR, Hraničná 12, 820 07 Bratislava, dataprotection.gov.sk.',
+      ],
+      email: 'Send requests to',
+    },
+  ],
+};
 ---
 
-<Base lang={lang} title={d.privacy.title} description={d.privacy.description} alternates={{ sk: '/ochrana-osobnych-udajov/', en: '/en/privacy/' }}>
-  <PageHead title={d.privacy.title} />
-  <article data-tone="alt" class="py-20 md:py-28">
-    <div class="grid-12">
-      <div class="prose col-span-4 md:col-span-8 md:col-start-3 lg:col-span-7 lg:col-start-4">
-        <p><Placeholder label={sk ? 'Úplné znenie zásad pripraví a skontroluje právnik pred spustením.' : 'The full policy is to be prepared and reviewed by a lawyer before launch.'} /></p>
-        <h2>{sk ? 'Prevádzkovateľ' : 'Controller'}</h2>
-        <p>
-          {site.legalName}, {d.footer.seat}: {site.seat ?? <Placeholder label={d.footer.seat} />}, {d.footer.ico}:
-          {site.ico ?? <Placeholder label={d.footer.ico} />}, {d.footer.email}: {site.email ?? <Placeholder label={d.footer.email} />}
-        </p>
-        <h2>{sk ? 'Kontaktný formulár' : 'Contact form'}</h2>
-        <p>
-          {
-            sk
-              ? 'Z formulára dostaneme popis problému, váš e-mail a nepovinne meno a firmu. Použijeme ich len na odpoveď na váš dopyt.'
-              : 'The form sends us the problem description, your email and, optionally, your name and company. We use them only to answer your enquiry.'
-          }
-        </p>
-        <h2>{sk ? 'Analytika' : 'Analytics'}</h2>
-        <p>
-          {
-            sk
-              ? 'Návštevnosť meriame cez Cloudflare Web Analytics, bez cookies a bez sledovania naprieč webmi. Preto web nemá cookie lištu.'
-              : 'We measure traffic with Cloudflare Web Analytics, without cookies and without cross-site tracking. That is why the site has no cookie banner.'
-          }
-        </p>
-        <h2>{sk ? 'Doba uchovávania a vaše práva' : 'Retention and your rights'}</h2>
-        <p><Placeholder label={sk ? 'Doba uchovávania, právny základ, práva dotknutej osoby' : 'Retention period, legal basis, data subject rights'} /></p>
-      </div>
-    </div>
-  </article>
-</Base>
+<LegalPage
+  lang={lang}
+  title={d.privacy.title}
+  description={d.privacy.description}
+  alternates={{ sk: '/ochrana-osobnych-udajov/', en: '/en/privacy/' }}
+  updated={lang === 'sk' ? 'Platné od 26. októbra 2026.' : 'Effective from 26 October 2026.'}
+  sections={sections[lang]}
+/>

@@ -15,13 +15,16 @@ const year = new Date().getFullYear();
 
 <footer data-tone="deep" class="pb-8 pt-20 md:pt-28">
   <div class="grid-12 gap-y-12">
-    <div class="col-span-4 md:col-span-4">
-      <h2 class="label mb-4 text-muted">{f.contactLabel}</h2>
-      <p class="text-m font-semibold">
-        {site.email ? <a class="draw" href={`mailto:${site.email}`}>{site.email}</a> : <Placeholder label={f.email} />}
-      </p>
+    <div class="col-span-4 grid content-start gap-6 md:col-span-6">
+      <p class="display text-l">{d.hero.title.join(' ')}</p>
+      <div class="grid gap-1">
+        <h2 class="label text-muted">{f.contactLabel}</h2>
+        <p class="text-m font-semibold">
+          {site.email ? <a class="draw" href={`mailto:${site.email}`}>{site.email}</a> : <Placeholder label={f.email} />}
+        </p>
+      </div>
     </div>
-    <nav class="col-span-2 md:col-span-2 md:col-start-9" aria-label={f.sitemapLabel}>
+    <nav class="col-span-2 md:col-span-3 md:col-start-7" aria-label={f.sitemapLabel}>
       <h2 class="label mb-4 text-muted">{f.sitemapLabel}</h2>
       <ul class="grid gap-1 text-ui">
         <li><a class="draw inline-flex min-h-8 items-center" href={d.routes.home}>{d.ui.home}</a></li>
@@ -34,23 +37,13 @@ const year = new Date().getFullYear();
             </li>
           ))
         }
-        <li>
-          <a class="draw inline-flex min-h-8 items-center" href={d.routes.privacy}>{f.privacy}</a>
-        </li>
       </ul>
     </nav>
-    <nav class="col-span-2 md:col-span-2" aria-label={f.socialLabel}>
-      <h2 class="label mb-4 text-muted">{f.socialLabel}</h2>
+    <nav class="col-span-2 md:col-span-3" aria-label={f.legalLabel}>
+      <h2 class="label mb-4 text-muted">{f.legalLabel}</h2>
       <ul class="grid gap-1 text-ui">
-        {
-          site.socials.map((s) => (
-            <li>
-              <a class="draw inline-flex min-h-8 min-w-6 items-center" href={s.href} rel="me noopener">
-                {s.label}
-              </a>
-            </li>
-          ))
-        }
+        <li><a class="draw inline-flex min-h-8 items-center" href={d.routes.privacy}>{f.privacy}</a></li>
+        <li><a class="draw inline-flex min-h-8 items-center" href={d.routes.accessibility}>{f.accessibility}</a></li>
       </ul>
     </nav>
   </div>
@@ -58,10 +51,8 @@ const year = new Date().getFullYear();
     <p class="footer-mark lock"><Mark /><span>UROGAN</span></p>
   </div>
   <div class="grid-12 mt-6 gap-y-2 text-xs text-muted">
-    <p class="col-span-4 md:col-span-9">
-      © {year} {site.legalName}, {site.seat} · {f.ico} {site.ico} · {f.dic} {site.dic} · {site.register}
-    </p>
-    <p class="col-span-4 md:col-span-3 md:text-right">{f.analytics}</p>
+    <p class="col-span-4 md:col-span-6">© {year} {site.legalName}</p>
+    <p class="col-span-4 md:col-span-6 md:text-right">{f.analytics}</p>
   </div>
 </footer>
 

@@ -9,6 +9,7 @@ export const en: Dict = {
     studies: '/en/case-studies/',
     blog: '/en/blog/',
     privacy: '/en/privacy/',
+    accessibility: '/en/accessibility/',
   },
   meta: {
     title: 'Kurogan | Fixes, integrations and business systems',
@@ -307,6 +308,7 @@ export const en: Dict = {
     callLink: 'Book a free 30 min call',
     callPlaceholder: 'Cal.com link for the 30 min call',
     privacyNote: 'We use your details only to answer your enquiry.',
+    company: 'Company details',
   },
   footer: {
     contactLabel: 'Contact',
@@ -315,9 +317,10 @@ export const en: Dict = {
     dic: 'Tax ID (DIČ)',
     email: 'Email',
     privacy: 'Privacy',
+    accessibility: 'Accessibility statement',
+    legalLabel: 'Legal',
     analytics: 'Analytics without cookies.',
     sitemapLabel: 'Pages',
-    socialLabel: 'Profiles',
   },
   studies: {
     title: 'Case studies',
@@ -356,6 +359,10 @@ export const en: Dict = {
     relatedStudies: 'Related case studies',
     rss: 'RSS',
     readingTime: (min: number) => `${min} min read`,
+  },
+  accessibility: {
+    title: 'Accessibility statement',
+    description: 'How the Kurogan website is accessible to people with disabilities, how we checked it and where to report a barrier.',
   },
   privacy: {
     title: 'Privacy',

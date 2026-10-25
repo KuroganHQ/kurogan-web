@@ -13,12 +13,7 @@ export const site = {
   calLink: null as string | null, // Cal.com booking URL for the 30 min call
   contactEndpoint: null as string | null, // Cloudflare Worker URL that receives the contact form
   cfBeaconToken: null as string | null, // Cloudflare Web Analytics token (cookieless)
-  socials: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/kurogan' },
-    { label: 'GitHub', href: 'https://github.com/kuroganhq' },
-    { label: 'Instagram', href: 'https://www.instagram.com/kuroganhq' },
-    { label: 'X', href: 'https://x.com/kuroganhq' },
-  ],
+  socials: [] as { label: string; href: string }[],
 };
 
 export const services = [
