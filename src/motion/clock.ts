@@ -15,6 +15,8 @@ export const startClock = () =>
     const secEl = rule.querySelector<HTMLElement>('[data-sec]');
     const live = rule.querySelector<HTMLElement>('[data-live]');
     const template = live?.dataset.template ?? '';
+    const ticketNow = document.querySelector<HTMLElement>('[data-ticket-now]');
+    const ticketDeadline = document.querySelector<HTMLElement>('[data-ticket-deadline]');
     const marks = [...rule.querySelectorAll<HTMLButtonElement>('[data-mark]')];
     const applies = rule.querySelector<HTMLElement>('[data-applies]');
     const cond = rule.querySelector<HTMLElement>('[data-cond]');
@@ -33,6 +35,8 @@ export const startClock = () =>
       lastMin = d.getMinutes();
       if (nowEl) nowEl.textContent = hm(d);
       if (live) live.textContent = template.replace('{now}', hm(d)).replace('{deadline}', responseDeadline(d));
+      if (ticketNow) ticketNow.textContent = hm(d);
+      if (ticketDeadline) ticketDeadline.textContent = responseDeadline(d);
     };
     tick();
     const st = ScrollTrigger.create({

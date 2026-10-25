@@ -30,7 +30,7 @@ const faqLd = {
 ---
 
 <Base lang={lang} jsonLd={[faqLd]} alternates={{ sk: '/', en: '/en/' }}>
-  <section data-tone="base" class="hero flex min-h-[100svh] flex-col pb-10 pt-28 md:pb-14 md:pt-32" data-gauge-label="Kurogan">
+  <section data-tone="base" class="hero flex min-h-[100svh] flex-col xl:min-h-[min(100svh,60rem)] pb-10 pt-28 md:pb-14 md:pt-32" data-gauge-label="Kurogan">
     <div class="grid-12">
       <h1 class:list={['display col-span-4 md:col-span-12', lang === 'en' ? 'hero-title hero-title--en' : 'hero-title']} data-split="lines" data-intro>
         {d.hero.title.map((line) => <span class="block">{line}</span>)}
@@ -47,6 +47,12 @@ const faqLd = {
         </div>
         <p class="max-w-[40rem] text-xs text-muted"><small class="text-xs">{d.hero.footnote}</small></p>
       </div>
+      <aside class="ticket hidden self-end xl:col-span-4 xl:col-start-9 xl:row-span-2 xl:row-start-1 xl:grid" aria-label={d.hero.ticket.label}>
+        <p class="text-xs text-muted">{d.hero.ticket.reported} <span class="ticket__now" data-ticket-now></span></p>
+        <p class="text-ui">{d.hero.ticket.by}</p>
+        <p class="stamp ticket__deadline" data-ticket-deadline>+30 min</p>
+        <p class="text-xs text-muted">{d.hero.ticket.note}</p>
+      </aside>
     </div>
     <div class="mt-auto px-[var(--spacing-gutter)] pt-14 md:pt-16">
       <Rule lang={lang} />
@@ -280,6 +286,22 @@ const faqLd = {
   }
   .hero-title--en {
     font-size: clamp(2.6rem, 0.5rem + 6.2vw, 6.75rem);
+  }
+  .ticket {
+    gap: 0.4rem;
+    justify-self: end;
+    padding: 0.25rem 0 0.25rem 1rem;
+    border-left: 2px solid var(--color-zerava);
+  }
+  .ticket__now {
+    color: var(--hot);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .ticket__deadline {
+    font-size: var(--text-xl);
+    line-height: 0.95;
+    color: var(--hot-lg);
   }
   .kumiba-shot__frame {
     position: relative;

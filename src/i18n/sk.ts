@@ -37,6 +37,12 @@ export const sk = {
     sub: 'Kurogan opravuje, prepája a stavia firemné systémy. Na nahlásenú chybu reagujeme do 30 minút, aj v noci a cez víkend. A stále vidíte, na čom práve pracujeme.',
     secondary: 'Ako pracujeme',
     footnote: 'Časy opráv platia pre systémy, ktoré máme v správe. Väčšie funkcie rozdelíme na menšie časti.',
+    ticket: {
+      label: 'Keby ste chybu nahlásili teraz',
+      reported: 'Nahlásené teraz',
+      by: 'reakcia najneskôr',
+      note: 'Aj v noci a cez víkend.',
+    },
   },
   rule: {
     label: 'Časová os sľubov od nahlásenia po prvú verziu produktu',

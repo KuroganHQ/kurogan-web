@@ -39,6 +39,12 @@ export const en: Dict = {
     sub: 'Kurogan fixes, connects and builds business systems. We respond to reported bugs within 30 minutes, 24/7. And you always see what we are working on.',
     secondary: 'How we work',
     footnote: 'For systems we maintain. Timing depends on scope and inputs.',
+    ticket: {
+      label: 'If you reported a bug right now',
+      reported: 'Reported now',
+      by: 'response no later than',
+      note: 'Nights and weekends too.',
+    },
   },
   rule: {
     label: 'Timeline of our promises, from a reported bug to a first product version',

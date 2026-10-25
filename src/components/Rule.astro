@@ -61,7 +61,7 @@ const first = r.promises[0];
     <span class="text-muted">{r.appliesTo}:</span>{' '}<span data-applies>{first.appliesTo}</span>.{' '}<span data-cond>{first.condition}</span>
   </p>
   <div class="md:col-span-5 md:col-start-8 grid gap-1 text-muted">
-    <p data-live data-template={r.live('{now}', '{deadline}')}>{r.liveStatic}</p>
+    <p class="xl:hidden" data-live data-template={r.live('{now}', '{deadline}')}>{r.liveStatic}</p>
     <p>{r.foreign}</p>
   </div>
 </div>
