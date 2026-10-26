@@ -1,0 +1,96 @@
+---
+import { t, type Lang } from '../i18n';
+import LegalPage, { type Section } from './LegalPage.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+
+const sections: Record<Lang, Section[]> = {
+  sk: [
+    {
+      h: 'Rozsah',
+      p: [
+        'Vyhlásenie sa vzťahuje na web kurogan.sk vrátane anglickej verzie, prípadových štúdií a blogu. Zverejňujeme ho dobrovoľne, pretože chceme, aby web mohol používať každý.',
+      ],
+    },
+    {
+      h: 'Stav súladu',
+      p: [
+        'Web je v súlade s požiadavkami WCAG 2.2 na úrovni AA, z ktorých vychádza európska norma EN 301 549. Nepoznáme žiadne časti, ktoré by boli neprístupné.',
+      ],
+    },
+    {
+      h: 'Čo web robí pre prístupnosť',
+      ul: [
+        'celý web sa dá ovládať klávesnicou a zameraný prvok je vždy viditeľný',
+        'odkaz „Preskočiť na obsah“ hneď na začiatku stránky',
+        'nadpisy, zoznamy a orientačné oblasti zodpovedajú štruktúre obsahu',
+        'kontrast textu spĺňa úroveň AA vo svetlom aj tmavom režime',
+        'obrázky majú textový popis, dekoratívne prvky čítačka obrazovky preskočí',
+        'polia formulára majú popisky a výsledok odoslania sa oznámi čítačke obrazovky',
+        'ak máte v systéme zapnuté obmedzenie pohybu, animácie sa nespustia',
+      ],
+    },
+    {
+      h: 'Ako sme to overili',
+      p: [
+        '26. októbra 2026 sme web skontrolovali sami: automatickým testom axe-core podľa WCAG 2.2 AA na každom type stránky, vo svetlom aj tmavom režime, na počítači aj mobile, a ručne ovládaním iba klávesnicou.',
+      ],
+    },
+    {
+      h: 'Narazili ste na prekážku?',
+      p: ['Napíšte nám, čo nefungovalo a na ktorej stránke. Odpovieme do 30 dní a prekážku odstránime alebo vám obsah poskytneme inak.'],
+      email: 'E-mail:',
+    },
+  ],
+  en: [
+    {
+      h: 'Scope',
+      p: [
+        'This statement covers kurogan.sk, including the English version, case studies and the blog. We publish it voluntarily because we want everyone to be able to use the site.',
+      ],
+    },
+    {
+      h: 'Compliance status',
+      p: [
+        'The site conforms to WCAG 2.2 level AA, the basis of the European standard EN 301 549. We know of no parts that are inaccessible.',
+      ],
+    },
+    {
+      h: 'What the site does for accessibility',
+      ul: [
+        'the whole site works with a keyboard and the focused element is always visible',
+        'a “Skip to content” link at the very start of each page',
+        'headings, lists and landmarks match the structure of the content',
+        'text contrast meets level AA in both light and dark mode',
+        'images have text alternatives, decorative elements are hidden from screen readers',
+        'form fields have labels and the sending result is announced to screen readers',
+        'if your system asks for reduced motion, animations do not run',
+      ],
+    },
+    {
+      h: 'How we checked',
+      p: [
+        'On 26 October 2026 we checked the site ourselves: an automated axe-core test against WCAG 2.2 AA on every page type, in light and dark mode, on desktop and mobile, and manually using only a keyboard.',
+      ],
+    },
+    {
+      h: 'Found a barrier?',
+      p: ['Tell us what did not work and on which page. We will reply within 30 days and either remove the barrier or give you the content another way.'],
+      email: 'Email:',
+    },
+  ],
+};
+---
+
+<LegalPage
+  lang={lang}
+  title={d.accessibility.title}
+  description={d.accessibility.description}
+  alternates={{ sk: '/vyhlasenie-o-pristupnosti/', en: '/en/accessibility/' }}
+  updated={lang === 'sk' ? 'Vyhlásenie bolo vypracované 26. októbra 2026.' : 'Prepared on 26 October 2026.'}
+  sections={sections[lang]}
+/>

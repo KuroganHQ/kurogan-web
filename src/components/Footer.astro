@@ -11,39 +11,20 @@ const { lang } = Astro.props;
 const d = t(lang);
 const f = d.footer;
 const year = new Date().getFullYear();
-const legal: [string, string | null][] = [
-  [f.seat, site.seat],
-  [f.ico, site.ico],
-  [f.dic, site.dic],
-  [f.icDph, site.icDph],
-  [f.register, site.register],
-  [f.email, site.email],
-];
 ---
 
 <footer data-tone="deep" class="pb-8 pt-20 md:pt-28">
   <div class="grid-12 gap-y-12">
-    <div class="col-span-4 grid content-start gap-4 md:col-span-4">
-      <p class="text-m font-semibold">{f.brandLine}</p>
+    <div class="col-span-4 grid content-start gap-6 md:col-span-6">
+      <p class="display text-l">{d.hero.title.join(' ')}</p>
+      <div class="grid gap-1">
+        <h2 class="label text-muted">{f.contactLabel}</h2>
+        <p class="text-m font-semibold">
+          {site.email ? <a class="draw" href={`mailto:${site.email}`}>{site.email}</a> : <Placeholder label={f.email} />}
+        </p>
+      </div>
     </div>
-    <div class="col-span-4 md:col-span-4">
-      <h2 class="label mb-4 text-muted">{f.legalLabel}</h2>
-      <dl class="grid gap-2 text-ui">
-        <div class="flex flex-wrap gap-x-3">
-          <dt class="sr-only">{lang === "sk" ? "Obchodné meno" : "Company name"}</dt>
-          <dd class="font-semibold">{site.legalName}</dd>
-        </div>
-        {
-          legal.map(([label, value]) => (
-            <div class="grid grid-cols-[8.5rem_1fr] gap-x-3">
-              <dt class="text-muted">{label}</dt>
-              <dd>{value ?? <Placeholder label={label} />}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
-    <nav class="col-span-2 md:col-span-2" aria-label={f.sitemapLabel}>
+    <nav class="col-span-2 md:col-span-3 md:col-start-7" aria-label={f.sitemapLabel}>
       <h2 class="label mb-4 text-muted">{f.sitemapLabel}</h2>
       <ul class="grid gap-1 text-ui">
         <li><a class="draw inline-flex min-h-8 items-center" href={d.routes.home}>{d.ui.home}</a></li>
@@ -56,23 +37,13 @@ const legal: [string, string | null][] = [
             </li>
           ))
         }
-        <li>
-          <a class="draw inline-flex min-h-8 items-center" href={d.routes.privacy}>{f.privacy}</a>
-        </li>
       </ul>
     </nav>
-    <nav class="col-span-2 md:col-span-2" aria-label={f.socialLabel}>
-      <h2 class="label mb-4 text-muted">{f.socialLabel}</h2>
+    <nav class="col-span-2 md:col-span-3" aria-label={f.legalLabel}>
+      <h2 class="label mb-4 text-muted">{f.legalLabel}</h2>
       <ul class="grid gap-1 text-ui">
-        {
-          site.socials.map((s) => (
-            <li>
-              <a class="draw inline-flex min-h-8 min-w-6 items-center" href={s.href} rel="me noopener">
-                {s.label}
-              </a>
-            </li>
-          ))
-        }
+        <li><a class="draw inline-flex min-h-8 items-center" href={d.routes.privacy}>{f.privacy}</a></li>
+        <li><a class="draw inline-flex min-h-8 items-center" href={d.routes.accessibility}>{f.accessibility}</a></li>
       </ul>
     </nav>
   </div>

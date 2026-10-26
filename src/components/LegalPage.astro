@@ -1,0 +1,59 @@
+---
+import { site } from '../data/site';
+import { t, type Lang } from '../i18n';
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import Placeholder from './Placeholder.astro';
+
+export interface Section {
+  h: string;
+  lead?: string;
+  p?: string[];
+  ul?: string[];
+  email?: string;
+}
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  alternates: { sk: string; en: string };
+  updated: string;
+  sections: Section[];
+}
+const { lang, title, description, alternates, updated, sections } = Astro.props;
+const d = t(lang);
+---
+
+<Base lang={lang} title={title} description={description} alternates={alternates}>
+  <PageHead title={title} />
+  <article data-tone="alt" class="py-20 md:py-28">
+    <div class="grid-12">
+      <div class="prose col-span-4 md:col-span-8 md:col-start-3 lg:col-span-7 lg:col-start-4">
+        {
+          sections.map((s) => (
+            <Fragment>
+              <h2>{s.h}</h2>
+              {s.lead && <p>{s.lead}</p>}
+              {s.ul && (
+                <ul>
+                  {s.ul.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
+              {s.p?.map((text) => <p>{text}</p>)}
+              {s.email && (
+                <p>
+                  {s.email}{' '}
+                  {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Placeholder label={d.footer.email} />}
+                </p>
+              )}
+            </Fragment>
+          ))
+        }
+        <p class="text-muted">{updated}</p>
+      </div>
+    </div>
+  </article>
+</Base>
