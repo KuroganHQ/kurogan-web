@@ -10,7 +10,7 @@ export const site = {
   dic: '2123317262',
   register: 'Obchodný register Okresného súdu Trnava, oddiel Sro, vložka č. 64563/T',
   email: null as string | null,
-  calLink: null as string | null, // Cal.com booking URL for the 30 min call
+  calLink: 'https://cal.com/matej-cerny-3qdxg3/30min',
   contactEndpoint: null as string | null, // Cloudflare Worker URL that receives the contact form
   cfBeaconToken: null as string | null, // Cloudflare Web Analytics token (cookieless)
   socials: [] as { label: string; href: string }[],
