@@ -284,8 +284,9 @@ export const sk = {
     mail: 'Radšej e-mail?',
   },
   footer: {
-    company: 'Fakturačné údaje',
-    name: 'Obchodné meno',
+    contactLabel: 'Kontakt',
+    authority: 'Orgán dozoru',
+    authorityName: 'Slovenská obchodná inšpekcia, Bajkalská 21/A, 827 99 Bratislava',
     seat: 'Sídlo',
     register: 'Zápis',
     ico: 'IČO',

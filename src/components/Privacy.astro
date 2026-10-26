@@ -8,14 +8,22 @@ interface Props {
 }
 const { lang } = Astro.props;
 const d = t(lang);
-const company = `${site.legalName}, ${site.seat}, IČO ${site.ico}, ${site.register}`;
+const f = d.footer;
+const company = [
+  `${f.seat}: ${site.seat}`,
+  `${f.ico}: ${site.ico}`,
+  `${f.dic}: ${site.dic}`,
+  `${f.register}: ${site.register}`,
+  `${f.authority}: ${f.authorityName}`,
+];
 
 const sections: Record<Lang, Section[]> = {
   sk: [
     {
       h: 'Kto spracúva vaše údaje',
+      lead: `Prevádzkovateľom je spoločnosť ${site.legalName}, Kurogan je jej značka.`,
+      ul: company,
       p: [
-        `Prevádzkovateľom je ${company}. Kurogan je značka tejto spoločnosti.`,
         'Zodpovednú osobu sme nevymenovali, so všetkými otázkami o osobných údajoch sa obráťte priamo na nás.',
       ],
       email: 'E-mail:',
@@ -83,8 +91,9 @@ const sections: Record<Lang, Section[]> = {
   en: [
     {
       h: 'Who processes your data',
+      lead: `The controller is ${site.legalName}; Kurogan is its brand.`,
+      ul: company,
       p: [
-        `The controller is ${company}. Kurogan is a brand of this company.`,
         'We have not appointed a data protection officer, so please contact us directly with any question about personal data.',
       ],
       email: 'Email:',

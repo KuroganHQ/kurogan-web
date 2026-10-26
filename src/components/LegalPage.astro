@@ -7,6 +7,7 @@ import Placeholder from './Placeholder.astro';
 
 export interface Section {
   h: string;
+  lead?: string;
   p?: string[];
   ul?: string[];
   email?: string;
@@ -33,6 +34,7 @@ const d = t(lang);
           sections.map((s) => (
             <Fragment>
               <h2>{s.h}</h2>
+              {s.lead && <p>{s.lead}</p>}
               {s.ul && (
                 <ul>
                   {s.ul.map((item) => (

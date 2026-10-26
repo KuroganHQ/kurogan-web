@@ -311,8 +311,9 @@ export const en: Dict = {
     mail: 'Prefer email?',
   },
   footer: {
-    company: 'Company details',
-    name: 'Company',
+    contactLabel: 'Contact',
+    authority: 'Supervisory authority',
+    authorityName: 'Slovak Trade Inspection (Slovenská obchodná inšpekcia), Bajkalská 21/A, 827 99 Bratislava',
     seat: 'Registered office',
     register: 'Registered',
     ico: 'Company ID (IČO)',
