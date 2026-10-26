@@ -131,6 +131,10 @@ export const sk = {
         tab: 'Projekt',
         alt: 'Projekt v Kumibe: míľniky a požiadavky v stĺpcoch New, In progress, Done a Deployed.',
       },
+      {
+        tab: 'Report',
+        alt: 'Mesačný report v Kumibe: čo sme v októbri dodali po projektoch a čo sa ešte robí.',
+      },
     ],
   },
   services: {

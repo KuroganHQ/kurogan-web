@@ -150,6 +150,10 @@ export const en: Dict = {
         tab: 'Project',
         alt: 'Kumiba project board: milestones and requests in the columns New, In progress, Done and Deployed.',
       },
+      {
+        tab: 'Report',
+        alt: 'Kumiba monthly delivery report: what was delivered in October, by project, and what is still in progress.',
+      },
     ],
   },
   services: {

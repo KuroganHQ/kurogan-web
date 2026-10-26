@@ -1085,3 +1085,8 @@ html[data-theme='dark'] .theme-btn .i-moon {
 html[data-theme='dark'] .theme-btn .i-sun {
   display: block;
 }
+
+button:not(:disabled),
+[role='tab'] {
+  cursor: pointer;
+}
