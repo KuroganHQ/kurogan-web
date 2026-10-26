@@ -121,6 +121,7 @@ export const sk = {
     states: ['Nové', 'Robí sa', 'Hotové', 'Nasadené'],
     statesLabel: 'Cesta požiadavky v Kumibe',
     close: 'Žiadne čakanie na status meeting. Otvoríte Kumibu a viete.',
+    zoom: 'Zväčšiť screenshot',
     viewsLabel: 'Pohľady v Kumibe',
     views: [
       {

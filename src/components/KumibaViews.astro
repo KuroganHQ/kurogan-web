@@ -9,9 +9,11 @@ import reportsDark from '../assets/kumiba/reports-dark.png';
 
 interface Props {
   label: string;
+  zoom: string;
+  close: string;
   views: { tab: string; alt: string }[];
 }
-const { label, views } = Astro.props;
+const { label, zoom, close, views } = Astro.props;
 
 const shots = [
   { id: 'overview', light: overviewLight, dark: overviewDark },
@@ -19,7 +21,7 @@ const shots = [
   { id: 'reports', light: reportsLight, dark: reportsDark },
 ];
 const sizes = '(min-width: 768px) 58vw, 100vw';
-const widths = [840, 1680, 2520];
+const widths = [840, 1680, 2520, 3360];
 ---
 
 <div class="kumiba-views" data-kumiba-views>
@@ -33,24 +35,29 @@ const widths = [840, 1680, 2520];
           class="kumiba-views__panel"
           data-active={i === 0 ? '' : undefined}
         >
-          <Picture
-            src={s.light}
-            alt={views[i].alt}
-            formats={['avif', 'webp']}
-            {widths}
-            {sizes}
-            loading="lazy"
-            pictureAttributes={{ class: 'shot shot--light' }}
-          />
-          <Picture
-            src={s.dark}
-            alt={views[i].alt}
-            formats={['avif', 'webp']}
-            {widths}
-            {sizes}
-            loading="lazy"
-            pictureAttributes={{ class: 'shot shot--dark' }}
-          />
+          <button type="button" class="kumiba-views__zoom" data-kumiba-zoom aria-label={`${zoom}: ${views[i].tab}`}>
+            <Picture
+              src={s.light}
+              alt={views[i].alt}
+              formats={['avif', 'webp']}
+              {widths}
+              {sizes}
+              loading="lazy"
+              pictureAttributes={{ class: 'shot shot--light' }}
+            />
+            <Picture
+              src={s.dark}
+              alt={views[i].alt}
+              formats={['avif', 'webp']}
+              {widths}
+              {sizes}
+              loading="lazy"
+              pictureAttributes={{ class: 'shot shot--dark' }}
+            />
+            <span class="kumiba-views__zoom-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6" /></svg>
+            </span>
+          </button>
         </div>
       ))
     }
@@ -73,6 +80,10 @@ const widths = [840, 1680, 2520];
       ))
     }
   </div>
+  <dialog class="kumiba-zoom" aria-label={zoom} data-kumiba-dialog>
+    <button type="button" class="kumiba-zoom__close label" data-kumiba-close>{close}</button>
+    <div class="kumiba-zoom__scroll" tabindex="0" data-lenis-prevent></div>
+  </dialog>
 </div>
 
 <style>
@@ -110,6 +121,62 @@ const widths = [840, 1680, 2520];
   :global(html[data-theme='dark']) .kumiba-views__panel :global(.shot--light),
   :global(html:not([data-theme='dark'])) .kumiba-views__panel :global(.shot--dark) {
     display: none;
+  }
+  .kumiba-views__zoom {
+    position: relative;
+    display: block;
+    width: 100%;
+    cursor: zoom-in;
+  }
+  .kumiba-views__zoom-icon {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    background: var(--color-atrament);
+    color: var(--color-podklad);
+  }
+  .kumiba-views__zoom-icon svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .kumiba-zoom {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    background: var(--color-atrament);
+    color: var(--color-podklad);
+  }
+  .kumiba-zoom::backdrop {
+    background: var(--color-atrament);
+  }
+  .kumiba-zoom__close {
+    position: fixed;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 1;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    background: var(--color-podklad);
+    color: var(--color-atrament);
+    font-weight: 600;
+  }
+  .kumiba-zoom__scroll {
+    height: 100%;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .kumiba-zoom__scroll :global(img) {
+    display: block;
+    width: max(100%, 70rem);
+    max-width: none;
+    height: auto;
   }
   .kumiba-views__tabs {
     display: flex;

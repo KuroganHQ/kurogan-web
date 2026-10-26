@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import { ease, prefersReducedMotion } from '../engine';
+import { ease, prefersReducedMotion, startScroll, stopScroll } from '../engine';
 
 const panelOf = (tab: Element) => document.getElementById(tab.getAttribute('aria-controls') ?? '');
 
@@ -39,9 +39,28 @@ async function select(tab: HTMLElement) {
   });
 }
 
+function openZoom(trigger: HTMLElement) {
+  const dialog = trigger.closest('[data-kumiba-views]')?.querySelector<HTMLDialogElement>('[data-kumiba-dialog]');
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  const picture = trigger.querySelector(`.shot--${theme}`);
+  if (!dialog || !picture) return;
+  const copy = picture.cloneNode(true) as HTMLElement;
+  copy.querySelectorAll('source, img').forEach((el) => el.setAttribute('sizes', 'max(100vw, 70rem)'));
+  copy.querySelector('img')?.setAttribute('loading', 'eager');
+  dialog.querySelector('.kumiba-zoom__scroll')!.replaceChildren(copy);
+  stopScroll();
+  dialog.showModal();
+  dialog.addEventListener('close', startScroll, { once: true });
+}
+
 export function startViews() {
   document.addEventListener('click', (e) => {
-    const tab = (e.target as HTMLElement).closest<HTMLElement>('[data-kumiba-views] [role="tab"]');
+    const target = e.target as HTMLElement;
+    const zoom = target.closest<HTMLElement>('[data-kumiba-zoom]');
+    if (zoom) return openZoom(zoom);
+    const dialog = target.closest<HTMLDialogElement>('[data-kumiba-dialog]');
+    if (dialog && (target === dialog || target.closest('[data-kumiba-close]'))) return dialog.close();
+    const tab = target.closest<HTMLElement>('[data-kumiba-views] [role="tab"]');
     if (tab) void select(tab);
   });
   document.addEventListener('keydown', (e) => {

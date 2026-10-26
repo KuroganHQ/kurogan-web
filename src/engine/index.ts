@@ -46,6 +46,16 @@ function initPage() {
   ready = true;
   pageFns.forEach(runPageFn);
   requestAnimationFrame(() => ScrollTrigger.refresh());
+  let timer = 0;
+  const resized = new ResizeObserver(() => {
+    clearTimeout(timer);
+    timer = window.setTimeout(() => ScrollTrigger.refresh(), 150);
+  });
+  resized.observe(document.body);
+  cleanups.push(() => {
+    clearTimeout(timer);
+    resized.disconnect();
+  });
 }
 
 export async function boot(setup?: () => void) {
