@@ -23,6 +23,7 @@ function open(link: HTMLAnchorElement) {
   const Cal = cal();
   Cal('ui', {
     theme,
+    hideEventTypeDetails: true,
     cssVarsPerTheme: {
       light: { 'cal-brand': '#111213', 'cal-brand-text': '#f2f1ed' },
       dark: { 'cal-brand': '#e4572e', 'cal-brand-text': '#111213' },
