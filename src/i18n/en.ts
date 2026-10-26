@@ -308,10 +308,10 @@ export const en: Dict = {
     callLink: 'Book a free 30 min call',
     callPlaceholder: 'Cal.com link for the 30 min call',
     privacyNote: 'We use your details only to answer your enquiry.',
-    company: 'Company details',
+    mail: 'Prefer email?',
   },
   footer: {
-    contactLabel: 'Contact',
+    company: 'Company details',
     name: 'Company',
     seat: 'Registered office',
     register: 'Registered',

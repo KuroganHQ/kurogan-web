@@ -281,10 +281,10 @@ export const sk = {
     callLink: 'Rezervujte si 30 min hovor zdarma',
     callPlaceholder: 'Cal.com odkaz na 30 min hovor',
     privacyNote: 'Údaje použijeme len na odpoveď na váš dopyt.',
-    company: 'Fakturačné údaje',
+    mail: 'Radšej e-mail?',
   },
   footer: {
-    contactLabel: 'Kontakt',
+    company: 'Fakturačné údaje',
     name: 'Obchodné meno',
     seat: 'Sídlo',
     register: 'Zápis',
