@@ -312,7 +312,9 @@ export const en: Dict = {
   },
   footer: {
     contactLabel: 'Contact',
+    name: 'Company',
     seat: 'Registered office',
+    register: 'Registered',
     ico: 'Company ID (IČO)',
     dic: 'Tax ID (DIČ)',
     email: 'Email',

@@ -285,7 +285,9 @@ export const sk = {
   },
   footer: {
     contactLabel: 'Kontakt',
+    name: 'Obchodné meno',
     seat: 'Sídlo',
+    register: 'Zápis',
     ico: 'IČO',
     dic: 'DIČ',
     email: 'E-mail',
