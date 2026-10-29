@@ -1,6 +1,6 @@
 ---
 import { site } from '../data/site';
-import { t, type Lang } from '../i18n';
+import { routeAlternates, t, type Lang } from '../i18n';
 import LegalPage, { type Section } from './LegalPage.astro';
 
 interface Props {
@@ -165,7 +165,7 @@ const sections: Record<Lang, Section[]> = {
   lang={lang}
   title={d.privacy.title}
   description={d.privacy.description}
-  alternates={{ sk: '/ochrana-osobnych-udajov/', en: '/en/privacy/' }}
+  alternates={routeAlternates('privacy')}
   updated={lang === 'sk' ? 'Platné od 26. októbra 2026.' : 'Effective from 26 October 2026.'}
   sections={sections[lang]}
 />

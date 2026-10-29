@@ -1,5 +1,5 @@
 ---
-import { t, type Lang } from '../i18n';
+import { routeAlternates, t, type Lang } from '../i18n';
 import LegalPage, { type Section } from './LegalPage.astro';
 
 interface Props {
@@ -13,7 +13,7 @@ const sections: Record<Lang, Section[]> = {
     {
       h: 'Rozsah',
       p: [
-        'Vyhlásenie sa vzťahuje na web kurogan.sk vrátane anglickej verzie, prípadových štúdií a blogu. Zverejňujeme ho dobrovoľne, pretože chceme, aby web mohol používať každý.',
+        'Vyhlásenie sa vzťahuje na web kurogan.com vrátane slovenskej verzie, prípadových štúdií a blogu. Zverejňujeme ho dobrovoľne, pretože chceme, aby web mohol používať každý.',
       ],
     },
     {
@@ -50,7 +50,7 @@ const sections: Record<Lang, Section[]> = {
     {
       h: 'Scope',
       p: [
-        'This statement covers kurogan.sk, including the English version, case studies and the blog. We publish it voluntarily because we want everyone to be able to use the site.',
+        'This statement covers kurogan.com, including the Slovak version, case studies and the blog. We publish it voluntarily because we want everyone to be able to use the site.',
       ],
     },
     {
@@ -90,7 +90,7 @@ const sections: Record<Lang, Section[]> = {
   lang={lang}
   title={d.accessibility.title}
   description={d.accessibility.description}
-  alternates={{ sk: '/vyhlasenie-o-pristupnosti/', en: '/en/accessibility/' }}
+  alternates={routeAlternates('accessibility')}
   updated={lang === 'sk' ? 'Vyhlásenie bolo vypracované 26. októbra 2026.' : 'Prepared on 26 October 2026.'}
   sections={sections[lang]}
 />

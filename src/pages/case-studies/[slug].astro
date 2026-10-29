@@ -1,6 +1,6 @@
 ---
-import StudyPage from '../../../components/StudyPage.astro';
-import { getStudies, slugOf } from '../../../lib/content';
+import StudyPage from '../../components/StudyPage.astro';
+import { getStudies, slugOf } from '../../lib/content';
 
 export async function getStaticPaths() {
   const studies = await getStudies('en');

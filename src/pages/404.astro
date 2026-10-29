@@ -9,23 +9,23 @@ const en = t('en');
 const ticks = [1, 30, 60, 240, 1440, 2880, 10080, 20160];
 ---
 
-<Base lang="sk" title="404" description={sk.notFound.text} noindex>
+<Base lang="en" title="404" description={en.notFound.text} noindex>
   <section data-tone="base" class="flex min-h-[100svh] flex-col justify-center pb-16 pt-32">
     <div class="grid-12 gap-y-10">
       <p class="stamp col-span-4 text-mega leading-[0.85] text-hot-lg md:col-span-12" aria-hidden="true">404</p>
-      <h1 class="display col-span-4 text-xl md:col-span-8">{sk.notFound.title}</h1>
+      <h1 class="display col-span-4 text-xl md:col-span-8">{en.notFound.title}</h1>
       <div class="col-span-4 grid gap-6 md:col-span-6">
-        <p class="text-m">{sk.notFound.text}</p>
-        <p class="text-ui text-muted" lang="en">{en.notFound.title} {en.notFound.text}</p>
+        <p class="text-m">{en.notFound.text}</p>
+        <p class="text-ui text-muted" lang="sk">{sk.notFound.title} {sk.notFound.text}</p>
         <div class="flex flex-wrap gap-3">
-          <Button href="/">{sk.ui.backHome}</Button>
-          <Button href="/en/" variant="ghost"><span lang="en">{en.ui.backHome}</span></Button>
+          <Button href={en.routes.home}>{en.ui.backHome}</Button>
+          <Button href={sk.routes.home} variant="ghost"><span lang="sk">{sk.ui.backHome}</span></Button>
         </div>
       </div>
       <div class="lost col-span-4 md:col-span-12" aria-hidden="true">
         <div class="lost__line"></div>
         {ticks.map((m) => <span class="lost__tick" style={`--pos:${(rulePosition(m) * 0.82).toFixed(4)}`}></span>)}
-        <span class="lost__mark"><span>{sk.notFound.scale}</span></span>
+        <span class="lost__mark"><span>{en.notFound.scale}</span></span>
       </div>
     </div>
   </section>

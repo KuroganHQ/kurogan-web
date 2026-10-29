@@ -3,11 +3,11 @@ export const sk = {
   locale: 'sk-SK',
   ogLocale: 'sk_SK',
   routes: {
-    home: '/',
-    studies: '/pripadove-studie/',
-    blog: '/blog/',
-    privacy: '/ochrana-osobnych-udajov/',
-    accessibility: '/vyhlasenie-o-pristupnosti/',
+    home: '/sk/',
+    studies: '/sk/pripadove-studie/',
+    blog: '/sk/blog/',
+    privacy: '/sk/ochrana-osobnych-udajov/',
+    accessibility: '/sk/vyhlasenie-o-pristupnosti/',
   },
   meta: {
     title: 'Kurogan | Opravy, integrácie a systémy pre firmy',
@@ -28,10 +28,10 @@ export const sk = {
     backHome: 'Späť na úvod',
   },
   nav: [
-    { label: 'Služby', href: '/#sluzby' },
-    { label: 'Ako pracujeme', href: '/#ako-pracujeme' },
-    { label: 'Prípadové štúdie', href: '/pripadove-studie/' },
-    { label: 'Blog', href: '/blog/' },
+    { label: 'Služby', href: '/sk/#sluzby' },
+    { label: 'Ako pracujeme', href: '/sk/#ako-pracujeme' },
+    { label: 'Prípadové štúdie', href: '/sk/pripadove-studie/' },
+    { label: 'Blog', href: '/sk/blog/' },
   ],
   hero: {
     title: ['Chyba ráno,', 'oprava poobede.'],
