@@ -1,6 +1,6 @@
 ---
 import { services, site } from '../data/site';
-import { ids, t, type Lang } from '../i18n';
+import { ids, routeAlternates, t, type Lang } from '../i18n';
 import { getStudies, studyHref } from '../lib/content';
 import { showReferences } from '../lib/publish';
 import Base from '../layouts/Base.astro';
@@ -30,7 +30,7 @@ const faqLd = {
 };
 ---
 
-<Base lang={lang} jsonLd={[faqLd]} alternates={{ sk: '/', en: '/en/' }}>
+<Base lang={lang} jsonLd={[faqLd]} alternates={routeAlternates('home')}>
   <section data-tone="base" class="hero flex min-h-[100svh] flex-col xl:min-h-[min(100svh,60rem)] pb-10 pt-28 md:pb-14 md:pt-32" data-gauge-label="Kurogan">
     <div class="grid-12">
       <h1 class:list={['display col-span-4 md:col-span-12', lang === 'en' ? 'hero-title hero-title--en' : 'hero-title']} data-split="lines" data-intro>

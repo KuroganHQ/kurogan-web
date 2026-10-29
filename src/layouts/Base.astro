@@ -1,7 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import { site } from '../data/site';
-import { t, type Alternates, type Lang } from '../i18n';
+import { routeAlternates, t, type Alternates, type Lang } from '../i18n';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
@@ -22,7 +22,7 @@ const {
   title,
   description = d0.meta.description,
   image = Astro.props.lang === 'en' ? '/og-en.png' : '/og.png',
-  alternates = { sk: '/', en: '/en/' },
+  alternates = routeAlternates('home'),
   type = 'website',
   jsonLd = [],
   noindex = false,
@@ -43,7 +43,6 @@ const org = {
   areaServed: ['SK', 'CZ', 'AT', 'DE', 'CH'],
   sameAs: site.socials.map((s) => s.href),
 };
-const rss = lang === 'sk' ? '/blog/rss.xml' : '/en/blog/rss.xml';
 ---
 
 <!doctype html>
@@ -57,8 +56,8 @@ const rss = lang === 'sk' ? '/blog/rss.xml' : '/en/blog/rss.xml';
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="alternate" hreflang="sk" href={abs(alternates.sk)} />
     <link rel="alternate" hreflang="en" href={abs(alternates.en)} />
-    <link rel="alternate" hreflang="x-default" href={abs(alternates.sk)} />
-    <link rel="alternate" type="application/rss+xml" title={`Kurogan blog (${lang.toUpperCase()})`} href={rss} />
+    <link rel="alternate" hreflang="x-default" href={abs(alternates.en)} />
+    <link rel="alternate" type="application/rss+xml" title={`Kurogan blog (${lang.toUpperCase()})`} href={`${d.routes.blog}rss.xml`} />
     <meta name="theme-color" content="#f2f1ed" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />

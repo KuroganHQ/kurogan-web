@@ -5,11 +5,11 @@ export const en: Dict = {
   locale: 'en-GB',
   ogLocale: 'en_GB',
   routes: {
-    home: '/en/',
-    studies: '/en/case-studies/',
-    blog: '/en/blog/',
-    privacy: '/en/privacy/',
-    accessibility: '/en/accessibility/',
+    home: '/',
+    studies: '/case-studies/',
+    blog: '/blog/',
+    privacy: '/privacy/',
+    accessibility: '/accessibility/',
   },
   meta: {
     title: 'Kurogan | Fixes, integrations and business systems',
@@ -30,10 +30,10 @@ export const en: Dict = {
     backHome: 'Back to the homepage',
   },
   nav: [
-    { label: 'Services', href: '/en/#services' },
-    { label: 'How we work', href: '/en/#how-we-work' },
-    { label: 'Case studies', href: '/en/case-studies/' },
-    { label: 'Blog', href: '/en/blog/' },
+    { label: 'Services', href: '/#services' },
+    { label: 'How we work', href: '/#how-we-work' },
+    { label: 'Case studies', href: '/case-studies/' },
+    { label: 'Blog', href: '/blog/' },
   ],
   hero: {
     title: ['Broken in the morning.', 'Fixed by the afternoon.'],

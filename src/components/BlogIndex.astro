@@ -1,5 +1,5 @@
 ---
-import { contactHref, t, type Lang } from '../i18n';
+import { contactHref, routeAlternates, t, type Lang } from '../i18n';
 import { formatDate, getPosts, postHref, readingTime } from '../lib/content';
 import Base from '../layouts/Base.astro';
 import Button from './Button.astro';
@@ -14,7 +14,7 @@ const b = d.blog;
 const posts = await getPosts(lang);
 ---
 
-<Base lang={lang} title={b.title} description={b.description} alternates={{ sk: '/blog/', en: '/en/blog/' }}>
+<Base lang={lang} title={b.title} description={b.description} alternates={routeAlternates('blog')}>
   <PageHead title={b.title} intro={b.intro}>
     <p class="col-span-4 md:col-span-12">
       <a class="prose-link label inline-block py-1" href={`${d.routes.blog}rss.xml`}>{b.rss}</a>

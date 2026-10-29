@@ -11,7 +11,7 @@ the brief summary, the concept and the system so later passes stay consistent.
 - **Job:** get a problem described ("Popíšte nám problém") or a 30 min call booked.
 - **Differentiator:** concrete, conditioned time promises (30 min response 24/7, critical fix within hours,
   most features in 2 days, first usable product in 2 weeks) and the client seeing status in Kumiba.
-- **Language:** SK primary at `/`, EN at `/en/`, hreflang pairs.
+- **Language:** EN primary at `/` (`x-default`), SK at `/sk/`, hreflang pairs.
 - **Constraints:** no AI clichés, AI not in the hero, every promise shown with its condition, missing facts
   as visible placeholders, case studies and blog as content collections from day one.
 

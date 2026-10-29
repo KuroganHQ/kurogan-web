@@ -1,6 +1,6 @@
 # Kurogan web
 
-Landing page, case studies and blog for Kurogan (a brand of Cerny Systems s.r.o.). SK at `/`, EN at `/en/`.
+Landing page, case studies and blog for Kurogan (a brand of Cerny Systems s.r.o.). EN at `/`, SK at `/sk/`.
 Design system and concept: [DESIGN.md](DESIGN.md).
 
 Stack: Astro 7 (static), Tailwind 4, TypeScript, MDX, GSAP + Lenis, Vite+ (`vp`) for tests, lint and format.
@@ -17,7 +17,7 @@ pnpm exec astro check          # typecheck
 node scripts/og.mjs            # re-render og.png, og-en.png and PNG favicons
 ```
 
-`SITE_URL` overrides the production URL (`https://kurogan.sk`) for local QA or preview builds.
+`SITE_URL` overrides the production URL (`https://kurogan.com`) for local QA or preview builds.
 
 ## Content
 

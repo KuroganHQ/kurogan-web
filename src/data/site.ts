@@ -3,8 +3,7 @@
 export const site = {
   name: 'Kurogan',
   legalName: 'Cerny Systems s. r. o.',
-  url: 'https://kurogan.sk',
-  enUrl: 'https://kurogan.sk/en/',
+  url: 'https://kurogan.com',
   seat: 'Športová 542/5, 922 21 Moravany nad Váhom',
   ico: '57816662',
   dic: '2123317262',
