@@ -8,9 +8,9 @@ export const site = {
   ico: '57816662',
   dic: '2123317262',
   register: 'Obchodný register Okresného súdu Trnava, oddiel Sro, vložka č. 64563/T',
-  email: null as string | null,
+  email: 'info@kurogan.com',
   calLink: 'https://cal.com/matej-cerny-3qdxg3/30min',
-  contactEndpoint: null as string | null, // Cloudflare Worker URL that receives the contact form
+  contactEndpoint: 'https://contact.kurogan.com/', // Cloudflare Worker in worker/ that emails the contact form
   cfBeaconToken: null as string | null, // Cloudflare Web Analytics token (cookieless)
   socials: [] as { label: string; href: string }[],
 };

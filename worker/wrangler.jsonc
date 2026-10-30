@@ -1,0 +1,15 @@
+{
+  "name": "kurogan-contact",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "contact.kurogan.com", "custom_domain": true }],
+  "observability": { "enabled": true },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "info@kurogan.com",
+      "allowed_sender_addresses": ["form@kurogan.com"],
+    },
+  ],
+}
