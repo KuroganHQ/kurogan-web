@@ -25,8 +25,8 @@ export const en: Dict = {
     langSwitch: { label: 'SK', aria: 'Slovenská verzia' },
     cta: 'Describe your problem',
     home: 'Home',
-    placeholder: 'Placeholder',
-    draftBanner: 'Template sample. This content is not published and will not appear in production.',
+    placeholder: 'Not published',
+    draftBanner: 'Draft. This content is not published and will not appear in production.',
     backHome: 'Back to the homepage',
   },
   nav: [

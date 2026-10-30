@@ -23,8 +23,8 @@ export const sk = {
     langSwitch: { label: 'EN', aria: 'English version' },
     cta: 'Popíšte nám problém',
     home: 'Úvod',
-    placeholder: 'Placeholder',
-    draftBanner: 'Ukážka šablóny. Tento obsah nie je zverejnený a v produkcii sa nezobrazí.',
+    placeholder: 'Nezverejnené',
+    draftBanner: 'Koncept. Tento obsah nie je zverejnený a v produkcii sa nezobrazí.',
     backHome: 'Späť na úvod',
   },
   nav: [
