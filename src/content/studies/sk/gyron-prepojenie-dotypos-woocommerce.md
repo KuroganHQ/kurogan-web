@@ -6,7 +6,7 @@ translationKey: gyron-dotypos
 client: Gyron
 industry: E-shop s potrebami pre farmu a záhradu
 service: integracia
-problem: 'Gyron predáva cez internet potreby pre chov hydiny a farmu, záhradu a krmivá. V katalógu má 688 produktov. Skutočný sklad a ceny viedla pokladňa Dotypos. Zamestnanci ručne prepisovali ceny a zľavy do e-shopu a každú objednávku odpisovali zo skladu v pokladni sami, najmenej 5 minút na objednávku.'
+problem: 'Gyron predáva cez internet potreby pre chov hydiny a farmu, záhradu a krmivá. V katalógu má 688 produktov. Skutočný sklad a ceny viedla pokladňa Dotypos. Správca e-shopu ručne kontroloval SKU a cenu každého produktu a prepisoval ceny a zľavy, no dostupnosť sa ustrážiť nedala, takže si zákazníci často objednali tovar v zlej cene alebo taký, ktorý nebol skladom. K tomu sa každá objednávka musela ručne odpísať zo skladu v pokladni, najmenej 5 minút na objednávku.'
 whatWeDid: 'Postavili sme plugin pre WordPress, ktorý prepojil Dotypos a WooCommerce oboma smermi. Sklad, dostupnosť, ceny a EAN kódy idú z pokladne do e-shopu a každá objednávka odpíše svoje položky zo skladu v Dotypose práve raz.'
 result:
   value: '35+ h'
@@ -19,9 +19,13 @@ timeline:
   - label: 'Webhooky, synchronizácia EAN, nasadené'
     duration: '1 týždeň'
 technologies: ['WordPress', 'WooCommerce', 'PHP 8.1', 'Dotypos API', 'Webhooky', 'Action Scheduler']
+quote:
+  text: 'Predtým som musel pri každom produkte ručne kontrolovať SKU a predajnú cenu, no všetko sa ustrážiť nedalo, hlavne dostupnosť, takže si ľudia často objednali tovar v zlej cene alebo taký, ktorý nebol skladom. Odkedy systém beží, so stavom skladu, označením tovaru ani cenami nemám takmer žiadnu starosť, všetko je automatické. Výsledná cena bola polovičná oproti dohodnutému stropu a hotové to bolo skôr, ako sme sa dohodli.'
+  author: Adam Jurik
+  role: admin e-shopu Gyronshop.sk
 consent: true
 date: 2026-10-30
-draft: true
+draft: false
 ---
 
 E-shop [gyronshop.sk](https://gyronshop.sk) beží na WooCommerce, pokladňa na Dotypose. Do júla 2026 ich spájal jedine človek, ktorý prepisoval čísla.
@@ -44,3 +48,11 @@ Za posledný štvrťrok prišlo do e-shopu 416 objednávok. Pred pluginom zamest
 Dnes to nerobí nikto. Objednávka odpíše svoje položky sama, keď dosiahne zvolený stav.
 
 Aj ceny a zľavy sa predtým do e-shopu prepisovali ručne. Dnes je cena alebo akciová cena zmenená v pokladni v e-shope do pár sekúnd.
+
+## Ako to prebiehalo
+
+Vopred sme sa dohodli, čo má plugin vedieť, a na cenovom strope. Výsledná cena vyšla na polovicu. Dohodnutý odhad bol mesiac, samotný plugin vznikol za týždeň, od 16. do 22. júla 2026.
+
+## Pre koho sa to hodí
+
+Pre e-shop na WordPresse a WooCommerce, ktorý vedie sklad v Dotykačke (Dotypos) a nechce platiť mesačný poplatok za hotový konektor. Plugin komunikuje priamo s API Dotyposu, takže sa dá upraviť podľa toho, ako konkrétny e-shop funguje.

@@ -6,7 +6,7 @@ translationKey: gyron-dotypos
 client: Gyron
 industry: Farm and garden supplies e-shop
 service: integracia
-problem: 'Gyron sells poultry and farming supplies, garden goods and feed online, with 688 products in the catalogue. The Dotypos POS held the real stock and prices. Staff retyped prices and discounts into the e-shop by hand and deducted every order from the POS stock themselves, at least 5 minutes per order.'
+problem: 'Gyron sells poultry and farming supplies, garden goods and feed online, with 688 products in the catalogue. The Dotypos POS held the real stock and prices. The shop admin checked every product’s SKU and price by hand and retyped prices and discounts, but availability slipped through, so customers often ordered items at the wrong price or out of stock. On top of that, every order had to be deducted from the POS stock by hand, at least 5 minutes per order.'
 whatWeDid: 'We built a WordPress plugin that connects Dotypos and WooCommerce in both directions. Stock, availability, prices and EAN codes flow from the POS to the shop, and every order deducts its items from the POS stock exactly once.'
 result:
   value: '35+ h'
@@ -19,9 +19,13 @@ timeline:
   - label: 'Webhooks, EAN sync, deployed'
     duration: '1 week'
 technologies: ['WordPress', 'WooCommerce', 'PHP 8.1', 'Dotypos API', 'Webhooks', 'Action Scheduler']
+quote:
+  text: 'Before, I had to check the SKU and selling price of every product by hand, but there was no way to keep track of everything, especially availability, so people often ordered items at the wrong price or ones that were out of stock. Since the system went live, I have almost no worries about stock, product codes or pricing. Everything is automatic. The final price was half of the agreed ceiling, and it was done sooner than we agreed.'
+  author: Adam Jurik
+  role: e-shop admin, Gyronshop.sk
 consent: true
 date: 2026-10-30
-draft: true
+draft: false
 ---
 
 The shop runs on WooCommerce at [gyronshop.sk](https://gyronshop.sk). The till runs on Dotypos. Until July 2026 the only link between them was a person retyping numbers.
@@ -44,3 +48,11 @@ In the last quarter the shop took 416 orders. Before the plugin, staff deducted 
 Now nobody does it. The order deducts its own items when it reaches the chosen status.
 
 Prices and discounts used to be retyped into the shop by hand too. Now a price or sale price changed at the till is live in the shop within seconds.
+
+## How it went
+
+We agreed up front on what the plugin had to do and on a price ceiling. The final price came in at half of it. The agreed estimate was a month. The plugin itself took a week to build, 16 to 22 July 2026.
+
+## Who this fits
+
+A WooCommerce shop on WordPress that keeps its stock in Dotypos (Dotykačka) and does not want to pay a monthly fee for a ready-made connector. The plugin talks to the Dotypos API directly, so it can be adjusted to how each shop works.
