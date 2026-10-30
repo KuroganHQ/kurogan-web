@@ -22,7 +22,7 @@ timeline:
     duration: '2 dni'
   - label: 'Nasadené na gyronshop.sk'
     duration: 'V prevádzke'
-technologies: ['WordPress', 'WooCommerce', 'PHP 8.1', 'Dotypos API', 'Webhooky', 'Action Scheduler']
+technologies: ['WordPress', 'WooCommerce', 'PHP', 'Dotypos API', 'Webhooky', 'Action Scheduler']
 quote:
   text: 'Predtým som musel pri každom produkte ručne kontrolovať SKU a predajnú cenu, no všetko sa ustrážiť nedalo, hlavne dostupnosť, takže si ľudia často objednali tovar v zlej cene alebo taký, ktorý nebol skladom. Odkedy systém beží, so stavom skladu, označením tovaru ani cenami nemám takmer žiadnu starosť, všetko je automatické. Výsledná cena bola polovičná oproti dohodnutému stropu a hotové to bolo skôr, ako sme sa dohodli.'
   author: Adam Jurik

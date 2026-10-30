@@ -22,7 +22,7 @@ timeline:
     duration: '2 days'
   - label: 'Deployed on gyronshop.sk'
     duration: 'Live'
-technologies: ['WordPress', 'WooCommerce', 'PHP 8.1', 'Dotypos API', 'Webhooks', 'Action Scheduler']
+technologies: ['WordPress', 'WooCommerce', 'PHP', 'Dotypos API', 'Webhooks', 'Action Scheduler']
 quote:
   text: 'Before, I had to check the SKU and selling price of every product by hand, but there was no way to keep track of everything, especially availability, so people often ordered items at the wrong price or ones that were out of stock. Since the system went live, I have almost no worries about stock, product codes or pricing. Everything is automatic. The final price was half of the agreed ceiling, and it was done sooner than we agreed.'
   author: Adam Jurik
