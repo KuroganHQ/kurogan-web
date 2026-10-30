@@ -82,8 +82,7 @@ const org = {
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
     <script is:inline>
       document.documentElement.classList.add('js');
-      document.documentElement.dataset.theme =
-        localStorage.getItem('theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = localStorage.getItem('theme') ?? 'light';
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
     </script>
     <ClientRouter fallback="swap" />
