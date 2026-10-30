@@ -12,12 +12,12 @@ result:
   value: '35+ h'
   label: 'a quarter saved on order stock deductions alone'
 timeline:
-  - label: 'Dotypos connection, stock and price sync'
-    duration: '1 day'
-  - label: 'Automatic and manual product pairing, stock returns'
-    duration: '6 days'
-  - label: 'Webhooks, EAN sync, deployed'
+  - label: 'Development: two-way sync and product pairing'
     duration: '1 week'
+  - label: 'Testing'
+    duration: '2 days'
+  - label: 'Deployed on gyronshop.sk'
+    duration: 'Live'
 technologies: ['WordPress', 'WooCommerce', 'PHP 8.1', 'Dotypos API', 'Webhooks', 'Action Scheduler']
 quote:
   text: 'Before, I had to check the SKU and selling price of every product by hand, but there was no way to keep track of everything, especially availability, so people often ordered items at the wrong price or ones that were out of stock. Since the system went live, I have almost no worries about stock, product codes or pricing. Everything is automatic. The final price was half of the agreed ceiling, and it was done sooner than we agreed.'
@@ -51,8 +51,8 @@ Prices and discounts used to be retyped into the shop by hand too. Now a price o
 
 ## How it went
 
-We agreed up front on what the plugin had to do and on a price ceiling. The final price came in at half of it. The agreed estimate was a month. The plugin itself took a week to build, 16 to 22 July 2026.
+We agreed up front on what the plugin had to do and on a price ceiling. The final price came in at half of it. The agreed estimate was a month. Development took a week, 16 to 22 July 2026, and testing two more days.
 
 ## Who this fits
 
-A WooCommerce shop on WordPress that keeps its stock in Dotypos (Dotykačka) and does not want to pay a monthly fee for a ready-made connector. The plugin talks to the Dotypos API directly, so it can be adjusted to how each shop works.
+WooCommerce shops on WordPress that keep their stock in Dotypos (Dotykačka) and do not want a monthly connector subscription. The plugin is available for an annual license fee. It talks to the Dotypos API directly, so on request we tune it to how your shop works. [Get in touch](/#contact) and tell us what your shop needs.
