@@ -41,9 +41,12 @@ One Cloudflare Worker, `kurogan-web` (account "MatCer - personal"), serves `dist
 [`wrangler.jsonc`](wrangler.jsonc). Its code in `src/worker.ts` handles two things:
 
 - `kurogan.sk`, `www.kurogan.sk` and `www.kurogan.com` answer with a 301 to `kurogan.com` (`.sk` hosts land under
-  `/sk/`, path and query kept).
+  `/sk/`, path and query kept), and so does plain `http://kurogan.com`.
 - The contact form posts same-origin to `/api/contact`, which emails each submission from `form@kurogan.com` to
   `info@kurogan.com` through the Email Service `send_email` binding.
+
+`kurogan.com` is attached as the route `kurogan.com/*`, which needs the zone's proxied apex record left from Pages
+to stay. The other three hosts are Worker custom domains.
 
 Asset routing can't match on host, so the Worker runs before every request except `/_astro/*` and `/fonts/*`
 and hands the rest to the assets. `public/_headers`, the 404 page and trailing-slash redirects apply as on Pages.

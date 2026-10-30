@@ -78,7 +78,7 @@ const contact = async (request: Request, env: Env, origin: string): Promise<Resp
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    const target = REDIRECTS[url.hostname];
+    const target = url.origin === 'http://kurogan.com' ? 'https://kurogan.com' : REDIRECTS[url.hostname];
     if (target) return Response.redirect(target + url.pathname + url.search, 301);
     if (url.pathname === '/api/contact') return contact(request, env, url.origin);
     return env.ASSETS.fetch(request);

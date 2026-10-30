@@ -5,7 +5,7 @@
   "workers_dev": false,
   "preview_urls": true,
   "routes": [
-    { "pattern": "kurogan.com", "custom_domain": true },
+    { "pattern": "kurogan.com/*", "zone_name": "kurogan.com" },
     { "pattern": "www.kurogan.com", "custom_domain": true },
     { "pattern": "kurogan.sk", "custom_domain": true },
     { "pattern": "www.kurogan.sk", "custom_domain": true },

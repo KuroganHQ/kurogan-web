@@ -154,6 +154,12 @@ describe('hosts', () => {
     }
   });
 
+  it('upgrades plain http on kurogan.com to https', async () => {
+    const res = await go('http://kurogan.com/sk/?a=1');
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe('https://kurogan.com/sk/?a=1');
+  });
+
   it('serves static assets on kurogan.com', async () => {
     const res = await go('https://kurogan.com/sk/');
     expect(await res.text()).toBe('asset /sk/');
