@@ -37,31 +37,30 @@ node scripts/og.mjs            # re-render og.png, og-en.png and PNG favicons
 
 ## Deploy
 
-Cloudflare Pages project `kurogan-web` (account "MatCer - personal"), preview deployments only until the
-domains are bought:
+One Cloudflare Worker, `kurogan-web` (account "MatCer - personal"), serves `dist/` as static assets from
+[`wrangler.jsonc`](wrangler.jsonc). Its code in `src/worker.ts` handles two things:
 
-```sh
-SHOW_DRAFTS=true SITE_URL=https://preview.kurogan-web.pages.dev pnpm build
-pnpm dlx wrangler pages deploy dist --project-name kurogan-web --branch preview
-```
+- `kurogan.sk`, `www.kurogan.sk` and `www.kurogan.com` answer with a 301 to `kurogan.com` (`.sk` hosts land under
+  `/sk/`, path and query kept).
+- The contact form posts same-origin to `/api/contact`, which emails each submission from `form@kurogan.com` to
+  `info@kurogan.com` through the Email Service `send_email` binding.
 
-The contact form posts to the `kurogan-contact` Worker in `worker/` (`contact.kurogan.com`). It emails each
-submission from `form@kurogan.com` to `info@kurogan.com` through the Email Service `send_email` binding:
+Asset routing can't match on host, so the Worker runs before every request except `/_astro/*` and `/fonts/*`
+and hands the rest to the assets. `public/_headers`, the 404 page and trailing-slash redirects apply as on Pages.
 
-```sh
-cd worker && CLOUDFLARE_ACCOUNT_ID=f7ef651ac2c2b622bdd2ad3861e75080 pnpm dlx wrangler deploy
-```
-
-Production is the `main` branch of the Pages project on `kurogan.com`:
+Production on `kurogan.com`:
 
 ```sh
 pnpm build
-pnpm dlx wrangler pages deploy dist --project-name kurogan-web --branch main
+CLOUDFLARE_ACCOUNT_ID=f7ef651ac2c2b622bdd2ad3861e75080 pnpm dlx wrangler deploy
 ```
 
-The `kurogan-redirect` Worker in `redirect/` answers `kurogan.sk`, `www.kurogan.sk` and `www.kurogan.com` with a 301
-to `kurogan.com` (`.sk` hosts land under `/sk/`, path and query kept):
+Preview (drafts included) on `https://preview-kurogan-web.cernymatej2000-cloudflare.workers.dev`, without touching
+production:
 
 ```sh
-cd redirect && CLOUDFLARE_ACCOUNT_ID=f7ef651ac2c2b622bdd2ad3861e75080 pnpm dlx wrangler deploy
+SHOW_DRAFTS=true SITE_URL=https://preview-kurogan-web.cernymatej2000-cloudflare.workers.dev pnpm build
+CLOUDFLARE_ACCOUNT_ID=f7ef651ac2c2b622bdd2ad3861e75080 pnpm dlx wrangler versions upload --preview-alias preview
 ```
+
+Preview URLs have no Workers logs, so check form sends on production.

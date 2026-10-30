@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vite-plus/test';
-import worker, { type Env } from './index';
+import worker, { type Env } from './worker';
 
 type Sent = Parameters<Env['EMAIL']['send']>[0];
 
 const fakeEnv = (fail = false) => {
   const sent: Sent[] = [];
   const env: Env = {
+    ASSETS: { fetch: async (request) => new Response('asset ' + new URL(request.url).pathname) },
     EMAIL: {
       send: async (message) => {
         if (fail) throw new Error('boom');
@@ -21,12 +22,16 @@ const valid = { problem: 'Our app is slow', email: 'jan@firma.sk', name: 'Firma'
 
 type Fields = Record<string, string | undefined>;
 
-const post = (fields: Fields, origin: string | null = 'https://kurogan.com') => {
+const post = (
+  fields: Fields,
+  origin: string | null = 'https://kurogan.com',
+  url = 'https://kurogan.com/api/contact',
+) => {
   const body = new FormData();
   for (const [k, v] of Object.entries(fields)) if (v !== undefined) body.append(k, v);
   const headers = new Headers();
   if (origin) headers.set('Origin', origin);
-  return new Request('https://kurogan-contact.workers.dev/', { method: 'POST', body, headers });
+  return new Request(url, { method: 'POST', body, headers });
 };
 
 const submit = async (fields: Fields, origin?: string | null) => {
@@ -35,11 +40,10 @@ const submit = async (fields: Fields, origin?: string | null) => {
   return { res, sent };
 };
 
-describe('contact worker', () => {
+describe('contact form', () => {
   it('emails a valid submission to info@kurogan.com', async () => {
     const { res, sent } = await submit(valid);
     expect(res.status).toBe(200);
-    expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://kurogan.com');
     expect(sent).toHaveLength(1);
     const [m] = sent;
     expect(m.from).toEqual({ email: 'form@kurogan.com', name: 'Kurogan web' });
@@ -59,24 +63,26 @@ describe('contact worker', () => {
 
   it('rejects other methods with 405', async () => {
     const { env, sent } = fakeEnv();
-    const res = await worker.fetch(new Request('https://kurogan-contact.workers.dev/'), env);
+    const res = await worker.fetch(new Request('https://kurogan.com/api/contact'), env);
     expect(res.status).toBe(405);
     expect(res.headers.get('Allow')).toBe('POST');
     expect(sent).toHaveLength(0);
   });
 
   it('rejects a foreign or missing Origin with 403', async () => {
-    for (const origin of ['https://evil.example', null]) {
+    for (const origin of ['https://evil.example', 'https://www.kurogan.com', null]) {
       const { res, sent } = await submit(valid, origin);
       expect(res.status).toBe(403);
       expect(sent).toHaveLength(0);
     }
   });
 
-  it('accepts the preview origin', async () => {
-    const { res } = await submit(valid, 'https://preview.kurogan-web.pages.dev');
+  it('accepts a same-origin post on the preview host', async () => {
+    const preview = 'https://preview-kurogan-web.example.workers.dev';
+    const { env, sent } = fakeEnv();
+    const res = await worker.fetch(post(valid, preview, preview + '/api/contact'), env);
     expect(res.status).toBe(200);
-    expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://preview.kurogan-web.pages.dev');
+    expect(sent).toHaveLength(1);
   });
 
   it('pretends success for a filled honeypot without sending', async () => {
@@ -96,7 +102,6 @@ describe('contact worker', () => {
   ])('rejects %s with 400 without sending', async (_, patch) => {
     const { res, sent } = await submit({ ...valid, ...patch });
     expect(res.status).toBe(400);
-    expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://kurogan.com');
     expect(sent).toHaveLength(0);
   });
 
@@ -124,5 +129,33 @@ describe('contact worker', () => {
     const { env } = fakeEnv(true);
     const res = await worker.fetch(post(valid), env);
     expect(res.status).toBe(502);
+  });
+});
+
+describe('hosts', () => {
+  const go = (url: string) => worker.fetch(new Request(url), fakeEnv().env);
+
+  it('sends kurogan.sk to the Slovak site, keeping path and query', async () => {
+    const res = await go('http://kurogan.sk/blog/x/?a=1');
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe('https://kurogan.com/sk/blog/x/?a=1');
+  });
+
+  it('sends www.kurogan.sk root to /sk/', async () => {
+    const res = await go('https://www.kurogan.sk/');
+    expect(res.headers.get('Location')).toBe('https://kurogan.com/sk/');
+  });
+
+  it('sends www.kurogan.com to the apex without a language prefix, even for the API path', async () => {
+    for (const path of ['/case-studies/?a=1', '/api/contact']) {
+      const res = await go('https://www.kurogan.com' + path);
+      expect(res.status).toBe(301);
+      expect(res.headers.get('Location')).toBe('https://kurogan.com' + path);
+    }
+  });
+
+  it('serves static assets on kurogan.com', async () => {
+    const res = await go('https://kurogan.com/sk/');
+    expect(await res.text()).toBe('asset /sk/');
   });
 });
