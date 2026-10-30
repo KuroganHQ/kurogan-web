@@ -21,12 +21,12 @@ node scripts/og.mjs            # re-render og.png, og-en.png and PNG favicons
 
 ## Content
 
-| What | Where |
-|---|---|
-| All page copy (SK / EN) | `src/i18n/sk.ts`, `src/i18n/en.ts` |
+| What                              | Where                                                              |
+| --------------------------------- | ------------------------------------------------------------------ |
+| All page copy (SK / EN)           | `src/i18n/sk.ts`, `src/i18n/en.ts`                                 |
 | Company data, links, placeholders | `src/data/site.ts` (every `null` renders as a visible placeholder) |
-| Case studies | `src/content/studies/<sk|en>/<slug>.md` |
-| Blog posts | `src/content/blog/<sk|en>/<slug>.md` |
+| Case studies                      | `src/content/studies/<sk                                           | en>/<slug>.md` |
+| Blog posts                        | `src/content/blog/<sk                                              | en>/<slug>.md` |
 
 - A new case study or post is a new Markdown/MDX file. The schema is in `src/content.config.ts`.
 - The SK and EN versions of one entry share a `translationKey` (hreflang pairs).
