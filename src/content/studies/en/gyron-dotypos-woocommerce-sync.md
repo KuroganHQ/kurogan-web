@@ -1,16 +1,16 @@
 ---
 title: 'Gyron: an e-shop and a POS with the same stock, without retyping'
-description: 'Gyron’s e-shop and Dotypos POS now share stock and prices on their own. Orders deduct POS stock automatically, about 11 hours a week by the shop’s estimate.'
+description: 'Gyron’s e-shop and Dotypos POS now share stock, prices and discounts on their own. Order stock deductions alone save 35+ hours a quarter, at a conservative estimate.'
 lang: en
 translationKey: gyron-dotypos
 client: Gyron
 industry: Farm and garden supplies e-shop
 service: integracia
-problem: 'Gyron sells poultry and farming supplies, garden goods and feed online, with 688 products in the catalogue. The Dotypos POS held the real stock and prices. Staff kept the e-shop in step by hand and deducted every sold product from the POS stock themselves, at least 5 minutes per product.'
+problem: 'Gyron sells poultry and farming supplies, garden goods and feed online, with 688 products in the catalogue. The Dotypos POS held the real stock and prices. Staff retyped prices and discounts into the e-shop by hand and deducted every order from the POS stock themselves, at least 5 minutes per order.'
 whatWeDid: 'We built a WordPress plugin that connects Dotypos and WooCommerce in both directions. Stock, availability, prices and EAN codes flow from the POS to the shop, and every order deducts its items from the POS stock exactly once.'
 result:
-  value: '11 h'
-  label: 'a week no longer spent copying orders into the POS'
+  value: '35+ h'
+  label: 'a quarter saved on order stock deductions alone'
 timeline:
   - label: 'Dotypos connection, stock and price sync'
     duration: '1 day'
@@ -28,7 +28,7 @@ The shop runs on WooCommerce at [gyronshop.sk](https://gyronshop.sk). The till r
 
 ## What runs on its own now
 
-- **POS to shop.** Stock, availability, regular and sale price, and EAN codes come from Dotypos. A change made at the till reaches the shop within seconds through webhooks, and a full sync every 15 minutes catches anything a webhook missed. Nobody updates stock or prices in the shop by hand anymore.
+- **POS to shop.** Stock, availability, regular and sale price, and EAN codes come from Dotypos. A change made at the till reaches the shop within seconds through webhooks, and a full sync every 15 minutes catches anything a webhook missed. Nobody updates stock, prices or discounts in the shop by hand anymore.
 - **Shop to POS.** When an order reaches the status the shop chose, its items are deducted from the Dotypos stock. Exactly once, even if the order is saved again. A cancelled or refunded order puts the stock back.
 - **Pairing.** The plugin matches each shop product to its Dotypos counterpart by comparing the SKU with the EAN or PLU code. It ignores differences in case, separators and leading zeros, so `0484` still matches `484`. When a match is uncertain, the plugin does not guess. The pair waits on a review screen, where one click confirms or dismisses it.
 - **Checking.** A paired-products view shows shop and POS price and stock side by side and highlights every mismatch. Errors go to the WooCommerce logs.
@@ -39,6 +39,8 @@ The plugin does not create products. Names, descriptions, photos, categories and
 
 ## The numbers
 
-In the last quarter the shop took 416 orders with 1,746 products sold, 585 of them variations. Before the plugin, staff deducted each sold product from the POS stock by hand. By the shop’s own estimate that took at least 5 minutes per product: about 145 hours a quarter, or 11 hours a week.
+In the last quarter the shop took 416 orders. Before the plugin, staff deducted each one from the POS stock by hand, at least 5 minutes per order by the shop’s own estimate. That is about 35 hours a quarter, and it is a lower bound: those 416 orders held 1,746 products, and an order with several items took longer.
 
 Now nobody does it. The order deducts its own items when it reaches the chosen status.
+
+Prices and discounts used to be retyped into the shop by hand too. Now a price or sale price changed at the till is live in the shop within seconds.
