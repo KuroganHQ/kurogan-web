@@ -12,12 +12,12 @@ result:
   value: '35+ h'
   label: 'za štvrťrok ušetrených len na odpisovaní objednávok'
 timeline:
-  - label: 'Napojenie na Dotypos, synchronizácia skladu a cien'
-    duration: '1 deň'
-  - label: 'Automatické a ručné párovanie produktov, vracanie skladu'
-    duration: '6 dní'
-  - label: 'Webhooky, synchronizácia EAN, nasadené'
+  - label: 'Vývoj: obojsmerná synchronizácia a párovanie produktov'
     duration: '1 týždeň'
+  - label: 'Testovanie'
+    duration: '2 dni'
+  - label: 'Nasadené na gyronshop.sk'
+    duration: 'V prevádzke'
 technologies: ['WordPress', 'WooCommerce', 'PHP 8.1', 'Dotypos API', 'Webhooky', 'Action Scheduler']
 quote:
   text: 'Predtým som musel pri každom produkte ručne kontrolovať SKU a predajnú cenu, no všetko sa ustrážiť nedalo, hlavne dostupnosť, takže si ľudia často objednali tovar v zlej cene alebo taký, ktorý nebol skladom. Odkedy systém beží, so stavom skladu, označením tovaru ani cenami nemám takmer žiadnu starosť, všetko je automatické. Výsledná cena bola polovičná oproti dohodnutému stropu a hotové to bolo skôr, ako sme sa dohodli.'
@@ -51,8 +51,8 @@ Aj ceny a zľavy sa predtým do e-shopu prepisovali ručne. Dnes je cena alebo a
 
 ## Ako to prebiehalo
 
-Vopred sme sa dohodli, čo má plugin vedieť, a na cenovom strope. Výsledná cena vyšla na polovicu. Dohodnutý odhad bol mesiac, samotný plugin vznikol za týždeň, od 16. do 22. júla 2026.
+Vopred sme sa dohodli, čo má plugin vedieť, a na cenovom strope. Výsledná cena vyšla na polovicu. Dohodnutý odhad bol mesiac. Vývoj trval týždeň, od 16. do 22. júla 2026, a testovanie ďalšie dva dni.
 
 ## Pre koho sa to hodí
 
-Pre e-shop na WordPresse a WooCommerce, ktorý vedie sklad v Dotykačke (Dotypos) a nechce platiť mesačný poplatok za hotový konektor. Plugin komunikuje priamo s API Dotyposu, takže sa dá upraviť podľa toho, ako konkrétny e-shop funguje.
+Pre e-shopy na WordPresse a WooCommerce, ktoré vedú sklad v Dotykačke (Dotypos) a nechcú platiť mesačné predplatné za konektor. Plugin ponúkame za ročnú licenciu. Komunikuje priamo s API Dotyposu, takže ho na požiadanie prispôsobíme tomu, ako funguje váš e-shop. [Napíšte nám](/sk/#kontakt), čo váš e-shop potrebuje.
