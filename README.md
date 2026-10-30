@@ -44,3 +44,10 @@ domains are bought:
 SHOW_DRAFTS=true SITE_URL=https://preview.kurogan-web.pages.dev pnpm build
 pnpm dlx wrangler pages deploy dist --project-name kurogan-web --branch preview
 ```
+
+The contact form posts to the `kurogan-contact` Worker in `worker/` (`contact.kurogan.com`). It emails each
+submission from `form@kurogan.com` to `info@kurogan.com` through the Email Service `send_email` binding:
+
+```sh
+cd worker && CLOUDFLARE_ACCOUNT_ID=f7ef651ac2c2b622bdd2ad3861e75080 pnpm dlx wrangler deploy
+```
