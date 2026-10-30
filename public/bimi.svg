@@ -2,8 +2,9 @@
 <svg version="1.2" baseProfile="tiny-ps" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 <title>Kurogan</title>
 <rect width="64" height="64" fill="#111213"/>
-<g fill="#f2f1ed" transform="translate(15.5 14) scale(0.75)">
-<rect width="12" height="48"/>
-<path d="M18 24 L36 0 H44 V6 L30.5 24 L44 42 V48 H36Z"/>
+<g transform="translate(15.5 14) scale(0.75)">
+<g fill="#f2f1ed"><rect width="12" height="48"/><path d="M18 24 L36 0 H44 V6 L30.5 24 L44 42 V48 H36Z"/></g>
+<g fill="#111213"><rect y="5" width="5.5" height="1.7"/><rect y="10.5" width="3.2" height="1.7"/><rect y="16" width="5.5" height="1.7"/><rect y="31" width="3.2" height="1.7"/><rect y="36.5" width="5.5" height="1.7"/><rect y="42" width="3.2" height="1.7"/></g>
+<rect y="23.2" width="12" height="2" fill="#e4572e"/>
 </g>
 </svg>
