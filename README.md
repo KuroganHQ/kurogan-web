@@ -51,3 +51,17 @@ submission from `form@kurogan.com` to `info@kurogan.com` through the Email Servi
 ```sh
 cd worker && CLOUDFLARE_ACCOUNT_ID=f7ef651ac2c2b622bdd2ad3861e75080 pnpm dlx wrangler deploy
 ```
+
+Production is the `main` branch of the Pages project on `kurogan.com`:
+
+```sh
+pnpm build
+pnpm dlx wrangler pages deploy dist --project-name kurogan-web --branch main
+```
+
+The `kurogan-redirect` Worker in `redirect/` answers `kurogan.sk`, `www.kurogan.sk` and `www.kurogan.com` with a 301
+to `kurogan.com` (`.sk` hosts land under `/sk/`, path and query kept):
+
+```sh
+cd redirect && CLOUDFLARE_ACCOUNT_ID=f7ef651ac2c2b622bdd2ad3861e75080 pnpm dlx wrangler deploy
+```
