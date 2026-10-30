@@ -11,6 +11,10 @@ whatWeDid: 'We built a WordPress plugin that connects Dotypos and WooCommerce in
 result:
   value: '35+ h'
   label: 'a quarter saved on order stock deductions alone'
+  points:
+    - 'Stock in the shop matches the POS'
+    - 'Prices and discounts reach the shop within seconds'
+    - 'Every order deducted from POS stock exactly once'
 timeline:
   - label: 'Development: two-way sync and product pairing'
     duration: '1 week'
@@ -34,7 +38,7 @@ The shop runs on WooCommerce at [gyronshop.sk](https://gyronshop.sk). The till r
 
 - **POS to shop.** Stock, availability, regular and sale price, and EAN codes come from Dotypos. A change made at the till reaches the shop within seconds through webhooks, and a full sync every 15 minutes catches anything a webhook missed. Nobody updates stock, prices or discounts in the shop by hand anymore.
 - **Shop to POS.** When an order reaches the status the shop chose, its items are deducted from the Dotypos stock. Exactly once, even if the order is saved again. A cancelled or refunded order puts the stock back.
-- **Pairing.** The plugin matches each shop product to its Dotypos counterpart by comparing the SKU with the EAN or PLU code. It ignores differences in case, separators and leading zeros, so `0484` still matches `484`. When a match is uncertain, the plugin does not guess. The pair waits on a review screen, where one click confirms or dismisses it.
+- **Pairing.** The plugin compares each shop product’s SKU with the EAN or PLU code in Dotypos and links the two. Case, separators and leading zeros do not matter, so `0484` still matches `484`. When a match is ambiguous, the plugin does not guess. The pair waits on a review screen, where one click confirms or dismisses it.
 - **Checking.** A paired-products view shows shop and POS price and stock side by side and highlights every mismatch. Errors go to the WooCommerce logs.
 
 ## What stays in WooCommerce
@@ -51,8 +55,8 @@ Prices and discounts used to be retyped into the shop by hand too. Now a price o
 
 ## How it went
 
-We agreed up front on what the plugin had to do and on a price ceiling. The final price came in at half of it. The agreed estimate was a month. Development took a week, 16 to 22 July 2026, and testing two more days.
+We started by writing down what the plugin had to do and agreeing on a price the project would not exceed. The final price was half of that. We estimated a month. Development took a week, 16 to 22 July 2026, followed by two days of testing.
 
 ## Who this fits
 
-WooCommerce shops on WordPress that keep their stock in Dotypos (Dotykačka) and do not want a monthly connector subscription. The plugin is available for an annual license fee. It talks to the Dotypos API directly, so on request we tune it to how your shop works. [Get in touch](/#contact) and tell us what your shop needs.
+WooCommerce shops on WordPress that keep their stock in Dotypos (Dotykačka). The plugin is available as an annual license. It talks to the Dotypos API directly, so we can fit it to your shop, for example to the way you code SKUs and variants. [Get in touch](/#contact) and tell us what your shop needs.

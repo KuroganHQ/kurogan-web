@@ -11,6 +11,10 @@ whatWeDid: 'Postavili sme plugin pre WordPress, ktorý prepojil Dotypos a WooCom
 result:
   value: '35+ h'
   label: 'za štvrťrok ušetrených len na odpisovaní objednávok'
+  points:
+    - 'Stav skladu v e-shope sedí s pokladňou'
+    - 'Ceny a zľavy sú v e-shope do pár sekúnd'
+    - 'Každá objednávka sa zo skladu odpíše práve raz'
 timeline:
   - label: 'Vývoj: obojsmerná synchronizácia a párovanie produktov'
     duration: '1 týždeň'
@@ -34,7 +38,7 @@ E-shop [gyronshop.sk](https://gyronshop.sk) beží na WooCommerce, pokladňa na 
 
 - **Z pokladne do e-shopu.** Sklad, dostupnosť, bežná a akciová cena a EAN kódy prichádzajú z Dotyposu. Zmena v pokladni sa cez webhooky dostane do e-shopu za pár sekúnd a celá synchronizácia každých 15 minút zachytí, čo by webhook vynechal. Sklad, ceny ani zľavy v e-shope už nikto ručne neupravuje.
 - **Z e-shopu do pokladne.** Keď objednávka dosiahne stav, ktorý si obchod zvolil, jej položky sa odpíšu zo skladu v Dotypose. Práve raz, aj keď sa objednávka uloží znova. Zrušená alebo refundovaná objednávka sklad vráti.
-- **Párovanie.** Plugin ku každému produktu v e-shope nájde jeho náprotivok v Dotypose podľa SKU a EAN alebo PLU kódu. Neprekážajú mu veľké a malé písmená, oddeľovače ani úvodné nuly, takže `0484` sa spáruje s `484`. Keď si zhodou nie je istý, nehádá. Dvojica počká na obrazovke na kontrolu, kde ju jedným klikom potvrdíte alebo zamietnete.
+- **Párovanie.** Plugin porovná SKU produktu v e-shope s EAN alebo PLU kódom v Dotypose a podľa zhody ich spojí. Na veľkých a malých písmenách, oddeľovačoch ani úvodných nulách nezáleží, takže `0484` sa spojí s `484`. Keď zhoda nie je jednoznačná, plugin nehádá. Dvojica počká na obrazovke na kontrolu, kde ju jedným klikom potvrdíte alebo zamietnete.
 - **Kontrola.** Prehľad spárovaných produktov ukazuje cenu a sklad z e-shopu a z pokladne vedľa seba a zvýrazní každý rozdiel. Chyby sa zapisujú do logov WooCommerce.
 
 ## Čo ostáva vo WooCommerce
@@ -51,8 +55,8 @@ Aj ceny a zľavy sa predtým do e-shopu prepisovali ručne. Dnes je cena alebo a
 
 ## Ako to prebiehalo
 
-Vopred sme sa dohodli, čo má plugin vedieť, a na cenovom strope. Výsledná cena vyšla na polovicu. Dohodnutý odhad bol mesiac. Vývoj trval týždeň, od 16. do 22. júla 2026, a testovanie ďalšie dva dni.
+Na začiatku sme spolu spísali, čo musí plugin vedieť, a dohodli sme sa na cene, ktorú projekt neprekročí. Výsledná cena bola polovičná. Termín sme odhadli na mesiac, vývoj však trval týždeň, od 16. do 22. júla 2026, a po ňom dva dni testovania.
 
 ## Pre koho sa to hodí
 
-Pre e-shopy na WordPresse a WooCommerce, ktoré vedú sklad v Dotykačke (Dotypos) a nechcú platiť mesačné predplatné za konektor. Plugin ponúkame za ročnú licenciu. Komunikuje priamo s API Dotyposu, takže ho na požiadanie prispôsobíme tomu, ako funguje váš e-shop. [Napíšte nám](/sk/#kontakt), čo váš e-shop potrebuje.
+Pre e-shopy na WordPresse a WooCommerce, ktoré vedú sklad v Dotykačke (Dotypos). Plugin poskytujeme ako ročnú licenciu. Keďže komunikuje priamo s API Dotyposu, prispôsobíme ho vášmu e-shopu, napríklad tomu, ako označujete SKU a varianty. [Napíšte nám](/sk/#kontakt), čo váš e-shop potrebuje.
