@@ -1,16 +1,16 @@
 ---
 title: 'Gyron: e-shop a pokladňa s rovnakým skladom, bez prepisovania'
-description: 'E-shop Gyronu a pokladňa Dotypos si sklad a ceny posielajú samy. Podľa odhadu obchodu to pri 688 produktoch nahrádza 170 až 340 hodín ručnej práce.'
+description: 'E-shop Gyronu a pokladňa Dotypos si sklad a ceny posielajú samy. Objednávky odpisujú sklad v pokladni automaticky, podľa odhadu obchodu to ušetrí 11 hodín týždenne.'
 lang: sk
 translationKey: gyron-dotypos
 client: Gyron
 industry: E-shop s potrebami pre farmu a záhradu
 service: integracia
-problem: 'Gyron predáva cez internet potreby pre chov hydiny a farmu, záhradu a krmivá. V katalógu má 688 produktov. Skutočný sklad a ceny viedla pokladňa Dotypos a zamestnanci ich do e-shopu prepisovali ručne: 15 až 30 minút na produkt a k tomu najmenej 5 minút na každú objednanú položku, aby ju odpísali zo skladu v pokladni.'
+problem: 'Gyron predáva cez internet potreby pre chov hydiny a farmu, záhradu a krmivá. V katalógu má 688 produktov. Skutočný sklad a ceny viedla pokladňa Dotypos. Zamestnanci podľa nej ručne udržiavali e-shop a každý predaný produkt odpisovali zo skladu v pokladni sami, najmenej 5 minút na produkt.'
 whatWeDid: 'Postavili sme plugin pre WordPress, ktorý prepojil Dotypos a WooCommerce oboma smermi. Sklad, dostupnosť, ceny a EAN kódy idú z pokladne do e-shopu a každá objednávka odpíše svoje položky zo skladu v Dotypose práve raz.'
 result:
-  value: '170–340 h'
-  label: 'ručnej práce pri 688 produktoch, ktorú prevzala synchronizácia'
+  value: '11 h'
+  label: 'týždenne, ktoré už nikto nestrávi odpisovaním objednávok v pokladni'
 timeline:
   - label: 'Napojenie na Dotypos, synchronizácia skladu a cien'
     duration: '1 deň'
@@ -28,7 +28,7 @@ E-shop [gyronshop.sk](https://gyronshop.sk) beží na WooCommerce, pokladňa na 
 
 ## Čo teraz beží samo
 
-- **Z pokladne do e-shopu.** Sklad, dostupnosť, bežná a akciová cena a EAN kódy prichádzajú z Dotyposu. Celá synchronizácia beží každých 15 minút a webhooky prenesú zmenu z pokladne do e-shopu za pár sekúnd.
+- **Z pokladne do e-shopu.** Sklad, dostupnosť, bežná a akciová cena a EAN kódy prichádzajú z Dotyposu. Zmena v pokladni sa cez webhooky dostane do e-shopu za pár sekúnd a celá synchronizácia každých 15 minút zachytí, čo by webhook vynechal. Sklad ani ceny v e-shope už nikto ručne neupravuje.
 - **Z e-shopu do pokladne.** Keď objednávka dosiahne stav, ktorý si obchod zvolil, jej položky sa odpíšu zo skladu v Dotypose. Práve raz, aj keď sa objednávka uloží znova. Zrušená alebo refundovaná objednávka sklad vráti.
 - **Párovanie.** Plugin ku každému produktu v e-shope nájde jeho náprotivok v Dotypose podľa SKU a EAN alebo PLU kódu. Neprekážajú mu veľké a malé písmená, oddeľovače ani úvodné nuly, takže `0484` sa spáruje s `484`. Keď si zhodou nie je istý, nehádá. Dvojica počká na obrazovke na kontrolu, kde ju jedným klikom potvrdíte alebo zamietnete.
 - **Kontrola.** Prehľad spárovaných produktov ukazuje cenu a sklad z e-shopu a z pokladne vedľa seba a zvýrazní každý rozdiel. Chyby sa zapisujú do logov WooCommerce.
@@ -39,6 +39,6 @@ Plugin produkty nevytvára. Názvy, popisy, fotky, kategórie a SEO ostávajú v
 
 ## Čísla
 
-Zadať alebo aktualizovať jeden produkt ručne trvalo podľa odhadu samotného obchodu 15 až 30 minút. Pri 688 produktoch je to 170 až 340 hodín práce, ktorú teraz robí synchronizácia.
+Za posledný štvrťrok prišlo do e-shopu 416 objednávok s 1 746 predanými produktmi, z toho 585 variantov. Pred pluginom zamestnanci každý predaný produkt odpísali zo skladu v pokladni ručne. Podľa odhadu samotného obchodu to trvalo najmenej 5 minút na produkt: zhruba 145 hodín za štvrťrok, teda 11 hodín týždenne.
 
-Odpísať objednávku zo skladu v pokladni trvalo najmenej 5 minút na každú objednanú položku. Dnes to nerobí nikto. Objednávka sa odpíše sama, keď dosiahne zvolený stav.
+Dnes to nerobí nikto. Objednávka odpíše svoje položky sama, keď dosiahne zvolený stav.
