@@ -10,7 +10,7 @@ export const site = {
   register: 'Obchodný register Okresného súdu Trnava, oddiel Sro, vložka č. 64563/T',
   email: 'info@kurogan.com',
   calLink: 'https://cal.com/matej-cerny-3qdxg3/30min',
-  contactEndpoint: 'https://contact.kurogan.com/', // Cloudflare Worker in worker/ that emails the contact form
+  contactEndpoint: '/api/contact', // src/worker.ts emails the contact form
   cfBeaconToken: null as string | null, // Cloudflare Web Analytics token (cookieless)
   socials: [] as { label: string; href: string }[],
 };

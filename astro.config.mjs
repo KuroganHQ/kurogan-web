@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
-// Production domain (not bought yet). Canonical, hreflang, OG and the sitemap depend on it.
+// Production domain. Canonical, hreflang, OG and the sitemap depend on it.
 // SITE_URL overrides it for local QA and preview builds.
 export default defineConfig({
   site: process.env.SITE_URL ?? 'https://kurogan.com',
