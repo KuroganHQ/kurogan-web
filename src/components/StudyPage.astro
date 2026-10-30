@@ -86,7 +86,7 @@ const articleLd = {
         {
           e.quote && (
             <figure class="grid gap-4 border-t-2 border-ink pt-6">
-              <blockquote class="max-w-[32ch] text-l font-bold [font-stretch:110%]">„{e.quote.text}“</blockquote>
+              <blockquote class="max-w-[32ch] text-l font-bold [font-stretch:110%]">{lang === 'sk' ? `„${e.quote.text}“` : `“${e.quote.text}”`}</blockquote>
               <figcaption class="text-ui text-muted">
                 {e.quote.author}
                 {e.quote.role && `, ${e.quote.role}`}
