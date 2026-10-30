@@ -85,8 +85,8 @@ const articleLd = {
         <div class="prose"><Content /></div>
         {
           e.quote && (
-            <figure class="grid gap-4 border-t-2 border-ink pt-6">
-              <blockquote class="max-w-[32ch] text-l font-bold [font-stretch:110%]">{lang === 'sk' ? `„${e.quote.text}“` : `“${e.quote.text}”`}</blockquote>
+            <figure data-tone="base" class="grid max-w-[40rem] gap-4 border-l-4 border-hot-lg p-6 md:p-8">
+              <blockquote class="text-m">{lang === 'sk' ? `„${e.quote.text}“` : `“${e.quote.text}”`}</blockquote>
               <figcaption class="text-ui text-muted">
                 {e.quote.author}
                 {e.quote.role && `, ${e.quote.role}`}
@@ -98,6 +98,15 @@ const articleLd = {
           <h2 class="text-l font-bold [font-stretch:110%]">{s.result}</h2>
           <p class="stamp text-xl">{e.result.value}</p>
           <p class="text-m">{e.result.label}</p>
+          {
+            e.result.points && (
+              <ul class="mt-3 grid max-w-[40rem] gap-2 text-m">
+                {e.result.points.map((point) => (
+                  <li class="border-t border-line pt-2">{point}</li>
+                ))}
+              </ul>
+            )
+          }
         </section>
       </div>
     </div>

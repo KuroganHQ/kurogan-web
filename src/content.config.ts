@@ -18,7 +18,7 @@ const studies = defineCollection({
     service,
     problem: z.string(),
     whatWeDid: z.string(),
-    result: z.object({ value: z.string(), label: z.string() }),
+    result: z.object({ value: z.string(), label: z.string(), points: z.array(z.string()).optional() }),
     timeline: z.array(z.object({ label: z.string(), duration: z.string() })),
     technologies: z.array(z.string()),
     quote: z.object({ text: z.string(), author: z.string(), role: z.string().optional() }).optional(),
