@@ -26,7 +26,7 @@ technologies: ['WordPress', 'WooCommerce', 'PHP 8.1', 'Dotypos API', 'Webhooks',
 quote:
   text: 'Before, I had to check the SKU and selling price of every product by hand, but there was no way to keep track of everything, especially availability, so people often ordered items at the wrong price or ones that were out of stock. Since the system went live, I have almost no worries about stock, product codes or pricing. Everything is automatic. The final price was half of the agreed ceiling, and it was done sooner than we agreed.'
   author: Adam Jurik
-  role: e-shop admin, Gyronshop.sk
+  role: e-shop management and administration, Gyronshop.sk
 consent: true
 date: 2026-10-30
 draft: false
@@ -55,7 +55,7 @@ Prices and discounts used to be retyped into the shop by hand too. Now a price o
 
 ## How it went
 
-We started by writing down what the plugin had to do and agreeing on a price the project would not exceed. The final price was half of that. We estimated a month. Development took a week, 16 to 22 July 2026, followed by two days of testing.
+We started by writing down what the plugin had to do and agreeing on a price the project would not exceed. The final price was half of that. Development took a week, followed by two days of testing.
 
 ## Who this fits
 

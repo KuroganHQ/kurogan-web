@@ -26,7 +26,7 @@ technologies: ['WordPress', 'WooCommerce', 'PHP 8.1', 'Dotypos API', 'Webhooky',
 quote:
   text: 'Predtým som musel pri každom produkte ručne kontrolovať SKU a predajnú cenu, no všetko sa ustrážiť nedalo, hlavne dostupnosť, takže si ľudia často objednali tovar v zlej cene alebo taký, ktorý nebol skladom. Odkedy systém beží, so stavom skladu, označením tovaru ani cenami nemám takmer žiadnu starosť, všetko je automatické. Výsledná cena bola polovičná oproti dohodnutému stropu a hotové to bolo skôr, ako sme sa dohodli.'
   author: Adam Jurik
-  role: admin e-shopu Gyronshop.sk
+  role: vedenie a správa e-shopu Gyronshop.sk
 consent: true
 date: 2026-10-30
 draft: false
@@ -55,7 +55,7 @@ Aj ceny a zľavy sa predtým do e-shopu prepisovali ručne. Dnes je cena alebo a
 
 ## Ako to prebiehalo
 
-Na začiatku sme spolu spísali, čo musí plugin vedieť, a dohodli sme sa na cene, ktorú projekt neprekročí. Výsledná cena bola polovičná. Termín sme odhadli na mesiac, vývoj však trval týždeň, od 16. do 22. júla 2026, a po ňom dva dni testovania.
+Na začiatku sme spolu spísali, čo musí plugin vedieť, a dohodli sme sa na cene, ktorú projekt neprekročí. Výsledná cena bola polovičná. Vývoj trval týždeň a po ňom dva dni testovania.
 
 ## Pre koho sa to hodí
 
