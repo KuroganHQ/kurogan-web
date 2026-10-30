@@ -21,12 +21,12 @@ node scripts/og.mjs            # re-render og.png, og-en.png and PNG favicons
 
 ## Content
 
-| What | Where |
-|---|---|
-| All page copy (SK / EN) | `src/i18n/sk.ts`, `src/i18n/en.ts` |
+| What                              | Where                                                              |
+| --------------------------------- | ------------------------------------------------------------------ |
+| All page copy (SK / EN)           | `src/i18n/sk.ts`, `src/i18n/en.ts`                                 |
 | Company data, links, placeholders | `src/data/site.ts` (every `null` renders as a visible placeholder) |
-| Case studies | `src/content/studies/<sk|en>/<slug>.md` |
-| Blog posts | `src/content/blog/<sk|en>/<slug>.md` |
+| Case studies                      | `src/content/studies/<sk                                           | en>/<slug>.md` |
+| Blog posts                        | `src/content/blog/<sk                                              | en>/<slug>.md` |
 
 - A new case study or post is a new Markdown/MDX file. The schema is in `src/content.config.ts`.
 - The SK and EN versions of one entry share a `translationKey` (hreflang pairs).
@@ -50,4 +50,18 @@ submission from `form@kurogan.com` to `info@kurogan.com` through the Email Servi
 
 ```sh
 cd worker && CLOUDFLARE_ACCOUNT_ID=f7ef651ac2c2b622bdd2ad3861e75080 pnpm dlx wrangler deploy
+```
+
+Production is the `main` branch of the Pages project on `kurogan.com`:
+
+```sh
+pnpm build
+pnpm dlx wrangler pages deploy dist --project-name kurogan-web --branch main
+```
+
+The `kurogan-redirect` Worker in `redirect/` answers `kurogan.sk`, `www.kurogan.sk` and `www.kurogan.com` with a 301
+to `kurogan.com` (`.sk` hosts land under `/sk/`, path and query kept):
+
+```sh
+cd redirect && CLOUDFLARE_ACCOUNT_ID=f7ef651ac2c2b622bdd2ad3861e75080 pnpm dlx wrangler deploy
 ```
