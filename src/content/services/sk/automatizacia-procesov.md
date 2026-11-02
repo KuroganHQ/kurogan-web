@@ -5,7 +5,7 @@ translationKey: automatizacia
 title: 'Automatizácia procesov vo firme'
 description: 'Automatizácia procesov pre malé a stredné firmy: reporty, faktúry, notifikácie, e-maily a dokumenty, ktoré sa spracujú samy. Bez prepisovania a s menej chybami.'
 h1: 'Automatizácia procesov'
-intro: 'Reporty, faktúry, notifikácie, e-maily a dokumenty sa spracujú samy a vašim ľuďom sa vrátia hodiny, ktoré dnes trávia prepisovaním.'
+intro: 'Reporty, faktúry, notifikácie, e-maily a dokumenty sa spracujú samy. V systéme, ktorý poznáme, je väčšina automatizácií hotová do 2 dní a vašim ľuďom sa vrátia hodiny, ktoré dnes trávia prepisovaním.'
 faq:
   - q: 'Ktoré procesy sa dajú automatizovať?'
     a: 'Práca, ktorá sa opakuje a má pravidlá: týždenný report, faktúra z objednávky, upozornenie, keď sa niečo zmení, triedenie prichádzajúcich e-mailov, vyťahovanie údajov z dokumentov. Ak niekto robí každý deň tie isté kroky, oplatí sa na to pozrieť.'
@@ -18,7 +18,7 @@ faq:
   - q: 'Koľko stojí automatizácia procesov?'
     a: 'Závisí od úlohy a od systémov, ktorých sa týka. Po 30-minútovom hovore zdarma a krátkej analýze dostanete plán a cenu ešte pred začiatkom prác. Porovnať ju môžete s hodinami, ktoré vás úloha stojí dnes.'
   - q: 'Čo keď sa automatizácia pokazí?'
-    a: 'Pri automatizáciách v našej správe reagujeme na nahlásený problém do 30 minút nonstop a kritickú chybu opravíme do pár hodín, podľa SLA. Nahlásite ho v Kumibe a vidíte, kedy je opravený.'
+    a: 'Pri automatizáciách v našej správe reagujeme na nahlásený problém do 30 minút nonstop a kritickú chybu v produkcii opravíme do pár hodín, podľa SLA. Každú opravu pred nasadením kontroluje človek. Nahlásite ho v Kumibe a vidíte, kedy je opravený.'
 ---
 
 ## Poznáte to?
@@ -51,6 +51,6 @@ Zautomatizujeme kroky, ktoré ľudia opakujú ručne, v systémoch, ktoré už p
 
 V systéme, ktorý už poznáme, je automatizácia nová funkcia ako každá iná: väčšina je hotová do 2 dní. Väčšiu rozdelíme a prvá použiteľná časť je vonku do 2 dní. Termín celku dostanete vopred.
 
-V systéme, ktorý ešte nepoznáme, najprv urobíme krátku analýzu alebo audit. Dostanete plán a cenu a potom platia rovnaké časy.
+V systéme, ktorý ešte nepoznáme, najprv urobíme audit. Dostanete plán a cenu a potom platia rovnaké časy.
 
-Ak chcete, automatizácie potom prevezmeme do správy: na nahlásený problém reagujeme do 30 minút nonstop a kritickú chybu opravíme do pár hodín, podľa SLA.
+Ak chcete, automatizácie potom prevezmeme do správy: na nahlásený problém reagujeme do 30 minút nonstop a kritickú chybu v produkcii opravíme do pár hodín, podľa SLA. Každú opravu pred nasadením kontroluje človek.

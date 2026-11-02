@@ -18,7 +18,7 @@ faq:
   - q: 'How long does an integration take?'
     a: 'It depends on the systems and on what has to flow where. The Gyron integration took one week of development and two days of testing. You get a plan and a price after a short analysis, before work starts.'
   - q: 'Who takes care of the integration when one of the systems changes?'
-    a: 'If you want, we do. For integrations we maintain, we respond to a reported problem within 30 minutes, 24/7, and fix critical bugs within hours, as set in the SLA.'
+    a: 'If you want, we do. For integrations we maintain, we respond to a reported problem within 30 minutes, 24/7, and fix a critical bug in production within hours, as set in the SLA. A person reviews every fix before it ships.'
 ---
 
 ## Sound familiar?
@@ -58,4 +58,4 @@ We built a WordPress plugin that connects Dotypos and WooCommerce in both direct
 
 There is no single number for a new integration: it depends on the systems on both sides. Gyron took one week of development and two days of testing. You get the plan and the price before we start.
 
-Once the integration runs and we maintain it, the usual times apply: a response to a reported problem within 30 minutes, 24/7, critical bugs fixed within hours as set in the SLA, and most changes, such as a new field or a new rule, within 2 days.
+Once the integration runs and we maintain it, the usual times apply: a response to a reported problem within 30 minutes, 24/7, and a critical bug in production fixed within hours, as set in the SLA. A person reviews every fix before it ships. Most changes, such as a new field or a new rule, ship within 2 days; we split a bigger one, and its first usable part ships within 2 days.

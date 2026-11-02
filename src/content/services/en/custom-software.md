@@ -53,4 +53,4 @@ For example: order and stock management, a client portal where your customers se
 
 **After that, most new features in 2 days.** This applies to a system we know. We split a bigger feature, and the first usable part ships within 2 days. You get the date for the whole in advance.
 
-If you want us to keep the system running, we take it over: a response to a reported bug within 30 minutes, 24/7, and critical bugs fixed within hours, as set in the SLA.
+If you want us to keep the system running, we take it over: a response to a reported bug within 30 minutes, 24/7, and a critical bug in production fixed within hours, as set in the SLA. A person reviews every fix before it ships.

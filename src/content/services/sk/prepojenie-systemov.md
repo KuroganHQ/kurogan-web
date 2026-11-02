@@ -18,7 +18,7 @@ faq:
   - q: 'Ako dlho trvá prepojenie?'
     a: 'Závisí od systémov a od toho, čo má kam tiecť. Prepojenie pre Gyron trvalo týždeň vývoja a dva dni testovania. Plán a cenu dostanete po krátkej analýze, ešte pred začiatkom prác.'
   - q: 'Kto sa o prepojenie postará, keď sa jeden zo systémov zmení?'
-    a: 'Ak chcete, my. Pri prepojeniach v našej správe reagujeme na nahlásený problém do 30 minút nonstop a kritickú chybu opravíme do pár hodín, podľa SLA.'
+    a: 'Ak chcete, my. Pri prepojeniach v našej správe reagujeme na nahlásený problém do 30 minút nonstop a kritickú chybu v produkcii opravíme do pár hodín, podľa SLA. Každú opravu pred nasadením kontroluje človek.'
 ---
 
 ## Poznáte to?
@@ -58,4 +58,4 @@ Postavili sme doplnok pre WordPress, ktorý prepája Dotypos a WooCommerce oboma
 
 Pre nové prepojenie nemáme jedno číslo: závisí od systémov na oboch stranách. Prepojenie pre Gyron trvalo týždeň vývoja a dva dni testovania. Plán a cenu dostanete ešte pred začiatkom.
 
-Keď prepojenie beží a máme ho v správe, platia bežné časy: reakcia na nahlásený problém do 30 minút nonstop, oprava kritickej chyby do pár hodín podľa SLA a väčšina zmien, napríklad nové pole alebo nové pravidlo, do 2 dní.
+Keď prepojenie beží a máme ho v správe, platia bežné časy: reakcia na nahlásený problém do 30 minút nonstop a oprava kritickej chyby v produkcii do pár hodín, podľa SLA. Každú opravu pred nasadením kontroluje človek. Väčšina zmien, napríklad nové pole alebo nové pravidlo, je hotová do 2 dní; väčšiu zmenu rozdelíme a jej prvá použiteľná časť je vonku do 2 dní.

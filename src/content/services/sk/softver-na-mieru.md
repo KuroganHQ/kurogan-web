@@ -53,4 +53,4 @@ Napríklad: evidencia objednávok a skladu, klientsky portál, kde zákazníci v
 
 **Potom väčšina nových funkcií do 2 dní.** Platí pre systém, ktorý poznáme. Väčšiu funkciu rozdelíme a prvá použiteľná časť je vonku do 2 dní. Termín celku dostanete vopred.
 
-Ak chcete, systém potom prevezmeme do správy: na nahlásenú chybu reagujeme do 30 minút nonstop a kritickú chybu opravíme do pár hodín, podľa SLA.
+Ak chcete, systém potom prevezmeme do správy: na nahlásenú chybu reagujeme do 30 minút nonstop a kritickú chybu v produkcii opravíme do pár hodín, podľa SLA. Každú opravu pred nasadením kontroluje človek.

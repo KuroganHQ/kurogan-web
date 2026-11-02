@@ -5,7 +5,7 @@ translationKey: automatizacia
 title: 'Business process automation for SMEs'
 description: 'Business process automation for small and mid-size companies: reports, invoices, notifications, emails and documents that run on their own, without retyping.'
 h1: 'Business process automation'
-intro: 'Reports, invoices, notifications, emails and documents that handle themselves, so your people get back the hours they now spend copying data.'
+intro: 'Reports, invoices, notifications, emails and documents that handle themselves. In a system we know, most automations ship within 2 days, and your people get back the hours they spend copying data.'
 faq:
   - q: 'Which business processes can be automated?'
     a: 'Work that repeats and follows rules: weekly reports, issuing invoices from orders, notifications when something changes, sorting incoming emails, pulling data out of documents. If a person does the same steps every day, it is worth looking at.'
@@ -18,7 +18,7 @@ faq:
   - q: 'How much does business process automation cost?'
     a: 'It depends on the task and the systems it touches. After a free 30 min call and a short analysis you get a plan and a price before any work starts. You can compare it with the hours the task costs you today.'
   - q: 'What happens when an automation breaks?'
-    a: 'For automations we maintain, we respond to a reported problem within 30 minutes, 24/7, and fix critical bugs within hours, as set in the SLA. You report it in Kumiba and see when it is fixed.'
+    a: 'For automations we maintain, we respond to a reported problem within 30 minutes, 24/7, and fix a critical bug in production within hours, as set in the SLA. A person reviews every fix before it ships. You report it in Kumiba and see when it is fixed.'
 ---
 
 ## Sound familiar?
@@ -51,6 +51,6 @@ We automate the steps people repeat by hand, in the systems you already use.
 
 In a system we already know, an automation is a new feature like any other: most ship within 2 days. We split a bigger one, and the first usable part ships within 2 days. You get the date for the whole in advance.
 
-In a system we do not know yet, a short analysis or an audit comes first. You get a plan and a price, and then the same times apply.
+In a system we do not know yet, an audit comes first. You get a plan and a price, and then the same times apply.
 
-If you want us to keep the automations running, we take them over: a response to a reported problem within 30 minutes, 24/7, and critical bugs fixed within hours, as set in the SLA.
+If you want us to keep the automations running, we take them over: a response to a reported problem within 30 minutes, 24/7, and a critical bug in production fixed within hours, as set in the SLA. A person reviews every fix before it ships.
