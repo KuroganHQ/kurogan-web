@@ -74,7 +74,7 @@ const ld = [
     </nav>
     <div class="col-span-4 flex flex-wrap gap-3 md:col-span-12">
       <Button href={contactHref(lang)}>{d.ui.cta}</Button>
-      <Button href={site.calLink} variant="ghost">{d.contact.callLink}</Button>
+      <Button href={site.calLink} variant="ghost" data-cal>{d.contact.callLink}</Button>
     </div>
   </PageHead>
 
@@ -155,7 +155,7 @@ const ld = [
         <p class="max-w-[36rem] text-m">{d.blog.endText}</p>
         <div class="flex flex-wrap gap-3">
           <Button href={contactHref(lang)}>{d.ui.cta}</Button>
-          <Button href={site.calLink} variant="ghost">{d.contact.callLink}</Button>
+          <Button href={site.calLink} variant="ghost" data-cal>{d.contact.callLink}</Button>
         </div>
       </div>
       <p class="col-span-4 self-end text-ui md:col-span-3 md:col-start-10">
