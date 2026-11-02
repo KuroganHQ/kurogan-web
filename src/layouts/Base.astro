@@ -39,7 +39,9 @@ const org = {
   name: site.name,
   legalName: site.legalName,
   url: site.url,
-  logo: abs('/favicon.svg'),
+  logo: abs('/apple-touch-icon.png'),
+  email: site.email,
+  address: { '@type': 'PostalAddress', ...site.address },
   areaServed: ['SK', 'CZ', 'AT', 'DE', 'CH'],
   sameAs: site.socials.map((s) => s.href),
 };

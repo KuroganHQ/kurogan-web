@@ -42,4 +42,22 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { studies, blog };
+const servicePages = defineCollection({
+  loader: glob({ base: './src/content/services', pattern: '**/[^_]*.{md,mdx}' }),
+  schema: z.object({
+    service,
+    lang,
+    translationKey: z.string(),
+    title: z.string().max(60),
+    description: z.string().max(160),
+    h1: z.string(),
+    intro: z.string(),
+    faq: z
+      .array(z.object({ q: z.string(), a: z.string() }))
+      .min(4)
+      .max(6),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { studies, blog, services: servicePages };

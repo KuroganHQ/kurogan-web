@@ -1,7 +1,7 @@
 ---
 import { services, site } from '../data/site';
 import { ids, routeAlternates, t, type Lang } from '../i18n';
-import { getStudies, studyHref } from '../lib/content';
+import { getServicePages, getStudies, servicePageHref, studyHref } from '../lib/content';
 import { showReferences } from '../lib/publish';
 import Base from '../layouts/Base.astro';
 import Button from './Button.astro';
@@ -19,6 +19,16 @@ const d = t(lang);
 const id = ids[lang];
 const published = await getStudies(lang, { publishedOnly: true });
 const studiesFor = (s: string) => published.filter((e) => e.data.service === s);
+const servicePages = await getServicePages(lang);
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${new URL(d.routes.home, site.url).href}#website`,
+  name: site.name,
+  url: new URL(d.routes.home, site.url).href,
+  inLanguage: lang,
+  publisher: { '@id': `${site.url}/#org` },
+};
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -30,7 +40,7 @@ const faqLd = {
 };
 ---
 
-<Base lang={lang} jsonLd={[faqLd]} alternates={routeAlternates('home')}>
+<Base lang={lang} jsonLd={[websiteLd, faqLd]} alternates={routeAlternates('home')}>
   <section data-tone="base" class="hero flex min-h-[100svh] flex-col xl:min-h-[min(100svh,60rem)] pb-10 pt-28 md:pb-14 md:pt-32" data-gauge-label="Kurogan">
     <div class="grid-12">
       <h1 class:list={['display col-span-4 md:col-span-12', lang === 'en' ? 'hero-title hero-title--en' : 'hero-title']} data-split="lines" data-intro>
@@ -120,14 +130,16 @@ const faqLd = {
 
   <section id={id.services} data-tone="base" class="py-24 md:py-36" data-gauge-label={d.services.title}>
     <div class="grid-12 gap-y-10">
-      <h2 class="display col-span-4 self-start text-xl md:sticky md:top-28 md:col-span-4" data-split="lines">
-        {d.services.title}
-      </h2>
+      <div class="col-span-4 grid gap-6 self-start md:sticky md:top-28 md:col-span-4">
+        <h2 class="display text-xl" data-split="lines">{d.services.title}</h2>
+        <p><a class="prose-link label inline-block py-1" href={d.routes.services}>{d.serviceIndex.all}</a></p>
+      </div>
       <div class="col-span-4 md:col-span-8 md:col-start-5">
         {
           services.map((key) => {
             const s = d.services.items[key];
             const linked = studiesFor(key);
+            const page = servicePages.find((e) => e.data.service === key);
             return (
               <details id={`${id.services}-${key}`} class="svc row scroll-mt-24" open data-svc>
                 <summary class="flex items-start justify-between gap-6 py-6 md:pb-0 md:pt-10">
@@ -143,10 +155,19 @@ const faqLd = {
                       </div>
                     ))}
                   </dl>
-                  {linked.length > 0 && (
-                    <a class="prose-link label mt-5 inline-block" href={`${d.routes.studies}#${key}`}>
-                      {d.services.studies(linked.length)}
-                    </a>
+                  {(page || linked.length > 0) && (
+                    <p class="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+                      {page && (
+                        <a class="prose-link label inline-block py-1" href={servicePageHref(lang, page.id)}>
+                          {page.data.h1} <span aria-hidden="true">→</span>
+                        </a>
+                      )}
+                      {linked.length > 0 && (
+                        <a class="prose-link label inline-block py-1" href={`${d.routes.studies}#${key}`}>
+                          {d.services.studies(linked.length)}
+                        </a>
+                      )}
+                    </p>
                   )}
                 </div>
               </details>

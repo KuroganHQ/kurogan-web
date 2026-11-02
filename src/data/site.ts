@@ -1,10 +1,18 @@
 // Company facts. Every `null` is a placeholder the owner must fill in; the UI renders it as a visible
 // placeholder instead of inventing a value.
+const address = {
+  streetAddress: 'Športová 542/5',
+  postalCode: '922 21',
+  addressLocality: 'Moravany nad Váhom',
+  addressCountry: 'SK',
+};
+
 export const site = {
   name: 'Kurogan',
   legalName: 'Cerny Systems s. r. o.',
   url: 'https://kurogan.com',
-  seat: 'Športová 542/5, 922 21 Moravany nad Váhom',
+  address,
+  seat: `${address.streetAddress}, ${address.postalCode} ${address.addressLocality}`,
   ico: '57816662',
   dic: '2123317262',
   register: 'Obchodný register Okresného súdu Trnava, oddiel Sro, vložka č. 64563/T',

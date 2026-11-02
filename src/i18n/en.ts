@@ -8,11 +8,12 @@ export const en: Dict = {
     home: '/',
     studies: '/case-studies/',
     blog: '/blog/',
+    services: '/services/',
     privacy: '/privacy/',
     accessibility: '/accessibility/',
   },
   meta: {
-    title: 'Kurogan | Fixes, integrations and business systems',
+    title: 'Kurogan | Custom software development, fixes within hours',
     description:
       'Kurogan fixes, connects and builds business systems. Bug response within 30 minutes, 24/7, most features in 2 days, a first usable product in 2 weeks.',
   },
@@ -215,6 +216,18 @@ export const en: Dict = {
         outcome: 'Critical bugs handled within hours of being reported.',
       },
     },
+  },
+  serviceIndex: {
+    title: 'Services',
+    description:
+      'Custom software, system integration, business automation, maintenance and more: what Kurogan does for small and mid-size companies.',
+    intro: 'Each service starts from a problem you already have. Pick the one closest to yours.',
+    all: 'All services',
+    summary: 'Summary on the homepage',
+  },
+  servicePage: {
+    crumbs: 'Breadcrumb',
+    posts: 'Related articles',
   },
   why: {
     title: 'Why we can be this fast',

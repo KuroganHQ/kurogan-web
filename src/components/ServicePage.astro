@@ -1,0 +1,166 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { site } from '../data/site';
+import { contactHref, t, type Lang } from '../i18n';
+import {
+  formatDate,
+  getPosts,
+  getStudies,
+  postHref,
+  servicePageAlternates,
+  servicePageHref,
+  studyHref,
+} from '../lib/content';
+import Base from '../layouts/Base.astro';
+import Button from './Button.astro';
+import PageHead from './PageHead.astro';
+import StudyCard from './StudyCard.astro';
+
+interface Props {
+  entry: CollectionEntry<'services'>;
+}
+const { entry } = Astro.props;
+const p = entry.data;
+const lang = p.lang as Lang;
+const d = t(lang);
+const { Content } = await render(entry);
+const studies = (await getStudies(lang, { publishedOnly: true })).filter((s) => s.data.service === p.service);
+const posts = (await getPosts(lang)).filter((s) => s.data.service === p.service);
+const alternates = await servicePageAlternates(entry);
+const href = servicePageHref(lang, entry.id);
+const abs = (path: string) => new URL(path, site.url).href;
+const crumbs = [
+  { name: d.ui.home, href: d.routes.home },
+  { name: d.serviceIndex.title, href: d.routes.services },
+  { name: p.h1, href },
+];
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: p.h1,
+    serviceType: d.services.items[p.service].name,
+    description: p.description,
+    url: abs(href),
+    provider: { '@id': `${site.url}/#org` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: p.faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.href) })),
+  },
+];
+---
+
+<Base lang={lang} title={p.title} description={p.description} alternates={alternates} jsonLd={ld} noindex={p.draft}>
+  <PageHead title={p.h1} intro={p.intro} draft={p.draft} draftText={d.ui.draftBanner}>
+    <nav slot="meta" class="label col-span-4 text-muted md:col-span-12" aria-label={d.servicePage.crumbs}>
+      <ol class="flex flex-wrap gap-x-2">
+        {
+          crumbs.slice(0, -1).map((c) => (
+            <li>
+              <a class="prose-link inline-block py-1" href={c.href}>{c.name}</a>
+              <span aria-hidden="true"> /</span>
+            </li>
+          ))
+        }
+        <li class="py-1" aria-current="page">{p.h1}</li>
+      </ol>
+    </nav>
+    <div class="col-span-4 flex flex-wrap gap-3 md:col-span-12">
+      <Button href={contactHref(lang)}>{d.ui.cta}</Button>
+      <Button href={site.calLink} variant="ghost">{d.contact.callLink}</Button>
+    </div>
+  </PageHead>
+
+  <article data-tone="alt" class="py-20 md:py-28">
+    <div class="grid-12">
+      <div class="prose col-span-4 md:col-span-8 md:col-start-5 lg:col-span-7 lg:col-start-5"><Content /></div>
+    </div>
+  </article>
+
+  {
+    (studies.length > 0 || posts.length > 0) && (
+      <section data-tone="base" class="py-20 md:py-28">
+        <div class="grid-12 gap-y-16">
+          {studies.length > 0 && (
+            <div class="col-span-4 grid gap-6 md:col-span-12 md:grid-cols-12 md:gap-x-[var(--spacing-gutter)]">
+              <h2 class="text-l font-bold [font-stretch:110%] md:col-span-4">{d.studies.title}</h2>
+              <ul class="md:col-span-8">
+                {studies.map((s) => (
+                  <li>
+                    <StudyCard lang={lang} entry={s} href={studyHref(lang, s.id)} wide />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {posts.length > 0 && (
+            <div class="col-span-4 grid gap-6 md:col-span-12 md:grid-cols-12 md:gap-x-[var(--spacing-gutter)]">
+              <h2 class="text-l font-bold [font-stretch:110%] md:col-span-4">{d.servicePage.posts}</h2>
+              <ul class="md:col-span-8">
+                {posts.map((post) => (
+                  <li>
+                    <a href={postHref(lang, post.id)} class="row grid py-6" data-title={post.data.title}>
+                      <span class="row__tick" aria-hidden="true" />
+                      <span class="row__slide grid gap-2">
+                        <span class="text-ui text-muted">
+                          <time datetime={post.data.pubDate.toISOString()}>{formatDate(lang, post.data.pubDate)}</time>
+                          {post.data.draft && <span class="ph ml-2"><span class="ph__tag">Draft</span></span>}
+                        </span>
+                        <span class="text-m font-semibold">{post.data.title}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  <section data-tone="alt" class="faq py-20 md:py-28">
+    <div class="grid-12 gap-y-10">
+      <h2 class="display col-span-4 self-start text-xl md:sticky md:top-28 md:col-span-4" data-split="lines">
+        {d.faq.title}
+      </h2>
+      <div class="col-span-4 md:col-span-8 md:col-start-5">
+        {
+          p.faq.map(({ q, a }) => (
+            <details class="row border-line">
+              <summary class="flex min-h-11 items-start justify-between gap-6 py-5">
+                <span class="row__tick" aria-hidden="true" />
+                <span class="row__slide text-m font-semibold">{q}</span>
+                <span class="faq__icon" aria-hidden="true" />
+              </summary>
+              <p class="max-w-[40rem] pb-6 text-muted">{a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section data-tone="deep" class="py-20 md:py-28">
+    <div class="grid-12 gap-y-10">
+      <div class="col-span-4 grid gap-6 md:col-span-8">
+        <h2 class="display text-xl">{d.blog.endTitle}</h2>
+        <p class="max-w-[36rem] text-m">{d.blog.endText}</p>
+        <div class="flex flex-wrap gap-3">
+          <Button href={contactHref(lang)}>{d.ui.cta}</Button>
+          <Button href={site.calLink} variant="ghost">{d.contact.callLink}</Button>
+        </div>
+      </div>
+      <p class="col-span-4 self-end text-ui md:col-span-3 md:col-start-10">
+        <a class="prose-link inline-block py-1" href={d.routes.services}>{d.serviceIndex.all}</a>
+      </p>
+    </div>
+  </section>
+</Base>
