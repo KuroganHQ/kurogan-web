@@ -1,0 +1,61 @@
+---
+import { services, site } from '../data/site';
+import { routeAlternates, t, type Lang } from '../i18n';
+import { getServicePages, serviceLinks } from '../lib/content';
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const pages = await getServicePages(lang);
+const links = await serviceLinks(lang);
+const crumbsLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { name: d.ui.home, href: d.routes.home },
+    { name: d.serviceIndex.title, href: d.routes.services },
+  ].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, site.url).href })),
+};
+---
+
+<Base
+  lang={lang}
+  title={d.serviceIndex.title}
+  description={d.serviceIndex.description}
+  alternates={routeAlternates('services')}
+  jsonLd={[crumbsLd]}
+>
+  <PageHead title={d.serviceIndex.title} intro={d.serviceIndex.intro} />
+  <section data-tone="alt" class="py-20 md:py-28">
+    <div class="grid-12">
+      <ul class="col-span-4 md:col-span-12">
+        {
+          services.map((key) => {
+            const s = d.services.items[key];
+            const page = pages.find((e) => e.data.service === key);
+            return (
+              <li>
+                <a href={links[key]} class="row grid py-6 md:py-8" data-title={page?.data.h1 ?? s.name}>
+                  <span class="row__tick" aria-hidden="true" />
+                  <span class="row__slide">
+                    <span class="grid gap-x-[var(--spacing-gutter)] gap-y-2 md:grid-cols-12">
+                      <span class="text-l font-bold [font-stretch:110%] md:col-span-5">{page?.data.h1 ?? s.name}</span>
+                      <span class="text-muted md:col-span-5">{s.situation}</span>
+                      <span class="label md:col-span-2 md:text-right">
+                        {page ? <span aria-hidden="true">→</span> : d.serviceIndex.summary}
+                      </span>
+                    </span>
+                  </span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+</Base>

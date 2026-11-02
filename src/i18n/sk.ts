@@ -6,11 +6,12 @@ export const sk = {
     home: '/sk/',
     studies: '/sk/pripadove-studie/',
     blog: '/sk/blog/',
+    services: '/sk/sluzby/',
     privacy: '/sk/ochrana-osobnych-udajov/',
     accessibility: '/sk/vyhlasenie-o-pristupnosti/',
   },
   meta: {
-    title: 'Kurogan | Opravy, integrácie a systémy pre firmy',
+    title: 'Kurogan | Softvér na mieru, opravy do pár hodín',
     description:
       'Kurogan opravuje, prepája a stavia firemné systémy. Reakcia na chybu do 30 minút nonstop, väčšina funkcií do 2 dní, prvá verzia produktu do 2 týždňov.',
   },
@@ -194,6 +195,18 @@ export const sk = {
         outcome: 'Kritickú chybu riešime do pár hodín od nahlásenia.',
       },
     },
+  },
+  serviceIndex: {
+    title: 'Služby',
+    description:
+      'Softvér na mieru, prepojenie systémov, automatizácia procesov, správa a podpora a ďalšie: čo Kurogan robí pre malé a stredné firmy.',
+    intro: 'Každá služba začína problémom, ktorý už máte. Vyberte ten, ktorý sa najviac podobá vášmu.',
+    all: 'Všetky služby',
+    summary: 'Zhrnutie na hlavnej stránke',
+  },
+  servicePage: {
+    crumbs: 'Navigačná cesta',
+    posts: 'Súvisiace články',
   },
   why: {
     title: 'Prečo to vieme tak rýchlo',

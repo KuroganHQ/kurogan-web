@@ -1,8 +1,8 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import { site } from '../data/site';
-import { contactHref, serviceHref, t, type Lang } from '../i18n';
-import { formatDate, getStudies, postAlternates, postHref, readingTime, studyHref } from '../lib/content';
+import { contactHref, t, type Lang } from '../i18n';
+import { formatDate, getStudies, postAlternates, postHref, readingTime, serviceLinks, studyHref } from '../lib/content';
 import Base from '../layouts/Base.astro';
 import Button from './Button.astro';
 import PageHead from './PageHead.astro';
@@ -18,6 +18,7 @@ const b = d.blog;
 const { Content } = await render(entry);
 const related = (await getStudies(lang, { publishedOnly: true })).filter((s) => s.data.service === p.service);
 const alternates = await postAlternates(entry);
+const serviceHref = (await serviceLinks(lang))[p.service];
 const href = postHref(lang, entry.id);
 const ld = {
   '@context': 'https://schema.org',
@@ -36,7 +37,7 @@ const ld = {
 <Base lang={lang} title={p.title} description={p.description} alternates={alternates} type="article" jsonLd={[ld]} noindex={p.draft}>
   <PageHead title={p.title} draft={p.draft} draftText={d.ui.draftBanner}>
     <p slot="meta" class="label col-span-4 text-muted md:col-span-12">
-      <a class="prose-link inline-block py-1" href={serviceHref(lang, p.service)}>{d.services.items[p.service].name}</a>
+      <a class="prose-link inline-block py-1" href={serviceHref}>{d.services.items[p.service].name}</a>
     </p>
   </PageHead>
   <article data-tone="alt" class="py-20 md:py-28">
@@ -45,7 +46,7 @@ const ld = {
         <dl class="grid gap-4 text-ui">
           <div>
             <dt class="text-muted">{b.category}</dt>
-            <dd><a class="prose-link inline-block py-1" href={serviceHref(lang, p.service)}>{d.services.items[p.service].name}</a></dd>
+            <dd><a class="prose-link inline-block py-1" href={serviceHref}>{d.services.items[p.service].name}</a></dd>
           </div>
           <div>
             <dt class="text-muted">{b.published}</dt>
@@ -75,7 +76,7 @@ const ld = {
       <div class="col-span-4 grid content-end gap-4 text-ui md:col-span-4 md:col-start-9">
         <p>
           <span class="text-muted">{b.relatedService}: </span>
-          <a class="prose-link inline-block py-1" href={serviceHref(lang, p.service)}>{d.services.items[p.service].name}</a>
+          <a class="prose-link inline-block py-1" href={serviceHref}>{d.services.items[p.service].name}</a>
         </p>
         {
           related.length > 0 && (
