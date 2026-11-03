@@ -247,6 +247,18 @@ export const en: Dict = {
       ],
     ],
   },
+  founder: {
+    title: 'Who you will talk to',
+    role: 'Founder of Kurogan, Slovakia',
+    text: [
+      'You describe the problem to the person who then builds and fixes your system.',
+      'Matej has about eight years in commercial software development, grew into technical leadership and still writes code every day.',
+      'He has built rule-heavy systems with versioned calculations, secure multi-tenant applications with role-based access, SSO, MFA and audit trails, integrations for payments, booking, e-signatures, document generation and e-commerce, and AI integrations running in production, including voice agents.',
+      'He works in PHP/Laravel and TypeScript (Vue, Angular, React) with PostgreSQL, MySQL, AWS, Cloudflare and Docker, and you can talk to him in Slovak or English.',
+    ],
+    linkedin: 'Matej on LinkedIn',
+    photo: 'Photo of Matej Černý',
+  },
   start: {
     title: 'How we start',
     steps: [
@@ -384,7 +396,8 @@ export const en: Dict = {
   },
   accessibility: {
     title: 'Accessibility statement',
-    description: 'How the Kurogan website is accessible to people with disabilities, how we checked it and where to report a barrier.',
+    description:
+      'How the Kurogan website is accessible to people with disabilities, how we checked it and where to report a barrier.',
   },
   privacy: {
     title: 'Privacy',

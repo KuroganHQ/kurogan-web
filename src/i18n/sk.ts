@@ -226,6 +226,18 @@ export const sk = {
       ],
     ] as [string, string][],
   },
+  founder: {
+    title: 'S kým budete hovoriť',
+    role: 'Zakladateľ Kuroganu, Slovensko',
+    text: [
+      'Problém popíšete človeku, ktorý váš systém potom aj postaví a opraví.',
+      'Matej má za sebou asi osem rokov komerčného vývoja softvéru, dostal sa až k technickému vedeniu a kód stále píše každý deň.',
+      'Staval systémy so zložitými pravidlami a verzovanými výpočtami, bezpečné multi-tenant aplikácie s rolami, SSO, MFA a auditnou stopou, integrácie platieb, rezervácií, e-podpisov, generovania dokumentov a e-shopov aj AI integrácie v produkcii vrátane hlasových agentov.',
+      'Pracuje v PHP/Laravel a TypeScripte (Vue, Angular, React) s PostgreSQL, MySQL, AWS, Cloudflare a Dockerom a dohovoríte sa s ním po slovensky aj po anglicky.',
+    ],
+    linkedin: 'Matej na LinkedIne',
+    photo: 'Fotka Mateja Černého',
+  },
   start: {
     title: 'Ako začneme',
     steps: [
@@ -355,7 +367,8 @@ export const sk = {
   },
   accessibility: {
     title: 'Vyhlásenie o prístupnosti',
-    description: 'Ako je web Kurogan prístupný ľuďom so zdravotným znevýhodnením, ako sme to overili a kam nahlásiť prekážku.',
+    description:
+      'Ako je web Kurogan prístupný ľuďom so zdravotným znevýhodnením, ako sme to overili a kam nahlásiť prekážku.',
   },
   privacy: {
     title: 'Ochrana osobných údajov',

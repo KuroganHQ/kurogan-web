@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { articleLd } from './schema';
+import { articleLd, founderLd } from './schema';
 
 const base = {
   type: 'Article' as const,
@@ -30,8 +30,37 @@ describe('articleLd', () => {
   it('links the EN and SK versions of the same entry', () => {
     const en = articleLd({ ...base, lang: 'en', href: '/case-studies/gyron/', twin: '/sk/pripadove-studie/gyron/' });
     const sk = articleLd({ ...base, lang: 'sk', href: '/sk/pripadove-studie/gyron/', twin: '/case-studies/gyron/' });
-    expect(en).toMatchObject({ translationOfWork: { '@id': 'https://kurogan.com/sk/pripadove-studie/gyron/#article' } });
+    expect(en).toMatchObject({
+      translationOfWork: { '@id': 'https://kurogan.com/sk/pripadove-studie/gyron/#article' },
+    });
     expect(sk).toMatchObject({ workTranslation: { '@id': 'https://kurogan.com/case-studies/gyron/#article' } });
     expect(articleLd({ ...base, lang: 'en', href: '/x/' })).not.toHaveProperty('translationOfWork');
+  });
+});
+
+describe('founderLd', () => {
+  const founder = { name: 'Matej Černý', linkedin: 'https://linkedin.com/in/cernymatej', photo: null };
+
+  it('names the founder of the organisation and links the LinkedIn profile', () => {
+    expect(founderLd(founder)).toEqual({
+      '@type': 'Person',
+      '@id': 'https://kurogan.com/#founder',
+      name: 'Matej Černý',
+      jobTitle: 'Founder',
+      worksFor: { '@id': 'https://kurogan.com/#org' },
+      sameAs: ['https://linkedin.com/in/cernymatej'],
+    });
+  });
+
+  it('adds the photo as an absolute image once it exists', () => {
+    expect(founderLd({ ...founder, photo: '/matej-cerny.jpg' })).toMatchObject({
+      image: 'https://kurogan.com/matej-cerny.jpg',
+    });
+  });
+
+  it('is the author of articles', () => {
+    expect(articleLd({ ...base, lang: 'en', href: '/x/' }).author).toMatchObject({
+      '@id': 'https://kurogan.com/#founder',
+    });
   });
 });
