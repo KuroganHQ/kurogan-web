@@ -4,7 +4,7 @@ lang: en
 translationKey: audit
 title: 'Code audit and security audit of business systems'
 description: 'Code audit of your business system or web application: code, infrastructure, access and security. Risks ranked by impact, the cost to fix and a plan.'
-h1: 'Code and system audit'
+h1: 'Code audit for business systems'
 intro: 'We go through the code, infrastructure, access and processes of your system. You get the risks ranked by impact, what fixing them costs and what to tackle first.'
 faq:
   - q: 'What does a code audit include?'
@@ -16,7 +16,7 @@ faq:
   - q: 'How much does an audit cost and how long does it take?'
     a: 'It depends on the size of the system and how much of it we have access to. After a free 30 min call you get the scope, the price and the date of the report before any work starts.'
   - q: 'Why do you audit a system before you take it over?'
-    a: 'Because we promise fix times only for systems we know. After the audit, the same response and fix times apply as for systems we built.'
+    a: 'Because we promise fix times only for systems we know. If we then maintain the system, the same response and fix times apply as for systems we built, as set in the SLA.'
   - q: 'Do we have to hire you to fix what the audit finds?'
     a: 'No. The report is yours and written so any developer can work from it. If you want us to fix it, you get a plan and a price.'
 ---
@@ -28,7 +28,7 @@ faq:
 - **You are about to hand the system to a new vendor.** You have no idea what they are taking over or whether their quote is realistic.
 - **The system costs more every year and you cannot say why.** Servers, licences and hours of fixes add up without a clear picture.
 
-Not knowing is the expensive part. A breach, lost data or a week of downtime costs more than finding the weak spots first.
+Not knowing is the expensive part. That is what a software audit of the system itself is for, as opposed to a licence audit or a checklist from a tool. A breach, lost data or a week of downtime costs more than finding the weak spots first.
 
 ## What we do
 

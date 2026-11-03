@@ -14,11 +14,11 @@ faq:
   - q: 'Je súčasťou aj bezpečnostný audit?'
     a: 'Áno. Hľadáme to, cez čo sa do systému najčastejšie niekto dostane alebo cez čo unikajú dáta: prístupové práva, heslá a kľúče uložené v kóde, zastarané knižnice so známymi zraniteľnosťami, chýbajúce zálohy a spôsob prihlasovania.'
   - q: 'Koľko audit stojí a ako dlho trvá?'
-    a: 'Závisí od veľkosti systému a od toho, k čomu dostaneme prístup. Po 30-minútovom hovore zdarma dostanete rozsah, cenu a termín správy ešte pred začiatkom prác.'
+    a: 'Závisí od veľkosti systému a od toho, k čomu dostaneme prístup. Po 30-minútovom hovore zdarma dostanete rozsah, cenu a termín správy z auditu ešte pred začiatkom prác.'
   - q: 'Prečo robíte audit pred prevzatím systému?'
-    a: 'Lebo časy opráv sľubujeme len pri systémoch, ktoré poznáme. Po audite platia rovnaké časy reakcie a opravy ako pri systémoch, ktoré sme robili my.'
+    a: 'Lebo časy opráv sľubujeme len pri systémoch, ktoré poznáme. Ak potom systém prevezmeme do správy, platia rovnaké časy reakcie a opravy ako pri systémoch, ktoré sme robili my, podľa SLA.'
   - q: 'Musíme si opravy objednať u vás?'
-    a: 'Nie. Správa je vaša a je napísaná tak, aby podľa nej mohol pracovať ktorýkoľvek vývojár. Ak chcete opravy od nás, dostanete plán a cenu.'
+    a: 'Nie. Správa z auditu je vaša a je napísaná tak, aby podľa nej mohol pracovať ktorýkoľvek vývojár. Ak chcete opravy od nás, dostanete plán a cenu.'
 ---
 
 ## Poznáte to?
@@ -26,16 +26,16 @@ faq:
 - **Neviete, či je systém bezpečný a kto k čomu má prístup.** Bývalý zamestnanec alebo starý dodávateľ môže mať stále prihlasovacie údaje. NIS2 sa vás možno týka a nikto to nepreveril.
 - **Vývojár, ktorý systém robil, odišiel.** Nikto nevie, ako funguje, a každá zmena je hazard.
 - **Systém idete odovzdať novému dodávateľovi.** Neviete, čo preberá, ani či je jeho cenová ponuka reálna.
-- **Prevádzka stojí každý rok viac a neviete prečo.** Servery, licencie a hodiny opráv sa sčítavajú a celkový obraz nemá nikto.
+- **Prevádzka stojí každý rok viac a neviete prečo.** Servery, licencie a hodiny opráv sa sčítavajú a nikto nemá prehľad, za čo platíte.
 
-Najdrahšie je nevedieť. Únik dát, stratené zálohy alebo týždeň výpadku vás vyjdú viac, ako slabé miesta nájsť vopred.
+Najdrahšie je nevedieť. Únik dát, stratené dáta alebo týždeň výpadku vás vyjdú drahšie, ako nájsť slabé miesta vopred.
 
 ## Čo urobíme
 
 1. **30 min hovor zdarma.** Popíšete systém a to, čo vás na ňom trápi. Dohodneme rozsah: ktoré časti a aké prístupy.
-2. **Prejdeme systém.** Kód, infraštruktúru, prístupové práva, nasadzovanie, zálohy a procesy okolo nich. Porozprávame sa s ľuďmi, ktorí systém používajú a starajú sa oň.
-3. **Písomná správa.** Každé riziko s jeho dopadom, odhadom nákladov na opravu a odporúčaným poradím. Napísaná tak, aby ste podľa nej vedeli konať aj bez nás.
-4. **Prejdeme ju spolu.** Zistenia s vami prejdeme a zodpovieme otázky, aby správa neskončila v šuplíku.
+2. **Preveríme systém.** Kód, infraštruktúru, prístupové práva, nasadzovanie, zálohy a procesy okolo nich. Porozprávame sa s ľuďmi, ktorí systém používajú a starajú sa oň.
+3. **Písomná správa.** Každé riziko s dopadom, odhadom nákladov na opravu a odporúčaným poradím. Napísaná tak, aby ste podľa nej vedeli konať aj bez nás.
+4. **Spoločné stretnutie.** Zistenia vám vysvetlíme a zodpovieme otázky, aby správa neskončila v šuplíku.
 
 Audit je aj prvým krokom vždy, keď preberáme systém, ktorý sme nerobili: pri [správe a podpore](/sk/sluzby/sprava-a-podpora/) aj pri [modernizácii starého systému](/sk/sluzby/modernizacia-systemov/).
 
@@ -45,10 +45,10 @@ Audit je aj prvým krokom vždy, keď preberáme systém, ktorý sme nerobili: p
 - **Odhad nákladov na opravu každého z nich**, aby ste vedeli rozhodnúť, čo sa oplatí.
 - **Plán, čo riešiť najprv**: čo opraviť tento týždeň, čo môže počkať a čo nechať tak.
 - **Prehľad, kto má k čomu prístup**, vrátane účtov, ktoré už nikto nepoužíva.
-- **Správu, ktorá patrí vám.** Pracovať podľa nej môže ktorýkoľvek vývojár, my aj niekto iný.
+- **Správu z auditu, ktorá patrí vám.** Pracovať podľa nej môže ktorýkoľvek vývojár, my aj niekto iný.
 
 ## Ako rýchlo
 
-Pre audit nemáme jedno číslo: závisí od veľkosti systému a od toho, k čomu dostaneme prístup. Rozsah, cenu a termín správy dostanete ešte pred začiatkom.
+Pri audite nevieme vopred dať jedno číslo: závisí od veľkosti systému a od toho, k čomu dostaneme prístup. Rozsah, cenu a termín správy z auditu dostanete ešte pred začiatkom.
 
 Ak systém po audite prevezmeme, platia bežné časy: reakcia na nahlásenú chybu do 30 minút nonstop a oprava kritickej chyby v produkcii do pár hodín, podľa SLA. Každú opravu pred nasadením kontroluje človek.

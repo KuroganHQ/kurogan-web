@@ -10,7 +10,7 @@ faq:
   - q: 'Should we rewrite the system from scratch or modernise it step by step?'
     a: 'Step by step, almost always. A rewrite from scratch takes months before anyone can use it, and the old system keeps changing in the meantime. Replacing one part at a time means every step is in use as soon as it is done, and the risk stays small.'
   - q: 'Will the system be down during modernisation?'
-    a: 'No. The old system keeps running. The new part takes over one function at a time, and we switch only after it passes tests on your real data.'
+    a: 'No. The old system keeps running. The new part takes over one function at a time, and we switch only after it passes tests on real cases from your company.'
   - q: 'What does legacy application modernization cost?'
     a: 'It depends on the size of the system and what state it is in, so we start with an audit. You get a plan split into steps with a price for each.'
   - q: 'Nobody knows how our system works. Can you still modernise it?'
@@ -35,14 +35,14 @@ We do not switch the old system off and wait a year for the new one. We replace 
 1. **A free 30 min call.** You describe the system and what hurts most. We tell you whether we can help.
 2. **An [audit](/services/code-audit/).** We go through the code, the data and the infrastructure, and find what to keep, what to rewrite and what to drop.
 3. **Tests first.** Before we change anything, we write automated tests that capture what the system does today, so we notice when something breaks.
-4. **Piece by piece.** The new part takes over one function at a time; the old one keeps the rest. Each step goes to production on its own, after tests on your real data. You follow the progress in Kumiba, our client system.
+4. **Piece by piece.** The new part takes over one function at a time; the old one keeps the rest. Each step goes to production on its own, after tests on real cases from your company. You follow the progress in Kumiba, our client system.
 
 We start with the part that hurts most: the screen your team fights with every day, the slowest report, the piece nobody dares to change.
 
 ## What you get
 
 - **A system you can safely change again**, with automated tests and deployment.
-- **No downtime for the switch.** The old system runs until the new part is ready to take over.
+- **The old system keeps running during the switch**, until the new part is ready to take over.
 - **Value early.** The first rewritten part is in use as soon as it is done, not after a year of development.
 - **The code, the data and the access.** They belong to you, with documentation. No lock-in.
 - **A senior developer you talk to directly**, the person who writes the code.

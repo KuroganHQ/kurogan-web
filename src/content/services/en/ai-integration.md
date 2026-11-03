@@ -12,11 +12,11 @@ faq:
   - q: 'Is AI safe for our company data?'
     a: 'We choose the model and the hosting by how sensitive the data is. Where you need it, the data stays in the EU and is covered by a data processing agreement. We tell you which data goes where before anything is built.'
   - q: 'What if the AI makes a mistake?'
-    a: 'We design for it. Where a mistake would cost money or a customer, the AI prepares the result and a person confirms it. We also measure how often it is right on your real data before it runs on its own.'
+    a: 'We design for it. Where a mistake would cost money or a customer, the AI prepares the result and a person confirms it. Before it runs on its own, we check how often it is right on real cases from your company.'
   - q: 'Do we need a chatbot?'
     a: 'Usually not. Most of the time saved comes from work your team does behind the scenes, not from a chat window on your website. We start from the task, not the tool.'
   - q: 'Does AI integration work with the systems we already have?'
-    a: 'Yes, that is the point. The AI step reads from and writes to your email, CRM, invoicing or online shop, so the result lands where your team already works.'
+    a: 'Usually, yes. The AI step reads from and writes to your email, CRM, invoicing or online shop, so the result lands where your team already works.'
 ---
 
 ## Sound familiar?
@@ -33,15 +33,15 @@ AI as a slogan costs money and changes nothing. AI on one specific task gives yo
 We start from a task that eats your team's time, not from the tool.
 
 1. **A free 30 min call.** You describe the work that repeats every day. We tell you where AI helps and where it does not.
-2. **A short analysis.** We pick one task, measure how long it takes today and agree what a good result looks like. We decide which data the AI may see and where it runs.
-3. **The integration.** We build the AI step into the systems you already use, test it on your real data and measure how often it is right. Where a mistake would cost, a person confirms the result.
+2. **A short analysis.** We pick one task and agree what a good result looks like. We decide which data the AI may see and where it runs.
+3. **The integration.** We build the AI step into the systems you already use, and check on real cases from your company how often it is right. Where a mistake would cost, a person confirms the result.
 4. **Care after launch.** Models and your data change. If you want, we watch the results and adjust when quality drops.
 
-For example: sorting enquiries and drafting replies, answers from your own documents with a link to the source, reading invoices and orders into your accounting, or a phone receptionist. Often the best AI project is an [automation](/services/business-automation/) with one AI step in the middle.
+For example: sorting enquiries and drafting replies, answers from your own documents, reading invoices and orders into your accounting, or a phone receptionist. Often the best AI project is an [automation](/services/business-automation/) with one AI step in the middle.
 
 ## What you get
 
-- **AI on a task where it saves time**, measured on your data before and after.
+- **AI on a task where it saves time**, checked on real cases before it goes live.
 - **Control over your data**: you know which data goes to which model, and where it runs. In the EU where you need it.
 - **A person in the loop where it matters.** The AI prepares, a person confirms.
 - **The code, the prompts and the access.** They belong to you, with documentation. No lock-in.

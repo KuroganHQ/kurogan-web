@@ -2,13 +2,13 @@
 service: ai-skolenie
 lang: en
 translationKey: ai-skolenie
-title: 'AI training for employees: ChatGPT and Claude at work'
+title: 'AI training for employees: ChatGPT and Claude'
 description: 'AI training for employees as a workshop on your team''s real tasks, not a general course. ChatGPT or Claude training that leaves working routines behind.'
 h1: 'AI training for employees'
 intro: 'A workshop on your team''s real tasks, not a general lecture. Your team leaves with working routines and tools it keeps using after we are gone.'
 faq:
   - q: 'How is this different from an online AI course?'
-    a: 'A course teaches the tool in general. The workshop starts from the tasks your team actually does: the emails, reports, offers and documents you send us beforehand. Everyone leaves with routines for their own work, not examples about someone else''s.'
+    a: 'A course teaches the tool in general. The workshop starts from the tasks your team actually does: the emails, reports, offers and documents you send us beforehand, anonymised where needed. Everyone leaves with routines for their own work, not examples about someone else''s.'
   - q: 'Do you offer ChatGPT training for teams?'
     a: 'Yes, and Claude too. We train on the tool your team already has. If you have not picked one yet, we help you choose based on your tasks and on how sensitive your data is.'
   - q: 'What can employees safely put into ChatGPT?'
@@ -26,14 +26,14 @@ faq:
 - **Everyone has their own way.** One person gets real work out of it, the person next to them does not know how.
 - **Nobody knows what may be pasted in.** Customer data, contracts and prices end up in personal accounts.
 
-A tool that nobody uses well costs you the licence and gives nothing back. A team that knows how to use it gets hours back every week.
+A tool that nobody uses well costs you the licence and gives nothing back. A team that knows how to use it gets real work done with it.
 
 ## What we do
 
 The workshop is built around your work, not around the tool.
 
 1. **A free 30 min call.** You tell us who the team is and what they spend their time on.
-2. **Your tasks first.** Before the workshop, the team sends us real examples: emails to answer, reports to write, documents to go through. We prepare the workshop from those.
+2. **Your tasks first.** Before the workshop, the team sends us real examples, anonymised where needed: emails to answer, reports to write, documents to go through. We prepare the workshop from those.
 3. **The workshop.** Everyone works on their own tasks, with our help. We show what AI does well, where it makes mistakes and how to check the result.
 4. **Rules and routines.** Together we write down what data may go where, and the step-by-step routines for the tasks that worked. They stay with the team.
 
