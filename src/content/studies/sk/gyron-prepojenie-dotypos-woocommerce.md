@@ -1,5 +1,5 @@
 ---
-title: 'Gyron: prepojenie Dotypos a WooCommerce'
+title: 'Gyron: prepojenie Dotyposu a WooCommerce'
 h1: 'Gyron: e-shop na WooCommerce a pokladňa Dotypos s rovnakým skladom, bez prepisovania'
 description: 'Pokladňa Dotypos a e-shop na WooCommerce si sklad, ceny a zľavy posielajú samy. Len odpisovanie objednávok ušetrí Gyronu podľa opatrného odhadu 35+ hodín za štvrťrok.'
 lang: sk

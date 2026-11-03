@@ -60,7 +60,7 @@ A custom integration costs more up front, but it does exactly what your process 
 
 ## A real case: Gyron, WooCommerce and Dotypos
 
-Gyron sells poultry and farming supplies, garden goods and feed, with 688 products in the catalogue. The shop runs on WooCommerce, while the Dotypos POS held the real stock and prices. The shop admin retyped prices and discounts by hand and deducted every order from the POS stock by hand, at least 5 minutes per order. Last quarter brought 416 orders: roughly 35 hours on stock deductions alone.
+Gyron sells poultry and farming supplies, garden goods and feed, with 688 products in the catalogue. The shop runs on WooCommerce, while the Dotypos POS held the real stock and prices. The shop admin retyped prices and discounts by hand, and staff deducted every order from the POS stock by hand, at least 5 minutes per order by the shop's own estimate. Last quarter brought 416 orders: roughly 35 hours on stock deductions alone.
 
 We built a WordPress plugin that connects Dotypos and WooCommerce in both directions:
 

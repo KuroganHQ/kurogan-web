@@ -30,8 +30,8 @@ describe('articleLd', () => {
   it('links the EN and SK versions of the same entry', () => {
     const en = articleLd({ ...base, lang: 'en', href: '/case-studies/gyron/', twin: '/sk/pripadove-studie/gyron/' });
     const sk = articleLd({ ...base, lang: 'sk', href: '/sk/pripadove-studie/gyron/', twin: '/case-studies/gyron/' });
-    expect(en).toMatchObject({ workTranslation: { '@id': 'https://kurogan.com/sk/pripadove-studie/gyron/#article' } });
-    expect(sk).toMatchObject({ translationOfWork: { '@id': 'https://kurogan.com/case-studies/gyron/#article' } });
-    expect(articleLd({ ...base, lang: 'en', href: '/x/' })).not.toHaveProperty('workTranslation');
+    expect(en).toMatchObject({ translationOfWork: { '@id': 'https://kurogan.com/sk/pripadove-studie/gyron/#article' } });
+    expect(sk).toMatchObject({ workTranslation: { '@id': 'https://kurogan.com/case-studies/gyron/#article' } });
+    expect(articleLd({ ...base, lang: 'en', href: '/x/' })).not.toHaveProperty('translationOfWork');
   });
 });

@@ -1,7 +1,7 @@
 import { site } from '../data/site';
 import type { Lang } from '../i18n';
 
-const originalLang: Lang = 'en';
+const originalLang: Lang = 'sk';
 
 export const ogImage = (lang: Lang) => (lang === 'en' ? '/og-en.png' : '/og.png');
 
