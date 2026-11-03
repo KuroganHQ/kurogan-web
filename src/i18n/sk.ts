@@ -285,7 +285,7 @@ export const sk = {
   },
   contact: {
     title: 'Čo vás dnes brzdí?',
-    text: 'Napíšte nám jednu vetu o probléme. Do 24 hodín sa ozveme s návrhom, ako ho vyriešiť.',
+    text: 'Napíšte nám jednu vetu o probléme. Na nový dopyt odpovieme do 24 hodín s návrhom, ako ho vyriešiť. Reakcia do 30 minút nonstop platí pre systémy, ktoré máme v správe: chybu v nich nahlásite v Kumibe.',
     problem: 'Jedna veta o probléme',
     problemHint: 'Napríklad: faktúry z e-shopu prepisujeme ručne do účtovníctva.',
     email: 'Pracovný e-mail',
@@ -347,7 +347,7 @@ export const sk = {
     updated: 'Aktualizované',
     category: 'Kategória',
     endTitle: 'Riešite niečo podobné?',
-    endText: 'Napíšte nám jednu vetu o probléme. Do 24 hodín sa ozveme s návrhom.',
+    endText: 'Napíšte nám jednu vetu o probléme. Na nový dopyt odpovieme do 24 hodín s návrhom.',
     relatedService: 'Súvisiaca služba',
     relatedStudies: 'Súvisiace štúdie',
     rss: 'RSS',

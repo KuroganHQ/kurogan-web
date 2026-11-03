@@ -1,8 +1,8 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
-import { site } from '../data/site';
 import { contactHref, t, type Lang } from '../i18n';
 import { formatDate, getStudies, serviceLinks, studyAlternates, studyHref } from '../lib/content';
+import { articleLd } from '../lib/schema';
 import Base from '../layouts/Base.astro';
 import Button from './Button.astro';
 import PageHead from './PageHead.astro';
@@ -21,21 +21,21 @@ const next = all.length > 1 ? all[(all.findIndex((x) => x.id === entry.id) + 1) 
 const alternates = await studyAlternates(entry);
 const serviceHref = (await serviceLinks(lang))[e.service];
 const href = studyHref(lang, entry.id);
-const articleLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: e.title,
+const other: Lang = lang === 'sk' ? 'en' : 'sk';
+const ld = articleLd({
+  type: 'Article',
+  lang,
+  href,
+  twin: alternates[other] === t(other).routes.studies ? undefined : alternates[other],
+  title: e.title,
   description: e.description,
-  datePublished: e.date.toISOString(),
-  inLanguage: lang,
-  mainEntityOfPage: new URL(href, site.url).href,
-  author: { '@id': `${site.url}/#org` },
-  publisher: { '@id': `${site.url}/#org` },
-};
+  published: e.date,
+  modified: e.updatedDate,
+});
 ---
 
-<Base lang={lang} title={e.title} description={e.description} alternates={alternates} type="article" jsonLd={[articleLd]} noindex={e.draft}>
-  <PageHead title={e.title} draft={e.draft || !e.consent} draftText={d.ui.draftBanner}>
+<Base lang={lang} title={e.title} description={e.description} alternates={alternates} type="article" jsonLd={[ld]} noindex={e.draft}>
+  <PageHead title={e.h1 ?? e.title} draft={e.draft || !e.consent} draftText={d.ui.draftBanner}>
     <p slot="meta" class="label col-span-4 text-muted md:col-span-12">
       {e.client ?? s.anonymous}, {e.industry}
     </p>

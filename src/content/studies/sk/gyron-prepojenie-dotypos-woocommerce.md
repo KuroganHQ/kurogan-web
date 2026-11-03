@@ -1,6 +1,7 @@
 ---
-title: 'Gyron: e-shop a pokladňa s rovnakým skladom, bez prepisovania'
-description: 'E-shop Gyronu a pokladňa Dotypos si sklad, ceny a zľavy posielajú samy. Len odpisovanie objednávok ušetrí podľa opatrného odhadu viac ako 35 hodín za štvrťrok.'
+title: 'Gyron: prepojenie Dotypos a WooCommerce'
+h1: 'Gyron: e-shop na WooCommerce a pokladňa Dotypos s rovnakým skladom, bez prepisovania'
+description: 'Pokladňa Dotypos a e-shop na WooCommerce si sklad, ceny a zľavy posielajú samy. Len odpisovanie objednávok ušetrí Gyronu podľa opatrného odhadu 35+ hodín za štvrťrok.'
 lang: sk
 translationKey: gyron-dotypos
 client: Gyron
@@ -29,6 +30,7 @@ quote:
   role: vedenie a správa e-shopu Gyronshop.sk
 consent: true
 date: 2026-10-30
+updatedDate: 2026-11-03
 draft: false
 ---
 

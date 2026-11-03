@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { responseDeadline, rulePosition } from './rule';
-import { isPublished, showReferences } from './publish';
+import { hasLivePosts, isPublished, showReferences } from './publish';
 
 describe('rulePosition', () => {
   it('maps now to the start and 2 weeks to the end of the rule', () => {
@@ -34,5 +34,14 @@ describe('publishing', () => {
     expect(showReferences([study(true)])).toBe(false);
     expect(showReferences([study(true), study(false), study(true, true)])).toBe(false);
     expect(showReferences([study(true), study(true)])).toBe(true);
+  });
+});
+
+describe('hasLivePosts', () => {
+  const post = (draft: boolean) => ({ data: { draft } });
+  it('keeps the blog out of the index until a non-draft post exists, even when drafts are shown', () => {
+    expect(hasLivePosts([])).toBe(false);
+    expect(hasLivePosts([post(true)])).toBe(false);
+    expect(hasLivePosts([post(true), post(false)])).toBe(true);
   });
 });

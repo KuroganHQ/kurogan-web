@@ -1,6 +1,7 @@
 ---
 import { contactHref, routeAlternates, t, type Lang } from '../i18n';
 import { formatDate, getPosts, postHref, readingTime } from '../lib/content';
+import { hasLivePosts } from '../lib/publish';
 import Base from '../layouts/Base.astro';
 import Button from './Button.astro';
 import PageHead from './PageHead.astro';
@@ -12,13 +13,18 @@ const { lang } = Astro.props;
 const d = t(lang);
 const b = d.blog;
 const posts = await getPosts(lang);
+const live = hasLivePosts(posts);
 ---
 
-<Base lang={lang} title={b.title} description={b.description} alternates={routeAlternates('blog')}>
+<Base lang={lang} title={b.title} description={b.description} alternates={routeAlternates('blog')} noindex={!live}>
   <PageHead title={b.title} intro={b.intro}>
-    <p class="col-span-4 md:col-span-12">
-      <a class="prose-link label inline-block py-1" href={`${d.routes.blog}rss.xml`}>{b.rss}</a>
-    </p>
+    {
+      live && (
+        <p class="col-span-4 md:col-span-12">
+          <a class="prose-link label inline-block py-1" href={`${d.routes.blog}rss.xml`}>{b.rss}</a>
+        </p>
+      )
+    }
   </PageHead>
   <section data-tone="alt" class="py-20 md:py-28">
     <div class="grid-12">

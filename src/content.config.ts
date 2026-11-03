@@ -10,6 +10,7 @@ const studies = defineCollection({
   loader: glob({ base: './src/content/studies', pattern: '**/[^_]*.{md,mdx}' }),
   schema: z.object({
     title: z.string(),
+    h1: z.string().optional(),
     description: z.string().max(170),
     lang,
     translationKey: z.string(),
@@ -24,6 +25,7 @@ const studies = defineCollection({
     quote: z.object({ text: z.string(), author: z.string(), role: z.string().optional() }).optional(),
     consent: z.boolean(),
     date: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
     draft: z.boolean().default(false),
   }),
 });

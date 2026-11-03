@@ -285,7 +285,7 @@ const faqLd = {
           <p class="text-muted">{d.contact.call}</p>
           {
             site.calLink ? (
-              <a class="prose-link" href={site.calLink} data-cal>
+              <a class="prose-link inline-flex min-h-11 items-center" href={site.calLink} data-cal>
                 {d.contact.callLink}
               </a>
             ) : (
@@ -298,7 +298,7 @@ const faqLd = {
         <div class="grid gap-2 border-t border-line pt-5 text-ui">
           <p class="text-muted">{d.contact.mail}</p>
           <p>
-            {site.email ? <a class="prose-link" href={`mailto:${site.email}`}>{site.email}</a> : <Placeholder label={d.footer.email} />}
+            {site.email ? <a class="prose-link inline-flex min-h-11 items-center" href={`mailto:${site.email}`}>{site.email}</a> : <Placeholder label={d.footer.email} />}
           </p>
         </div>
       </div>
