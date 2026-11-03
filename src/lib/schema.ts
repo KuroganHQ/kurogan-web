@@ -1,6 +1,8 @@
 import { site } from '../data/site';
 import type { Lang } from '../i18n';
 
+const originalLang: Lang = 'en';
+
 export const ogImage = (lang: Lang) => (lang === 'en' ? '/og-en.png' : '/og.png');
 
 type Entry = {
@@ -17,9 +19,8 @@ type Entry = {
 export function articleLd(e: Entry) {
   const abs = (path: string) => new URL(path, site.url).href;
   const org = { '@id': `${site.url}/#org` };
-  // EN is the site's main language, so the SK version is its translation.
   const translation = e.twin && {
-    [e.lang === 'en' ? 'workTranslation' : 'translationOfWork']: { '@id': `${abs(e.twin)}#article` },
+    [e.lang === originalLang ? 'workTranslation' : 'translationOfWork']: { '@id': `${abs(e.twin)}#article` },
   };
   return {
     '@context': 'https://schema.org',
