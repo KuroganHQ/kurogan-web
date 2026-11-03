@@ -35,6 +35,7 @@ describe('public/_headers for every page', () => {
   it('lets the Cal.com popup, the contact form and Cloudflare Web Analytics through', () => {
     expect(csp['script-src']).toEqual(expect.arrayContaining(['https://app.cal.com', 'https://static.cloudflareinsights.com']));
     expect(csp['frame-src']).toContain('https://app.cal.com');
+    expect(csp['font-src']).toContain('https://cal.com');
     expect(csp['connect-src']).toEqual(expect.arrayContaining(["'self'", 'https://cloudflareinsights.com']));
     expect(csp['form-action']).toEqual(["'self'"]);
   });
