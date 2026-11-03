@@ -28,7 +28,7 @@ faq:
 - **You are about to hand the system to a new vendor.** You have no idea what they are taking over or whether their quote is realistic.
 - **The system costs more every year and you cannot say why.** Servers, licences and hours of fixes add up without a clear picture.
 
-Not knowing is the expensive part. That is what a software audit of the system itself is for, as opposed to a licence audit or a checklist from a tool. A breach, lost data or a week of downtime costs more than finding the weak spots first.
+Not knowing is the expensive part. A breach, lost data or a week of downtime costs more than finding the weak spots first. That is what a software audit of the system itself is for, as opposed to a licence audit or a checklist from a tool.
 
 ## What we do
 

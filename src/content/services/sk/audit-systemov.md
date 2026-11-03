@@ -28,7 +28,7 @@ faq:
 - **Systém idete odovzdať novému dodávateľovi.** Neviete, čo preberá, ani či je jeho cenová ponuka reálna.
 - **Prevádzka stojí každý rok viac a neviete prečo.** Servery, licencie a hodiny opráv sa sčítavajú a nikto nemá prehľad, za čo platíte.
 
-Najdrahšie je nevedieť. Únik dát, stratené dáta alebo týždeň výpadku vás vyjdú drahšie, ako nájsť slabé miesta vopred.
+Najdrahšie je nevedieť. Únik dát, stratené zákazky alebo týždeň výpadku vás vyjdú drahšie, ako nájsť slabé miesta vopred.
 
 ## Čo urobíme
 

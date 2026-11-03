@@ -10,7 +10,7 @@ faq:
   - q: 'Prepísať systém od nuly, alebo ho modernizovať postupne?'
     a: 'Takmer vždy postupne. Prepis od nuly trvá mesiace, kým sa dá vôbec použiť, a starý systém sa medzitým ďalej mení. Keď nahrádzame jednu časť po druhej, každý krok sa používa hneď, ako je hotový, a riziko ostáva malé.'
   - q: 'Bude systém počas modernizácie stáť?'
-    a: 'Nie. Starý systém beží ďalej. Nová časť preberá jednu funkciu po druhej a na novú časť prepneme až vtedy, keď prejde testami na skutočných prípadoch z vašej firmy.'
+    a: 'Nie. Starý systém beží ďalej. Nová časť preberá jednu funkciu po druhej a každú prepneme až vtedy, keď prejde testami na skutočných prípadoch z vašej firmy.'
   - q: 'Koľko stojí prepis systému?'
     a: 'Závisí od veľkosti systému a od stavu, v akom je, preto začíname auditom. Dostanete plán rozdelený na kroky a cenu ku každému z nich.'
   - q: 'Nikto nevie, ako náš systém funguje. Dá sa aj tak modernizovať?'
