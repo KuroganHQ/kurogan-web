@@ -4,8 +4,9 @@ import { t, type Alternates, type Lang } from '../i18n';
 interface Props {
   lang: Lang;
   alternates: Alternates;
+  theme?: boolean;
 }
-const { lang, alternates } = Astro.props;
+const { lang, alternates, theme = true } = Astro.props;
 const d = t(lang);
 const other: Lang = lang === 'sk' ? 'en' : 'sk';
 ---
@@ -17,7 +18,11 @@ const other: Lang = lang === 'sk' ? 'en' : 'sk';
   lang={other}
   data-astro-reload>{d.ui.langSwitch.label}<span class="sr-only"> ({d.ui.langSwitch.aria})</span></a
 >
-<button type="button" class="theme-btn inline-flex min-h-11 min-w-11 items-center justify-center" data-theme-toggle aria-pressed="false" aria-label={d.ui.theme}>
-  <svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M12.5 2.5a7.5 7.5 0 1 0 5 13.1A6.5 6.5 0 0 1 12.5 2.5Z" /></svg>
-  <svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor" /><g stroke="currentColor" stroke-width="1.8"><path d="M10 1v2.5M10 16.5V19M1 10h2.5M16.5 10H19M3.6 3.6l1.8 1.8M14.6 14.6l1.8 1.8M3.6 16.4l1.8-1.8M14.6 5.4l1.8-1.8" /></g></svg>
-</button>
+{
+  theme && (
+    <button type="button" class="theme-btn inline-flex min-h-11 min-w-11 items-center justify-center" data-theme-toggle aria-pressed="false" aria-label={d.ui.theme}>
+      <svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M12.5 2.5a7.5 7.5 0 1 0 5 13.1A6.5 6.5 0 0 1 12.5 2.5Z" /></svg>
+      <svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor" /><g stroke="currentColor" stroke-width="1.8"><path d="M10 1v2.5M10 16.5V19M1 10h2.5M16.5 10H19M3.6 3.6l1.8 1.8M14.6 14.6l1.8 1.8M3.6 16.4l1.8-1.8M14.6 5.4l1.8-1.8" /></g></svg>
+    </button>
+  )
+}

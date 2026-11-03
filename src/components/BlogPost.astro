@@ -1,8 +1,8 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
-import { site } from '../data/site';
 import { contactHref, t, type Lang } from '../i18n';
 import { formatDate, getStudies, postAlternates, postHref, readingTime, serviceLinks, studyHref } from '../lib/content';
+import { articleLd } from '../lib/schema';
 import Base from '../layouts/Base.astro';
 import Button from './Button.astro';
 import PageHead from './PageHead.astro';
@@ -20,18 +20,17 @@ const related = (await getStudies(lang, { publishedOnly: true })).filter((s) => 
 const alternates = await postAlternates(entry);
 const serviceHref = (await serviceLinks(lang))[p.service];
 const href = postHref(lang, entry.id);
-const ld = {
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: p.title,
+const other: Lang = lang === 'sk' ? 'en' : 'sk';
+const ld = articleLd({
+  type: 'BlogPosting',
+  lang,
+  href,
+  twin: alternates[other] === t(other).routes.blog ? undefined : alternates[other],
+  title: p.title,
   description: p.description,
-  datePublished: p.pubDate.toISOString(),
-  dateModified: (p.updatedDate ?? p.pubDate).toISOString(),
-  inLanguage: lang,
-  mainEntityOfPage: new URL(href, site.url).href,
-  author: { '@id': `${site.url}/#org` },
-  publisher: { '@id': `${site.url}/#org` },
-};
+  published: p.pubDate,
+  modified: p.updatedDate,
+});
 ---
 
 <Base lang={lang} title={p.title} description={p.description} alternates={alternates} type="article" jsonLd={[ld]} noindex={p.draft}>

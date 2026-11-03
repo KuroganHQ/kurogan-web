@@ -164,4 +164,14 @@ describe('hosts', () => {
     const res = await go('https://kurogan.com/sk/');
     expect(await res.text()).toBe('asset /sk/');
   });
+
+  it('makes the trailing-slash redirect from the assets permanent, keeping its headers', async () => {
+    const { env } = fakeEnv();
+    env.ASSETS.fetch = async () =>
+      new Response(null, { status: 307, headers: { Location: '/sk/blog/', 'X-Content-Type-Options': 'nosniff' } });
+    const res = await worker.fetch(new Request('https://kurogan.com/sk/blog'), env);
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe('/sk/blog/');
+    expect(res.headers.get('X-Content-Type-Options')).toBe('nosniff');
+  });
 });

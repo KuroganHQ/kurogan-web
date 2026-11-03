@@ -10,6 +10,7 @@ const address = {
 export const site = {
   name: 'Kurogan',
   legalName: 'Cerny Systems s. r. o.',
+  founder: 'Matej Černý',
   url: 'https://kurogan.com',
   address,
   seat: `${address.streetAddress}, ${address.postalCode} ${address.addressLocality}`,

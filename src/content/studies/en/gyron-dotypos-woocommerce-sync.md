@@ -1,6 +1,7 @@
 ---
-title: 'Gyron: an e-shop and a POS with the same stock, without retyping'
-description: 'Gyron’s e-shop and Dotypos POS now share stock, prices and discounts on their own. Order stock deductions alone save 35+ hours a quarter, at a conservative estimate.'
+title: 'Gyron: Dotypos and WooCommerce stock sync'
+h1: 'Gyron: a WooCommerce shop and a Dotypos POS with the same stock, without retyping'
+description: 'Gyron’s Dotypos POS and WooCommerce shop share stock, prices and discounts on their own. Order stock deductions alone save 35+ hours a quarter, conservatively estimated.'
 lang: en
 translationKey: gyron-dotypos
 client: Gyron
@@ -29,6 +30,7 @@ quote:
   role: e-shop management and administration, Gyronshop.sk
 consent: true
 date: 2026-10-30
+updatedDate: 2026-11-03
 draft: false
 ---
 

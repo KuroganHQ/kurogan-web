@@ -36,12 +36,12 @@ const year = new Date().getFullYear();
     </div>
     <nav class="col-span-2 md:col-span-3 md:col-start-7" aria-label={f.sitemapLabel}>
       <h2 class="label mb-4 text-muted">{f.sitemapLabel}</h2>
-      <ul class="grid gap-1 text-ui">
-        <li><a class="draw inline-flex min-h-8 items-center" href={d.routes.home}>{d.ui.home}</a></li>
+      <ul class="grid text-ui">
+        <li><a class="draw inline-flex min-h-11 items-center" href={d.routes.home}>{d.ui.home}</a></li>
         {
           d.nav.map((item) => (
             <li>
-              <a class="draw inline-flex min-h-8 items-center" href={item.href}>
+              <a class="draw inline-flex min-h-11 items-center" href={item.href}>
                 {item.label}
               </a>
             </li>
@@ -51,9 +51,9 @@ const year = new Date().getFullYear();
     </nav>
     <nav class="col-span-2 md:col-span-3" aria-label={f.legalLabel}>
       <h2 class="label mb-4 text-muted">{f.legalLabel}</h2>
-      <ul class="grid gap-1 text-ui">
-        <li><a class="draw inline-flex min-h-8 items-center" href={d.routes.privacy}>{f.privacy}</a></li>
-        <li><a class="draw inline-flex min-h-8 items-center" href={d.routes.accessibility}>{f.accessibility}</a></li>
+      <ul class="grid text-ui">
+        <li><a class="draw inline-flex min-h-11 items-center" href={d.routes.privacy}>{f.privacy}</a></li>
+        <li><a class="draw inline-flex min-h-11 items-center" href={d.routes.accessibility}>{f.accessibility}</a></li>
       </ul>
     </nav>
   </div>

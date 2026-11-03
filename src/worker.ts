@@ -81,6 +81,8 @@ export default {
     const target = url.origin === 'http://kurogan.com' ? 'https://kurogan.com' : REDIRECTS[url.hostname];
     if (target) return Response.redirect(target + url.pathname + url.search, 301);
     if (url.pathname === '/api/contact') return contact(request, env, url.origin);
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    // Workers assets answer trailing-slash redirects with 307 and offer no setting for 301.
+    return res.status === 307 ? new Response(null, { status: 301, headers: res.headers }) : res;
   },
 };

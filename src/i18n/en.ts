@@ -312,7 +312,7 @@ export const en: Dict = {
   },
   contact: {
     title: 'What is slowing you down today?',
-    text: 'Write us one sentence about the problem. Within 24 hours we get back to you with a proposal for solving it.',
+    text: 'Write us one sentence about the problem. We reply to new enquiries within 24 hours with a proposal for solving it. The 30-minute response, 24/7, applies to systems we maintain: you report their bugs in Kumiba.',
     problem: 'One sentence about the problem',
     problemHint: 'For example: we retype online shop invoices into our accounting by hand.',
     email: 'Work email',
@@ -376,7 +376,7 @@ export const en: Dict = {
     updated: 'Updated',
     category: 'Category',
     endTitle: 'Dealing with something similar?',
-    endText: 'Write us one sentence about the problem. Within 24 hours we get back to you with a proposal.',
+    endText: 'Write us one sentence about the problem. We reply to new enquiries within 24 hours with a proposal.',
     relatedService: 'Related service',
     relatedStudies: 'Related case studies',
     rss: 'RSS',
