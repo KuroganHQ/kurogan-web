@@ -13,7 +13,7 @@ export const site = {
   founder: {
     name: 'Matej Černý',
     linkedin: 'https://linkedin.com/in/cernymatej',
-    photo: null as string | null,
+    photo: '/matej-cerny.jpg' as string | null,
   },
   url: 'https://kurogan.com',
   address,
