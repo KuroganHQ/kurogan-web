@@ -194,6 +194,33 @@ const faqLd = {
     </div>
   </section>
 
+  <section data-tone="base" class="py-24 md:py-36" data-gauge-label={d.founder.title}>
+    <div class="grid-12 gap-y-10">
+      <h2 class="display col-span-4 text-xl md:col-span-12" data-split="lines">{d.founder.title}</h2>
+      <figure class="founder__photo col-span-4 max-w-[20rem] md:col-span-4 md:max-w-none">
+        {
+          site.founder.photo ? (
+            <img src={site.founder.photo} alt={d.founder.photo} width="800" height="1000" loading="lazy" decoding="async" />
+          ) : (
+            <Placeholder label={d.founder.photo} />
+          )
+        }
+      </figure>
+      <div class="col-span-4 grid content-start gap-6 md:col-span-8 md:col-start-5 lg:col-span-6 lg:col-start-5">
+        <div class="grid gap-1 border-t border-line pt-5">
+          <p class="text-l font-bold [font-stretch:110%]">{site.founder.name}</p>
+          <p class="text-muted">{d.founder.role}</p>
+        </div>
+        <p class="max-w-[40rem] text-m">{d.founder.text.join(' ')}</p>
+        <p>
+          <a class="prose-link label inline-block py-1" href={site.founder.linkedin}>
+            {d.founder.linkedin} <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
   <section data-tone="alt" class="py-24 md:py-32" data-gauge-label={d.start.title}>
     <div class="grid-12 gap-y-12">
       <h2 class="display col-span-4 text-xl md:col-span-12" data-split="lines">{d.start.title}</h2>
@@ -364,6 +391,17 @@ const faqLd = {
   }
   .states__step:last-child .states__name {
     color: var(--color-zerava);
+  }
+  .founder__photo {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+  .founder__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .steps__item {
     border-top: 2px solid var(--ink);

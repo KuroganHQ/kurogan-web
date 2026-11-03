@@ -5,6 +5,20 @@ const originalLang: Lang = 'sk';
 
 export const ogImage = (lang: Lang) => (lang === 'en' ? '/og-en.png' : '/og.png');
 
+type Founder = typeof site.founder;
+
+export function founderLd(f: Founder = site.founder) {
+  return {
+    '@type': 'Person',
+    '@id': `${site.url}/#founder`,
+    name: f.name,
+    jobTitle: 'Founder',
+    worksFor: { '@id': `${site.url}/#org` },
+    sameAs: [f.linkedin],
+    ...(f.photo && { image: new URL(f.photo, site.url).href }),
+  };
+}
+
 type Entry = {
   type: 'Article' | 'BlogPosting';
   lang: Lang;
@@ -33,7 +47,7 @@ export function articleLd(e: Entry) {
     dateModified: (e.modified ?? e.published).toISOString(),
     inLanguage: e.lang,
     mainEntityOfPage: abs(e.href),
-    author: { '@type': 'Person', name: site.founder, worksFor: org },
+    author: { '@type': 'Person', '@id': `${site.url}/#founder`, name: site.founder.name, worksFor: org },
     publisher: org,
     ...translation,
   };
