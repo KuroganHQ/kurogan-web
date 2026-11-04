@@ -229,11 +229,15 @@ export const sk = {
   founder: {
     title: 'S kým budete hovoriť',
     role: 'Zakladateľ Kuroganu, Slovensko',
+    lead: 'Problém popíšete človeku, ktorý váš systém potom aj postaví a opraví.',
     text: [
-      'Problém popíšete človeku, ktorý váš systém potom aj postaví a opraví.',
-      'Matej má za sebou asi osem rokov komerčného vývoja softvéru, dostal sa až k technickému vedeniu a kód stále píše každý deň.',
-      'Staval systémy so zložitými pravidlami a verzovanými výpočtami, bezpečné multi-tenant aplikácie s rolami, SSO, MFA a auditnou stopou, integrácie platieb, rezervácií, e-podpisov, generovania dokumentov a e-shopov aj AI integrácie v produkcii vrátane hlasových agentov.',
-      'Pracuje v PHP/Laravel a TypeScripte (Vue, Angular, React) s PostgreSQL, MySQL, AWS, Cloudflare a Dockerom a dohovoríte sa s ním po slovensky aj po anglicky.',
+      'Matej má za sebou asi osem rokov komerčného vývoja softvéru. Dostal sa až k technickému vedeniu a kód stále píše každý deň.',
+      'Staval systémy so zložitými pravidlami a verzovanými výpočtami, bezpečné multi-tenant aplikácie s SSO, MFA a auditnou stopou, integrácie platieb, rezervácií, e-podpisov a dokumentov aj AI v produkcii vrátane hlasových agentov.',
+    ],
+    facts: [
+      ['Kód', 'TypeScript, Rust, PHP/Laravel'],
+      ['Infraštruktúra', 'PostgreSQL, Cloudflare, AWS, Docker'],
+      ['Jazyky', 'slovenčina, angličtina'],
     ],
     linkedin: 'Matej na LinkedIne',
     photo: 'Fotka Mateja Černého',

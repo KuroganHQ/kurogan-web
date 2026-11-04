@@ -250,11 +250,15 @@ export const en: Dict = {
   founder: {
     title: 'Who you will talk to',
     role: 'Founder of Kurogan, Slovakia',
+    lead: 'You describe the problem to the person who then builds and fixes your system.',
     text: [
-      'You describe the problem to the person who then builds and fixes your system.',
-      'Matej has about eight years in commercial software development, grew into technical leadership and still writes code every day.',
-      'He has built rule-heavy systems with versioned calculations, secure multi-tenant applications with role-based access, SSO, MFA and audit trails, integrations for payments, booking, e-signatures, document generation and e-commerce, and AI integrations running in production, including voice agents.',
-      'He works in PHP/Laravel and TypeScript (Vue, Angular, React) with PostgreSQL, MySQL, AWS, Cloudflare and Docker, and you can talk to him in Slovak or English.',
+      'Matej has about eight years in commercial software development. He grew into technical leadership and still writes code every day.',
+      'He has built rule-heavy systems with versioned calculations, secure multi-tenant apps with SSO, MFA and audit trails, integrations for payments, booking, e-signatures and documents, and AI in production, voice agents included.',
+    ],
+    facts: [
+      ['Code', 'TypeScript, Rust, PHP/Laravel'],
+      ['Infrastructure', 'PostgreSQL, Cloudflare, AWS, Docker'],
+      ['Languages', 'Slovak, English'],
     ],
     linkedin: 'Matej on LinkedIn',
     photo: 'Photo of Matej Černý',
