@@ -197,14 +197,16 @@ const faqLd = {
   <section data-tone="base" class="py-24 md:py-36" data-gauge-label={d.founder.title}>
     <div class="grid-12 gap-y-10">
       <h2 class="display col-span-4 text-xl md:col-span-12" data-split="lines">{d.founder.title}</h2>
-      <figure class="founder__photo col-span-4 max-w-[20rem] md:col-span-4 md:max-w-none">
-        {
-          site.founder.photo ? (
-            <img src={site.founder.photo} alt={d.founder.photo} width="800" height="1000" loading="lazy" decoding="async" />
-          ) : (
-            <Placeholder label={d.founder.photo} />
-          )
-        }
+      <figure class="shot-frame col-span-4 max-w-[16rem] self-start md:col-span-3 md:max-w-none">
+        <div class="founder__photo">
+          {
+            site.founder.photo ? (
+              <img src={site.founder.photo} alt={d.founder.photo} width="750" height="1000" loading="lazy" decoding="async" />
+            ) : (
+              <Placeholder label={d.founder.photo} />
+            )
+          }
+        </div>
       </figure>
       <div class="col-span-4 grid content-start gap-6 md:col-span-8 md:col-start-5 lg:col-span-6 lg:col-start-5">
         <div class="grid gap-1 border-t border-line pt-5">
@@ -394,8 +396,10 @@ const faqLd = {
   }
   .founder__photo {
     display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    min-width: 0;
     place-items: center;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 4;
     background: color-mix(in srgb, var(--ink) 6%, transparent);
   }
   .founder__photo img {
