@@ -5,6 +5,7 @@ lang: en
 translationKey: woocommerce-integration
 service: integracia
 pubDate: 2026-11-03
+updatedDate: 2026-11-04
 ---
 
 An order lands in your WooCommerce shop. Someone retypes it into the invoicing tool, deducts it from stock in the accounting system and checks in the evening that the shop's stock still matches. At twenty orders a day and five minutes each, that is more than eight hours a week. One typo is enough for a customer to buy something you no longer have.
@@ -34,6 +35,8 @@ WooCommerce sends webhooks when an order or a product is created, updated or del
 
 If you also sell in a physical store, the POS often holds the real stock. Dotypos (Dotykačka) has an API; you get a Client ID and Client Secret after registering your application ([Dotypos API](https://docs.api.dotypos.com/getting-started/)). Its webhooks report changes to stock movements, products, orders and customers ([Dotypos API: webhooks](https://docs.api.dotypos.com/others/webhook/)). Dotykačka also has an official WooCommerce plugin that syncs categories, products and stock in both directions, and prices too ([Dotykačka: WooCommerce](https://dotykacka.cz/woocommerce/)). It pairs products by the WooCommerce SKU and the Dotykačka EAN, and the codes must be unique on both sides ([manual: sync settings](https://manual.dotykacka.cz/wc-nastaveni-synchronizace.html)).
 
+The plugin is sold through Dotykačka's Czech site, and the Slovak manual only links to the Czech documentation. When we were building Gyron's integration, Dotykačka's sales team told us it is only available for the Czech market, so check availability for your country before you plan around it. Its documentation covers products, categories, stock and prices; it does not mention deducting web orders from the POS stock.
+
 ## When a plugin is enough
 
 - Data flows in one direction, for example an order becomes an invoice.
@@ -62,7 +65,7 @@ A custom integration costs more up front, but it does exactly what your process 
 
 Gyron sells poultry and farming supplies, garden goods and feed, with 688 products in the catalogue. The shop runs on WooCommerce, while the Dotypos POS held the real stock and prices. The shop admin retyped prices and discounts by hand, and staff deducted every order from the POS stock by hand, at least 5 minutes per order by the shop's own estimate. Last quarter brought 416 orders: roughly 35 hours on stock deductions alone.
 
-We built a WordPress plugin that connects Dotypos and WooCommerce in both directions:
+Dotykačka's official plugin was not available for the Slovak market, so we built a WordPress plugin that connects Dotypos and WooCommerce in both directions:
 
 - **POS to shop:** stock, availability, regular and sale prices and EAN codes. Changes arrive through webhooks within seconds, and a full sync every 15 minutes catches anything a webhook missed.
 - **Shop to POS:** when an order reaches the status the shop chose, it deducts its items from the Dotypos stock. Exactly once, even if the order is saved again. A cancelled or refunded order returns the stock.
@@ -81,4 +84,4 @@ Development took a week, testing two days. Nobody deducts orders by hand anymore
 Vendor documentation, checked on 3 November 2026. Plugins and prices change, so check the current state before you decide.
 
 - WooCommerce: [REST API and webhooks](https://woocommerce.github.io/woocommerce-rest-api-docs/), [order statuses](https://woocommerce.com/document/managing-orders/order-statuses/)
-- Dotypos: [API](https://docs.api.dotypos.com/getting-started/), [webhooks](https://docs.api.dotypos.com/others/webhook/), [WooCommerce plugin](https://dotykacka.cz/woocommerce/), [sync settings](https://manual.dotykacka.cz/wc-nastaveni-synchronizace.html)
+- Dotypos: [API](https://docs.api.dotypos.com/getting-started/), [webhooks](https://docs.api.dotypos.com/others/webhook/), [WooCommerce plugin](https://dotykacka.cz/woocommerce/), [sync settings](https://manual.dotykacka.cz/wc-nastaveni-synchronizace.html), [Slovak manual](https://manual.dotykacka.sk/woocommerce.html)

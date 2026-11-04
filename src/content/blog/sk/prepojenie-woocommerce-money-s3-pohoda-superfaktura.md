@@ -5,6 +5,7 @@ lang: sk
 translationKey: woocommerce-integration
 service: integracia
 pubDate: 2026-11-03
+updatedDate: 2026-11-04
 ---
 
 Do e-shopu príde objednávka. Niekto ju prepíše do fakturácie, potom ju odpíše zo skladu v účtovníctve a večer ešte skontroluje, či stav skladu v e-shope sedí. Pri dvadsiatich objednávkach denne a piatich minútach na každú je to vyše osem hodín týždenne. A stačí jeden preklep, aby si zákazník kúpil tovar, ktorý už nemáte.
@@ -70,6 +71,8 @@ Ak predávate aj v kamennej predajni, pravdu o sklade má často pokladňa. Doty
 
 Dotykačka má aj oficiálny doplnok pre WooCommerce. Synchronizuje kategórie, produkty a skladové zásoby oboma smermi a vie synchronizovať aj ceny ([Dotykačka: WooCommerce](https://dotykacka.cz/woocommerce/)). Produkty páruje podľa SKU vo WooCommerce a EAN v Dotykačke a kódy musia byť na oboch stranách unikátne ([manuál: nastavenie synchronizácie](https://manual.dotykacka.cz/wc-nastaveni-synchronizace.html)).
 
+Doplnok sa predáva cez český web Dotykačky a slovenský manuál odkazuje len na českú dokumentáciu. Keď sme robili prepojenie pre Gyron, obchodné oddelenie Dotykačky nám povedalo, že je dostupný len pre český trh. Ak ste na Slovensku, overte si dostupnosť skôr, než s ním začnete počítať. Jeho dokumentácia popisuje synchronizáciu produktov, kategórií, zásob a cien. Odpisovanie objednávok z e-shopu zo skladu pokladne v nej nenájdete.
+
 ## Kedy stačí hotový doplnok
 
 - Údaje tečú jedným smerom, napríklad z objednávky vznikne faktúra.
@@ -98,7 +101,7 @@ Prepojenie na mieru stojí na začiatku viac, no robí presne to, čo váš post
 
 Gyron predáva potreby pre chov hydiny, farmu a záhradu, v katalógu má 688 produktov. E-shop beží na WooCommerce, skutočný sklad a ceny viedla pokladňa Dotypos. Správca e-shopu prepisoval ceny a zľavy ručne a zamestnanci každú objednávku odpisovali zo skladu v pokladni, podľa odhadu obchodu najmenej 5 minút na objednávku. Za posledný štvrťrok prišlo 416 objednávok, teda zhruba 35 hodín len na odpisovanie.
 
-Postavili sme doplnok pre WordPress, ktorý prepája Dotypos a WooCommerce oboma smermi:
+Oficiálny doplnok Dotykačky pre slovenský trh dostupný nebol, preto sme postavili doplnok pre WordPress, ktorý prepája Dotypos a WooCommerce oboma smermi:
 
 - **Z pokladne do e-shopu** idú sklad, dostupnosť, bežná a akciová cena a EAN kódy. Zmena príde cez webhooky do pár sekúnd a úplná synchronizácia každých 15 minút dobehne, čo by webhook vynechal.
 - **Z e-shopu do pokladne:** keď objednávka dosiahne stav, ktorý si obchod zvolil, odpíše svoje položky zo skladu v Dotypose. Práve raz, aj keď sa objednávka uloží znova. Zrušená alebo refundovaná objednávka sklad vráti.
@@ -121,4 +124,4 @@ Dokumentácia výrobcov, overená 3. novembra 2026. Doplnky a cenníky sa menia,
 - Pohoda: [možnosti napojenia e-shopu](https://www.stormware.cz/podpora/faq/pohoda/193/Jake-jsou-moznosti-napojeni-internetoveho-obchodu-na-POHODU/?id=1160), [internetové obchody](https://www.stormware.sk/prirucka-pohoda-online/Datova_komunikacia/Internetove_obchody/), [mServer](https://www.stormware.sk/prirucka-pohoda-online/Datova_komunikacia/POHODA_mServer_/), [XML agendy](https://api.stormware.cz/pohoda/), [schéma zásob](https://www.stormware.cz/schema/version_2/stock.xsd), [POHODA plus: e-shopy](https://www.pohodaplus.sk/e-shopy/)
 - SuperFaktúra: [API](https://github.com/superfaktura/docs), [cenník](https://www.superfaktura.sk/cennik/), [doplnok pre WooCommerce](https://wordpress.org/plugins/woocommerce-superfaktura/), [FAQ k WooCommerce](https://www.superfaktura.sk/blog/superfaktura-a-woocommerce-faq/), [prepojenie so Shoptetom](https://pomoc.superfaktura.sk/prepojenie-shoptetu-so-superfakturou/)
 - Shoptet: [webhooky](https://developers.shoptet.com/api/documentation/webhooks/), [Pohoda od Shoptetu](https://podpora.shoptet.cz/stormware-pohoda/)
-- Dotypos: [API](https://docs.api.dotypos.com/getting-started/), [webhooky](https://docs.api.dotypos.com/others/webhook/), [doplnok pre WooCommerce](https://dotykacka.cz/woocommerce/), [nastavenie synchronizácie](https://manual.dotykacka.cz/wc-nastaveni-synchronizace.html)
+- Dotypos: [API](https://docs.api.dotypos.com/getting-started/), [webhooky](https://docs.api.dotypos.com/others/webhook/), [doplnok pre WooCommerce](https://dotykacka.cz/woocommerce/), [nastavenie synchronizácie](https://manual.dotykacka.cz/wc-nastaveni-synchronizace.html), [slovenský manuál](https://manual.dotykacka.sk/woocommerce.html)
