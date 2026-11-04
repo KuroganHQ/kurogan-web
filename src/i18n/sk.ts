@@ -228,13 +228,13 @@ export const sk = {
   },
   founder: {
     title: 'S kým budete hovoriť',
-    role: 'Zakladateľ Kuroganu, Slovensko',
-    lead: 'Problém popíšete človeku, ktorý váš systém potom aj postaví a opraví.',
+    lead: 'Som Matej, zakladateľ Kuroganu. Kým začnem písať kód, chcem pochopiť, ako vaša firma funguje.',
     text: [
-      'Matej má za sebou asi osem rokov komerčného vývoja softvéru. Dostal sa až k technickému vedeniu a kód stále píše každý deň.',
-      'Staval systémy so zložitými pravidlami a verzovanými výpočtami, bezpečné multi-tenant aplikácie s SSO, MFA a auditnou stopou, integrácie platieb, rezervácií, e-podpisov a dokumentov aj AI v produkcii vrátane hlasových agentov.',
+      'Roky som staval softvér v agentúrach a pre ich klientov. Projekty sa väčšinou nekazili na kóde, ale na tom, čo bolo okolo neho. Požiadavka ležala týždeň v niečej schránke, klient nevedel, v akom je stave, a hotová oprava čakala na ďalší release. Kurogan som založil, aby to fungovalo inak: požiadavka ide rovno k tomu, kto ju robí, jej stav vidíte v Kumibe a oprava ide von hneď, keď je hotová.',
+      'Najviac práce býva pred prvým riadkom kódu. Pri module dochádzky pre veľkú firmu nebolo ťažké ho naprogramovať. Ťažké bolo presne zistiť, ako sa podľa Zákonníka práce počítajú prestávky, odpočinok a nočná práca. Rozpísali sme stovky konkrétnych situácií a z každej je dnes automatický test. Keď sa pravidlo zmení, hneď vidno, čo treba upraviť.',
     ],
     facts: [
+      ['Skúsenosti', 'od 2017; e-shopy, rezervačné a platobné systémy, interné aplikácie, AI'],
       ['Kód', 'TypeScript, Rust, PHP/Laravel'],
       ['Infraštruktúra', 'PostgreSQL, Cloudflare, AWS, Docker'],
       ['Jazyky', 'slovenčina, angličtina'],

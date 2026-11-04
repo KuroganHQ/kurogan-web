@@ -249,13 +249,13 @@ export const en: Dict = {
   },
   founder: {
     title: 'Who you will talk to',
-    role: 'Founder of Kurogan, Slovakia',
-    lead: 'You describe the problem to the person who then builds and fixes your system.',
+    lead: "I'm Matej, founder of Kurogan. Before I write any code, I want to understand how your company works.",
     text: [
-      'Matej has about eight years in commercial software development. He grew into technical leadership and still writes code every day.',
-      'He has built rule-heavy systems with versioned calculations, secure multi-tenant apps with SSO, MFA and audit trails, integrations for payments, booking, e-signatures and documents, and AI in production, voice agents included.',
+      "For years I built software at agencies and for their clients. Projects rarely failed because of the code. They failed because of everything around it: a request sat in someone's inbox for a week, the client had no idea where things stood, and a finished fix waited for the next release. I started Kurogan so it works differently: your request goes straight to the person doing it, you see its status in Kumiba, and a fix ships as soon as it's done.",
+      'Most of the work often happens before the first line of code. On a time-and-attendance module for a large company, writing the code was not the hard part. The hard part was working out exactly how Slovak labour law treats breaks, rest periods and night work. We wrote out hundreds of concrete situations, and each one is now an automated test. When a rule changes, we see right away what needs to change.',
     ],
     facts: [
+      ['Experience', 'since 2017; online shops, booking and payment systems, internal applications, AI'],
       ['Code', 'TypeScript, Rust, PHP/Laravel'],
       ['Infrastructure', 'PostgreSQL, Cloudflare, AWS, Docker'],
       ['Languages', 'Slovak, English'],
