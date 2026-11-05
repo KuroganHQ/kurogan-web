@@ -14,8 +14,13 @@ pnpm build                     # production build into dist/ (drafts excluded)
 SHOW_DRAFTS=true pnpm build    # preview build: includes draft case studies and posts
 pnpm exec vp test run          # unit tests
 pnpm exec astro check          # typecheck
-node scripts/og.mjs            # re-render og.png, og-en.png and PNG favicons
+node scripts/og.mjs            # re-render og.png, og-en.png (fallback card) and PNG favicons
 ```
+
+The build renders a 1200×630 social card per page (`/og/...jpg`) with Playwright's Chromium
+(`pnpm exec playwright install chromium` once). Title and label come from the page data in `src/lib/og.ts`;
+the photo is `src/assets/og/<key>.webp` (service key, `translationKey` or section). A post or case study without
+its own photo uses its service's.
 
 `SITE_URL` overrides the production URL (`https://kurogan.com`) for local QA or preview builds.
 
