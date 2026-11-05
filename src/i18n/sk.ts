@@ -163,6 +163,13 @@ export const sk = {
         action: 'Postavíme nástroj presne na váš proces: objednávky, sklad, klientsky portál, admin.',
         outcome: 'Aplikáciu, ktorú tím používa každý deň, a kód, ktorý patrí vám.',
       },
+      eshop: {
+        name: 'Tvorba e-shopov',
+        situation:
+          'Potrebujete e-shop, alebo vám už nestačí šablóna, a e-shop musí fungovať so skladom, pokladňou a fakturáciou.',
+        action: 'Postavíme ho na WooCommerce, Shopify alebo na mieru, prepojený s vašimi systémami od prvej objednávky.',
+        outcome: 'E-shop, ktorý predáva bez prepisovania objednávok, a kód aj dáta, ktoré patria vám.',
+      },
       integracia: {
         name: 'Integrácie systémov',
         situation: 'CRM, fakturácia, e-shop a sklad o sebe nevedia.',
@@ -199,7 +206,7 @@ export const sk = {
   serviceIndex: {
     title: 'Služby',
     description:
-      'Softvér na mieru, prepojenie systémov, automatizácia procesov, správa a podpora a ďalšie: čo Kurogan robí pre malé a stredné firmy.',
+      'Softvér na mieru, tvorba e-shopov, prepojenie systémov, automatizácia procesov, správa a podpora a ďalšie: čo Kurogan robí pre malé a stredné firmy.',
     intro: 'Každá služba začína problémom, ktorý už máte. Vyberte ten, ktorý sa najviac podobá vášmu.',
     all: 'Všetky služby',
     summary: 'Zhrnutie na hlavnej stránke',
