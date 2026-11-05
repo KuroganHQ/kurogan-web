@@ -69,11 +69,11 @@ Bezpečnosť a dáta, ktoré zbierate, nepočkajú. Prihlásenie, oprávnenia a 
 
 **Skutočné dáta.** Vlastné telefónne číslo firmy a jej vlastný postup. Agent si o každom zákazníkovi, ktorý zavolá, vedie profil.
 
-**Čo počkalo.** Okrem iného plné prepojenie s Google Kalendárom, automatická registrácia telefónnych čísel a SMS notifikácie.
+**Čo počkalo.** Okrem iného plné prepojenie s Google Kalendárom, automatická registrácia telefónnych čísel a SMS notifikácie. Dodnes nie je hotové ani jedno z toho. Zákazníci ich nepotrebovali.
 
 **Ako bolo vidieť, že to funguje.** S touto prvou verziou sa nápad overil a riwise získala prvých troch zákazníkov.
 
-Firma sa teraz zakladá, aby mohla riwise riadne prevádzkovať. Všetko, čo počkalo, je rozhodnutie na ďalšie kolá.
+Firma sa teraz zakladá, aby mohla riwise riadne prevádzkovať.
 
 ## Čo príde po 2 týždňoch
 

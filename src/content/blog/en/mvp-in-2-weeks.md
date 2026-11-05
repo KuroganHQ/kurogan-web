@@ -69,11 +69,11 @@ Security and the data you collect do not wait. We build sign-in, permissions and
 
 **Real data.** The business's own phone number and its own workflow. The agent keeps a profile for each customer who calls.
 
-**What waited.** Full Google Calendar integration, automated phone number registration and SMS notifications, among other things.
+**What waited.** Full Google Calendar integration, automated phone number registration and SMS notifications, among other things. None of them is built even today. The customers have not needed them.
 
 **How you knew it worked.** The founder used that first version to prove the idea and win the first three customers.
 
-The company is now being registered to run it properly. Everything that waited is a decision for the next rounds.
+The company is now being registered to run it properly.
 
 ## After the 2 weeks
 
