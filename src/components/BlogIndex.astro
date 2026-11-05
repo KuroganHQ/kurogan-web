@@ -2,6 +2,7 @@
 import { contactHref, routeAlternates, t, type Lang } from '../i18n';
 import { formatDate, getPosts, postHref, readingTime } from '../lib/content';
 import { hasLivePosts } from '../lib/publish';
+import { breadcrumbLd } from '../lib/schema';
 import Base from '../layouts/Base.astro';
 import Button from './Button.astro';
 import PageHead from './PageHead.astro';
@@ -14,9 +15,13 @@ const d = t(lang);
 const b = d.blog;
 const posts = await getPosts(lang);
 const live = hasLivePosts(posts);
+const crumbsLd = breadcrumbLd([
+  { name: d.ui.home, href: d.routes.home },
+  { name: b.title, href: d.routes.blog },
+]);
 ---
 
-<Base lang={lang} title={b.title} description={b.description} alternates={routeAlternates('blog')} noindex={!live}>
+<Base lang={lang} title={b.title} description={b.description} alternates={routeAlternates('blog')} jsonLd={[crumbsLd]} noindex={!live}>
   <PageHead title={b.title} intro={b.intro}>
     {
       live && (

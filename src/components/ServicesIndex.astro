@@ -1,7 +1,8 @@
 ---
-import { services, site } from '../data/site';
+import { services } from '../data/site';
 import { routeAlternates, t, type Lang } from '../i18n';
 import { getServicePages, serviceLinks } from '../lib/content';
+import { breadcrumbLd } from '../lib/schema';
 import Base from '../layouts/Base.astro';
 import PageHead from './PageHead.astro';
 
@@ -12,14 +13,10 @@ const { lang } = Astro.props;
 const d = t(lang);
 const pages = await getServicePages(lang);
 const links = await serviceLinks(lang);
-const crumbsLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { name: d.ui.home, href: d.routes.home },
-    { name: d.serviceIndex.title, href: d.routes.services },
-  ].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, site.url).href })),
-};
+const crumbsLd = breadcrumbLd([
+  { name: d.ui.home, href: d.routes.home },
+  { name: d.serviceIndex.title, href: d.routes.services },
+]);
 ---
 
 <Base

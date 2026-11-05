@@ -2,7 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import { contactHref, t, type Lang } from '../i18n';
 import { formatDate, getStudies, serviceLinks, studyAlternates, studyHref } from '../lib/content';
-import { articleLd } from '../lib/schema';
+import { articleLd, breadcrumbLd } from '../lib/schema';
 import Base from '../layouts/Base.astro';
 import Button from './Button.astro';
 import PageHead from './PageHead.astro';
@@ -32,9 +32,14 @@ const ld = articleLd({
   published: e.date,
   modified: e.updatedDate,
 });
+const crumbsLd = breadcrumbLd([
+  { name: d.ui.home, href: d.routes.home },
+  { name: s.title, href: d.routes.studies },
+  { name: e.h1 ?? e.title, href },
+]);
 ---
 
-<Base lang={lang} title={e.title} description={e.description} alternates={alternates} type="article" jsonLd={[ld]} noindex={e.draft}>
+<Base lang={lang} title={e.title} description={e.description} alternates={alternates} type="article" jsonLd={[ld, crumbsLd]} noindex={e.draft}>
   <PageHead title={e.h1 ?? e.title} draft={e.draft || !e.consent} draftText={d.ui.draftBanner}>
     <p slot="meta" class="label col-span-4 text-muted md:col-span-12">
       {e.client ?? s.anonymous}, {e.industry}
