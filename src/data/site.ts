@@ -17,6 +17,7 @@ export const site = {
   },
   url: 'https://kurogan.com',
   address,
+  areaServed: ['SK', 'CZ', 'AT', 'DE', 'CH'],
   seat: `${address.streetAddress}, ${address.postalCode} ${address.addressLocality}`,
   ico: '57816662',
   dic: '2123317262',

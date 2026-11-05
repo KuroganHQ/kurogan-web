@@ -11,6 +11,7 @@ import {
   servicePageHref,
   studyHref,
 } from '../lib/content';
+import { breadcrumbLd, serviceLd } from '../lib/schema';
 import Base from '../layouts/Base.astro';
 import Button from './Button.astro';
 import PageHead from './PageHead.astro';
@@ -28,32 +29,19 @@ const studies = (await getStudies(lang, { publishedOnly: true })).filter((s) => 
 const posts = (await getPosts(lang)).filter((s) => s.data.service === p.service);
 const alternates = await servicePageAlternates(entry);
 const href = servicePageHref(lang, entry.id);
-const abs = (path: string) => new URL(path, site.url).href;
 const crumbs = [
   { name: d.ui.home, href: d.routes.home },
   { name: d.serviceIndex.title, href: d.routes.services },
   { name: p.h1, href },
 ];
 const ld = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: p.h1,
-    serviceType: d.services.items[p.service].name,
-    description: p.description,
-    url: abs(href),
-    provider: { '@id': `${site.url}/#org` },
-  },
+  serviceLd({ lang, href, name: p.h1, serviceType: d.services.items[p.service].name, description: p.description }),
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: p.faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.href) })),
-  },
+  breadcrumbLd(crumbs),
 ];
 ---
 

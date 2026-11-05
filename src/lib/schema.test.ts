@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { articleLd, founderLd } from './schema';
+import { articleLd, breadcrumbLd, founderLd, serviceLd } from './schema';
 
 const base = {
   type: 'Article' as const,
@@ -61,6 +61,44 @@ describe('founderLd', () => {
   it('is the author of articles', () => {
     expect(articleLd({ ...base, lang: 'en', href: '/x/' }).author).toMatchObject({
       '@id': 'https://kurogan.com/#founder',
+    });
+  });
+});
+
+describe('breadcrumbLd', () => {
+  it('lists the trail in order with absolute URLs', () => {
+    expect(
+      breadcrumbLd([
+        { name: 'Domov', href: '/sk/' },
+        { name: 'Blog', href: '/sk/blog/' },
+        { name: 'Post', href: '/sk/blog/post/' },
+      ]),
+    ).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Domov', item: 'https://kurogan.com/sk/' },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://kurogan.com/sk/blog/' },
+        { '@type': 'ListItem', position: 3, name: 'Post', item: 'https://kurogan.com/sk/blog/post/' },
+      ],
+    });
+  });
+});
+
+describe('serviceLd', () => {
+  it('names the type, URL, language and the countries the organisation serves', () => {
+    expect(
+      serviceLd({ lang: 'sk', href: '/sk/sluzby/x/', name: 'H1', serviceType: 'Vývoj', description: 'd' }),
+    ).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: 'H1',
+      serviceType: 'Vývoj',
+      description: 'd',
+      url: 'https://kurogan.com/sk/sluzby/x/',
+      inLanguage: 'sk',
+      areaServed: ['SK', 'CZ', 'AT', 'DE', 'CH'],
+      provider: { '@id': 'https://kurogan.com/#org' },
     });
   });
 });

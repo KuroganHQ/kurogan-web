@@ -2,6 +2,7 @@
 import { services } from '../data/site';
 import { contactHref, routeAlternates, t, type Lang } from '../i18n';
 import { getStudies, studyHref } from '../lib/content';
+import { breadcrumbLd } from '../lib/schema';
 import Base from '../layouts/Base.astro';
 import Button from './Button.astro';
 import PageHead from './PageHead.astro';
@@ -15,9 +16,13 @@ const d = t(lang);
 const s = d.studies;
 const studies = await getStudies(lang);
 const groups = services.map((key) => ({ key, items: studies.filter((e) => e.data.service === key) })).filter((g) => g.items.length);
+const crumbsLd = breadcrumbLd([
+  { name: d.ui.home, href: d.routes.home },
+  { name: s.title, href: d.routes.studies },
+]);
 ---
 
-<Base lang={lang} title={s.title} description={s.description} alternates={routeAlternates('studies')}>
+<Base lang={lang} title={s.title} description={s.description} alternates={routeAlternates('studies')} jsonLd={[crumbsLd]}>
   <PageHead title={s.title} intro={s.intro} />
   <section data-tone="alt" class="py-20 md:py-28">
     {

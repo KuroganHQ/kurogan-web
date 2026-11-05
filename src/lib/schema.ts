@@ -52,3 +52,34 @@ export function articleLd(e: Entry) {
     ...translation,
   };
 }
+
+type Crumb = { name: string; href: string };
+
+export function breadcrumbLd(crumbs: Crumb[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.name,
+      item: new URL(c.href, site.url).href,
+    })),
+  };
+}
+
+type Service = { lang: Lang; href: string; name: string; serviceType: string; description: string };
+
+export function serviceLd(s: Service) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: s.name,
+    serviceType: s.serviceType,
+    description: s.description,
+    url: new URL(s.href, site.url).href,
+    inLanguage: s.lang,
+    areaServed: site.areaServed,
+    provider: { '@id': `${site.url}/#org` },
+  };
+}

@@ -47,7 +47,7 @@ const org = {
   logo: abs('/apple-touch-icon.png'),
   email: site.email,
   address: { '@type': 'PostalAddress', ...site.address },
-  areaServed: ['SK', 'CZ', 'AT', 'DE', 'CH'],
+  areaServed: site.areaServed,
   founder: founderLd(),
   sameAs: site.socials.map((s) => s.href),
 };
