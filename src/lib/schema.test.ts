@@ -14,7 +14,7 @@ describe('articleLd', () => {
     expect(ld).toMatchObject({
       '@type': 'Article',
       '@id': 'https://kurogan.com/case-studies/gyron/#article',
-      image: 'https://kurogan.com/og-en.png',
+      image: 'https://kurogan.com/og/case-studies/gyron.jpg',
       datePublished: '2026-10-30T00:00:00.000Z',
       dateModified: '2026-11-03T00:00:00.000Z',
       inLanguage: 'en',

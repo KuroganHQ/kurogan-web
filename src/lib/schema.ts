@@ -5,6 +5,8 @@ const originalLang: Lang = 'sk';
 
 export const ogImage = (lang: Lang) => (lang === 'en' ? '/og-en.png' : '/og.png');
 
+export const ogCardPath = (pathname: string) => `/og${pathname.slice(0, -1) || '/index'}.jpg`;
+
 type Founder = typeof site.founder;
 
 export function founderLd(f: Founder = site.founder) {
@@ -42,7 +44,7 @@ export function articleLd(e: Entry) {
     '@id': `${abs(e.href)}#article`,
     headline: e.title,
     description: e.description,
-    image: abs(ogImage(e.lang)),
+    image: abs(ogCardPath(e.href)),
     datePublished: e.published.toISOString(),
     dateModified: (e.modified ?? e.published).toISOString(),
     inLanguage: e.lang,
