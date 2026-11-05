@@ -184,6 +184,13 @@ export const en: Dict = {
         action: 'We build a tool around your exact process: orders, stock, a client portal, an admin.',
         outcome: 'An app your team uses every day, and code that belongs to you.',
       },
+      eshop: {
+        name: 'E-commerce development',
+        situation:
+          'You need an online shop, or yours has outgrown its template, and it has to work with your stock, POS and invoicing.',
+        action: 'We build it on WooCommerce, Shopify or to measure, connected to your systems from the first order.',
+        outcome: 'A shop that sells without anyone retyping orders, and code and data that belong to you.',
+      },
       integracia: {
         name: 'System integrations',
         situation: 'Your CRM, invoicing, online shop and warehouse do not know about each other.',
@@ -220,7 +227,7 @@ export const en: Dict = {
   serviceIndex: {
     title: 'Services',
     description:
-      'Custom software, system integration, business automation, maintenance and more: what Kurogan does for small and mid-size companies.',
+      'Custom software, e-commerce, system integration, business automation, maintenance and more: what Kurogan does for small and mid-size companies.',
     intro: 'Each service starts from a problem you already have. Pick the one closest to yours.',
     all: 'All services',
     summary: 'Summary on the homepage',

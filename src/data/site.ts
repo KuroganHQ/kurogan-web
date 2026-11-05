@@ -33,6 +33,7 @@ export const services = [
   'audit',
   'refaktor',
   'platforma',
+  'eshop',
   'integracia',
   'automatizacia',
   'ai-integracia',
