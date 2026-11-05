@@ -5,6 +5,7 @@ lang: en
 translationKey: mvp-in-2-weeks
 service: platforma
 pubDate: 2026-11-04
+updatedDate: 2026-11-05
 draft: false
 ---
 
@@ -60,19 +61,19 @@ Decide before you build what result you will call a success. Otherwise you judge
 
 Security and the data you collect do not wait. We build sign-in, permissions and the handling of personal data properly from day one, even in the first version.
 
-## How it could look: an ordering portal for B2B customers
+## A real one: riwise
 
-Here is an illustrative example, not a client story. Imagine a wholesaler whose business customers order by phone, by email and in spreadsheets they send in. Staff retype every order into the internal system, and each customer has its own price list.
+[riwise.sk](https://riwise.sk) is a Slovak-speaking AI phone receptionist for service businesses. I built its first version for the founder in about 2-3 weeks. Not exactly 2, but the approach was the same. The time was fixed, one journey worked and the rest waited.
 
-**The one journey.** A signed-in customer finds a product, sees their own price, sends the order and gets a confirmation. On your side the order arrives in one place, where a person checks it.
+**The one journey.** A business connects its phone number. A caller talks to the voice agent, the agent follows the workflow the business set up and either books an appointment or creates a callback request.
 
-**Real data.** The product catalogue and the customer price lists, imported from what the wholesaler already has. Accounts for a small group of regular customers who agreed to try it.
+**Real data.** The business's own phone number and its own workflow. The agent keeps a profile for each customer who calls.
 
-**What waits.** Sending the order to the accounting system (staff copy it for the first weeks), online payment, several delivery addresses per customer, a mobile app.
+**What waited.** Full Google Calendar integration, automated phone number registration and SMS notifications, among other things. None of them is built even today. The customers have not needed them.
 
-**How you measure it.** How many of the invited customers sent at least one order through the portal, how many still phoned instead, and how many portal orders a person had to correct.
+**How you knew it worked.** The founder used that first version to prove the idea and win the first three customers.
 
-After 2 weeks the wholesaler has a portal real customers use and an answer to the question that matters: will they order this way? Everything else is a decision for the next round.
+The company is now being registered to run it properly.
 
 ## After the 2 weeks
 

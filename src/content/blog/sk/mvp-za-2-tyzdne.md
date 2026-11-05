@@ -5,6 +5,7 @@ lang: sk
 translationKey: mvp-in-2-weeks
 service: platforma
 pubDate: 2026-11-04
+updatedDate: 2026-11-05
 draft: false
 ---
 
@@ -60,19 +61,19 @@ Ešte pred vývojom si povedzte, aký výsledok budete považovať za úspech. I
 
 Bezpečnosť a dáta, ktoré zbierate, nepočkajú. Prihlásenie, oprávnenia a prácu s osobnými údajmi robíme poriadne od prvého dňa, aj v prvej verzii.
 
-## Ako by to mohlo vyzerať: objednávkový portál pre firemných zákazníkov
+## Skutočný príklad: riwise
 
-Toto je ilustračný príklad, nie príbeh konkrétneho klienta. Predstavte si veľkoobchod, ktorého firemní zákazníci objednávajú telefonicky, e-mailom a cez tabuľky, ktoré posielajú v prílohe. Zamestnanci každú objednávku prepíšu do interného systému a každý zákazník má vlastný cenník.
+[riwise.sk](https://riwise.sk) je AI telefonická recepčná, ktorá hovorí po slovensky. Je určená firmám, ktoré poskytujú služby. Jej prvú verziu som pre zakladateľa postavil asi za 2 až 3 týždne. Nie presne za 2, no princíp bol rovnaký. Čas bol pevný, fungovala jedna cesta a zvyšok počkal.
 
-**Jedna cesta.** Prihlásený zákazník nájde produkt, vidí svoju cenu, odošle objednávku a dostane potvrdenie. U vás objednávka príde na jedno miesto, kde ju skontroluje človek.
+**Jedna cesta.** Firma pripojí svoje telefónne číslo. Volajúci sa rozpráva s hlasovým agentom, ten sa riadi postupom, ktorý si firma nastavila, a buď zarezervuje termín, alebo vytvorí žiadosť o spätné zavolanie.
 
-**Skutočné dáta.** Katalóg produktov a cenníky zákazníkov, naimportované z toho, čo veľkoobchod už má. Účty pre menšiu skupinu stálych zákazníkov, ktorí súhlasili, že portál vyskúšajú.
+**Skutočné dáta.** Vlastné telefónne číslo firmy a jej vlastný postup. Agent si o každom zákazníkovi, ktorý zavolá, vedie profil.
 
-**Čo počká.** Odoslanie objednávky do účtovníctva (prvé týždne ju prepíše zamestnanec), platba online, viac doručovacích adries na zákazníka, mobilná aplikácia.
+**Čo počkalo.** Okrem iného plné prepojenie s Google Kalendárom, automatická registrácia telefónnych čísel a SMS notifikácie. Dodnes nie je hotové ani jedno z toho. Zákazníci ich nepotrebovali.
 
-**Ako to zmeriate.** Koľko pozvaných zákazníkov poslalo cez portál aspoň jednu objednávku, koľkí aj tak zavolali a koľko objednávok z portálu musel niekto opraviť.
+**Ako bolo vidieť, že to funguje.** S touto prvou verziou sa nápad overil a riwise získala prvých troch zákazníkov.
 
-Po 2 týždňoch má veľkoobchod portál, ktorý používajú skutoční zákazníci, a odpoveď na otázku, na ktorej záleží: budú takto objednávať? Všetko ostatné je rozhodnutie na ďalšie kolo.
+Firma sa teraz zakladá, aby mohla riwise riadne prevádzkovať.
 
 ## Čo príde po 2 týždňoch
 
