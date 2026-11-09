@@ -11,9 +11,9 @@ export const sk = {
     accessibility: '/sk/vyhlasenie-o-pristupnosti/',
   },
   meta: {
-    title: 'Kurogan | Softvér na mieru, opravy do pár hodín',
+    title: 'Kurogan | Opravy a nové funkcie pre existujúci softvér',
     description:
-      'Kurogan opravuje, prepája a stavia firemné systémy. Reakcia na chybu do 30 minút nonstop, väčšina funkcií do 2 dní, prvá verzia produktu do 2 týždňov.',
+      'Prevezmeme váš existujúci softvér na akejkoľvek technológii, opravíme chyby a pridáme funkcie bez prepisu od nuly. Reakcia na chybu do 30 minút nonstop.',
   },
   ui: {
     skip: 'Preskočiť na obsah',
@@ -151,10 +151,16 @@ export const sk = {
         action: 'Prejdeme kód, infraštruktúru, prístupy a procesy.',
         outcome: 'Zoznam rizík zoradený podľa dopadu, odhad nákladov na opravu a plán, čo riešiť najprv.',
       },
+      prevzatie: {
+        name: 'Prevzatie softvéru',
+        situation: 'Vývojár alebo dodávateľ, ktorý systém robil, skončil, a nikto iný ho nepozná.',
+        action: 'Prejdeme kód na akejkoľvek technológii, prevezmeme prístupy a nasadzovanie a dopíšeme, čo chýba.',
+        outcome: 'Systém, ktorý beží ďalej a dá sa znova meniť, bez prepisu od nuly.',
+      },
       refaktor: {
         name: 'Refaktor a modernizácia',
         situation: 'Starý systém funguje, ale každá zmena trvá týždne a niečo rozbije.',
-        action: 'Postupne ho prepíšeme a pokryjeme testami, bez zastavenia prevádzky.',
+        action: 'Pokryjeme ho testami a meníme po častiach, bez prepisu od nuly a bez zastavenia prevádzky.',
         outcome: 'Systém, do ktorého sa dá znova bezpečne siahnuť.',
       },
       platforma: {
@@ -206,7 +212,7 @@ export const sk = {
   serviceIndex: {
     title: 'Služby',
     description:
-      'Softvér na mieru, tvorba e-shopov, prepojenie systémov, automatizácia procesov, správa a podpora a ďalšie: čo Kurogan robí pre malé a stredné firmy.',
+      'Správa a prevzatie existujúceho softvéru, modernizácia bez prepisu, prepojenie systémov, automatizácia a ďalšie: čo Kurogan robí pre malé a stredné firmy.',
     intro: 'Každá služba začína problémom, ktorý už máte. Vyberte ten, ktorý sa najviac podobá vášmu.',
     all: 'Všetky služby',
     summary: 'Zhrnutie na hlavnej stránke',

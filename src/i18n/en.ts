@@ -13,9 +13,9 @@ export const en: Dict = {
     accessibility: '/accessibility/',
   },
   meta: {
-    title: 'Kurogan | Custom software development, fixes within hours',
+    title: 'Kurogan | Fixes and new features for your existing software',
     description:
-      'Kurogan fixes, connects and builds business systems. Bug response within 30 minutes, 24/7, most features in 2 days, a first usable product in 2 weeks.',
+      'We take over your existing software on any stack, fix bugs and add features without a rewrite from scratch. Bug response within 30 minutes, 24/7.',
   },
   ui: {
     skip: 'Skip to content',
@@ -172,10 +172,17 @@ export const en: Dict = {
         outcome:
           'A list of risks ranked by impact, an estimate of what fixing them costs and a plan for what to tackle first.',
       },
+      prevzatie: {
+        name: 'Software takeover',
+        situation: 'The developer or vendor who built the system is gone, and nobody else knows it.',
+        action: 'We go through the code on any stack, take over access and deployment, and fill in what is missing.',
+        outcome: 'A system that keeps running and can change again, without a rewrite from scratch.',
+      },
       refaktor: {
         name: 'Refactoring and modernisation',
         situation: 'The old system works, but every change takes weeks and breaks something.',
-        action: 'We rewrite it step by step and cover it with tests, without stopping operations.',
+        action:
+          'We cover it with tests and change it piece by piece, without a rewrite from scratch and without downtime.',
         outcome: 'A system you can safely change again.',
       },
       platforma: {
@@ -227,7 +234,7 @@ export const en: Dict = {
   serviceIndex: {
     title: 'Services',
     description:
-      'Custom software, e-commerce, system integration, business automation, maintenance and more: what Kurogan does for small and mid-size companies.',
+      'Software maintenance and takeover, modernisation without a rewrite, system integration, automation and more: what Kurogan does for small and mid-size companies.',
     intro: 'Each service starts from a problem you already have. Pick the one closest to yours.',
     all: 'All services',
     summary: 'Summary on the homepage',
