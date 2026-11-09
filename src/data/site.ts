@@ -31,6 +31,7 @@ export const site = {
 
 export const services = [
   'audit',
+  'prevzatie',
   'refaktor',
   'platforma',
   'eshop',
