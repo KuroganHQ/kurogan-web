@@ -8,7 +8,7 @@ h1: 'Prevzatie softvéru od iného dodávateľa'
 intro: 'Vývojár odišiel alebo dodávateľ skončil a systém ostal bez pána. Prevezmeme ho na akejkoľvek technológii, bez prepisu od nuly, a potom ho opravujeme a rozvíjame ďalej.'
 faq:
   - q: 'Prevezmete systém na akejkoľvek technológii?'
-    a: 'Áno. PHP, .NET, Java, Python, JavaScript, WordPress aj staršie veci, ktoré už nikto nechce otvoriť. Pri analýze cudzieho kódu nám pomáha AI, takže sa v neznámom systéme zorientujeme za dni, nie za mesiace.'
+    a: 'Áno. PHP, .NET, Java, Python, JavaScript, WordPress aj staršie veci, ktoré už nikto nechce otvoriť. Pri analýze cudzieho kódu nám pomáha AI, takže nás neznáma technológia nezastaví.'
   - q: 'Nemáme dokumentáciu. Dá sa systém aj tak prevziať?'
     a: 'Áno, to je bežný stav. Dokumentáciu spíšeme počas auditu z kódu, dát a toho, ako systém používate. Na dôležité časti napíšeme testy, ktoré zachytia, čo systém robí dnes.'
   - q: 'Čo ak nemáme zdrojový kód ani prístupy?'
@@ -35,7 +35,7 @@ Systém, ktorému nikto nerozumie, sa radšej nemení. Firma ho obchádza tabuľ
 Systém nezahodíme. Prevezmeme ho taký, aký je, a urobíme ho znova meniteľným.
 
 1. **30 min hovor zdarma.** Popíšete systém a čo s ním je. Povieme, či ho vieme prevziať a čo budeme potrebovať.
-2. **[Audit](/sk/sluzby/audit-systemov/).** Prejdeme kód, dáta, infraštruktúru a prístupy. Pri analýze nám pomáha AI, takže sa v cudzom kóde zorientujeme rýchlo, na akejkoľvek technológii.
+2. **[Audit](/sk/sluzby/audit-systemov/).** Prejdeme kód, dáta, infraštruktúru a prístupy. Pri analýze nám pomáha AI, nech je kód napísaný v čomkoľvek.
 3. **Odovzdanie.** Prenesieme kód, servery, domény a prístupy na vaše účty, rozbehneme automatické nasadzovanie a spíšeme, ako systém funguje.
 4. **Bezpečnostná sieť.** Na časti, ktoré sú pre firmu najdôležitejšie, napíšeme testy. Tak si všimneme, keď sa niečo pokazí, ešte pred zákazníkmi.
 5. **Bežná [správa a podpora](/sk/sluzby/sprava-a-podpora/).** Chyby a nové funkcie zadávate v Kumibe, našom klientskom systéme, a platia časy podľa SLA.

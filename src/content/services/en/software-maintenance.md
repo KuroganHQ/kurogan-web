@@ -43,7 +43,7 @@ We take over the running of your system: operations, monitoring, fixes and new f
 
 ## Which technology
 
-Any. PHP, .NET, Java, Python, JavaScript, WordPress, and systems that are ten years old or more. AI helps us analyse unfamiliar code, so we find our way around a new system in days, not months. If a part cannot be changed safely, we [modernise it piece by piece](/services/legacy-modernisation/), without rewriting the whole system.
+Any. PHP, .NET, Java, Python, JavaScript, WordPress, and systems that are ten years old or more. AI helps us analyse unfamiliar code, so an unfamiliar stack does not stop us. If a part cannot be changed safely, we [modernise it piece by piece](/services/legacy-modernisation/), without rewriting the whole system.
 
 ## What you get
 

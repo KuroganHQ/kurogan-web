@@ -8,7 +8,7 @@ h1: 'Software takeover from another vendor'
 intro: 'Your developer left or your vendor quit, and the system has no owner. We take it over on any stack, without a rewrite from scratch, and keep fixing and extending it.'
 faq:
   - q: 'Can you take over a system on any technology?'
-    a: 'Yes. PHP, .NET, Java, Python, JavaScript, WordPress, and older things nobody wants to open anymore. AI helps us analyse unfamiliar code, so we find our way around a new system in days, not months.'
+    a: 'Yes. PHP, .NET, Java, Python, JavaScript, WordPress, and older things nobody wants to open anymore. AI helps us analyse unfamiliar code, so an unfamiliar stack does not stop us.'
   - q: 'We have no documentation. Can you still take the system over?'
     a: 'Yes, that is the usual case. We write the documentation during the audit, from the code, the data and how you use the system. We add tests to the important parts that capture what the system does today.'
   - q: 'What if we do not have the source code or the access?'
@@ -35,7 +35,7 @@ A system nobody understands does not get changed. The company works around it wi
 We do not throw the system away. We take it over as it is and make it changeable again.
 
 1. **A free 30 min call.** You describe the system and what is wrong with it. We tell you whether we can take it over and what we will need.
-2. **An [audit](/services/code-audit/).** We go through the code, the data, the infrastructure and the access. AI helps us analyse the code, so we find our way around someone else's system fast, on any stack.
+2. **An [audit](/services/code-audit/).** We go through the code, the data, the infrastructure and the access. AI helps us read the code, whatever it is written in.
 3. **The handover.** We move the code, servers, domains and access into your accounts, set up automated deployment and write down how the system works.
 4. **A safety net.** We add tests to the parts that matter most to the business, so we notice when something breaks before your customers do.
 5. **Ongoing [maintenance and support](/services/software-maintenance/).** You report bugs and request features in Kumiba, our client system, and the SLA times apply.

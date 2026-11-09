@@ -43,7 +43,7 @@ Prevezmeme starostlivosť o váš systém: prevádzku, monitorovanie, opravy a n
 
 ## Na akej technológii
 
-Na akejkoľvek. PHP, .NET, Java, Python, JavaScript, WordPress aj systémy, ktoré majú desať a viac rokov. Pri analýze cudzieho kódu nám pomáha AI, takže sa v neznámom systéme zorientujeme za dni, nie za mesiace. Ak sa niektorá časť nedá bezpečne meniť, [modernizujeme ju po častiach](/sk/sluzby/modernizacia-systemov/), bez prepisu celého systému.
+Na akejkoľvek. PHP, .NET, Java, Python, JavaScript, WordPress aj systémy, ktoré majú desať a viac rokov. Pri analýze cudzieho kódu nám pomáha AI, takže nás neznáma technológia nezastaví. Ak sa niektorá časť nedá bezpečne meniť, [modernizujeme ju po častiach](/sk/sluzby/modernizacia-systemov/), bez prepisu celého systému.
 
 ## Čo dostanete
 
