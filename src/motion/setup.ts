@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import { ease, onScroll, setTransition } from '../engine';
 import { startCal } from './cal';
 import { startClock } from './clock';
+import { startCalculator } from './calculator';
 import { buttonFill } from './fill';
 import { startGauge } from './gauge';
 import { startMenu, closeMenu } from './menu';
@@ -64,4 +65,5 @@ export function setupMotion() {
   startCal();
   startViews();
   startServices();
+  startCalculator();
 }
