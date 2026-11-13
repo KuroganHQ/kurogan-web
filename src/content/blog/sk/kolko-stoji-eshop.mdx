@@ -7,9 +7,11 @@ service: eshop
 pubDate: 2026-11-13
 ---
 
+import EshopCostCalculator from '../../../components/EshopCostCalculator.astro';
+
 Na otázku „koľko stojí e-shop“ dostanete od agentúr čísla od pár stoviek po desiatky tisíc eur. Všetky môžu byť pravdivé, pretože každé počíta niečo iné. Jedno je cena za nastavenie šablóny, iné cena vývoja, ďalšie mesačný poplatok platformy.
 
-E-shop vás stojí tri veci: jednorazovú prácu na začiatku, mesačnú prevádzku a prácu ľudí okolo neho. Cenníky ukazujú prvé dve, tretia býva najväčšia. V článku prejdeme oficiálne cenníky Shoptetu, Upgates, Shopify a WooCommerce, ukážeme, kde sa skrýva poplatok z obratu, a na príklade porovnáme, koľko e-shop stojí za tri roky. Všetky ceny sú z cenníkov výrobcov, overené 13. novembra 2026, odkazy sú pri každom čísle aj v zozname zdrojov na konci.
+E-shop vás stojí tri veci: jednorazovú prácu na začiatku, mesačnú prevádzku a prácu ľudí okolo neho. Cenníky ukazujú prvé dve, tretia býva najväčšia. V článku prejdeme oficiálne cenníky Shoptetu, Upgates, Shopify a WooCommerce, ukážeme, kde sa skrýva poplatok z obratu, na príklade porovnáme, koľko e-shop stojí za tri roky, a v kalkulačke si spočítate ten svoj. Všetky ceny sú z cenníkov výrobcov, overené 13. novembra 2026, odkazy sú pri každom čísle aj v zozname zdrojov na konci.
 
 ## Tri časti ceny
 
@@ -64,6 +66,8 @@ Dôležitý je posledný stĺpec. Shopify si berie percento z každej platby, kt
 
 Pri obrate 10 000 € mesačne zaplatenom kartou je to na balíku Basic 200 € mesačne, viac ako desaťnásobok samotného poplatku za balík.
 
+**Kde sa to láme.** Shopify Basic vyjde drahšie ako Upgates Silver (49 €), keď zákazníci zaplatia kartou viac ako 1 100 € mesačne, a drahšie ako Shoptet Business (55 €) od 1 400 €. Medzi balíkmi Shopify sa prechod z Basic na Grow oplatí od 4 700 € mesačne zaplatených kartou (pri ročnej platbe od 3 700 €) a z Grow na Advanced až od 77 500 € (pri ročnej platbe od 58 250 €).
+
 ## WooCommerce
 
 WooCommerce je doplnok pre WordPress a sám o sebe je zadarmo. E-shop beží na vašom hostingu a dáta máte u seba. Zadarmo však nie je prevádzka:
@@ -91,11 +95,25 @@ E-shop na mieru sa neoplatí len preto, že je „váš“. Ak predávate bežn�
 
 Medzi prenájmom a vývojom na mieru je aj tretia cesta: platforma plus prepojenie na mieru. E-shop beží na Shoptete alebo WooCommerce a vlastný kód rieši len to, čo platforma nevie, zvyčajne prepojenie so skladom a fakturáciou.
 
+## Čo ponuky na e-shop zvyčajne nespomenú
+
+Ponuka pokrýva dizajn, nastavenie platformy a import produktov. Najviac práce pri presune e-shopu však býva v troch veciach, ktoré v nej často chýbajú:
+
+- **Presmerovania starých adries.** Každý produkt a kategória starého e-shopu má adresu, ktorú pozná Google a na ktorú vedú odkazy. Nová platforma má adresy iné. Google pri presune odporúča trvalé presmerovanie (301) z každej starej adresy na novú podľa pripravenej mapy a ponechať ho aspoň rok ([Google: presun webu so zmenou adries](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)). Bez neho stránky, ktoré vám nosili zákazníkov z vyhľadávania, vedú na chybu 404. Pri tisícoch produktov je mapa presmerovaní samostatná práca a po spustení ju treba skontrolovať.
+- **Čistenie produktových dát.** Import zo starého e-shopu alebo od dodávateľa prinesie všetko tak, ako to je: duplicitné produkty, varianty založené ako samostatné produkty, chýbajúce EAN kódy, parametre schované v texte popisu namiesto v poliach. Nová šablóna to nenapraví, len to ukáže v novom dizajne.
+- **Obohatenie dát.** Filtre podľa veľkosti či materiálu potrebujú parametre v poliach, porovnávače tovaru a nákupné reklamy zase kódy a kategórie. Popisy skopírované od dodávateľa máte rovnaké ako desiatky iných e-shopov. Doplniť to k stovkám produktov je práca na týždne, nie nastavenie.
+
+Typický prípad z praxe: obchod so zhruba 4 000 produktmi prechádza zo staršieho e-shopu na novú platformu. Pri importe sa ukáže, že asi tretina produktov sú v skutočnosti varianty (veľkosti a farby založené ako samostatné produkty), stovky produktov nemajú EAN a materiál či rozmer sú len v texte popisu, takže filtre nemajú z čoho fungovať. Starý e-shop má v Google okolo 6 000 adries vrátane kategórií a dávno skončených akcií. Čistenie dát a mapa presmerovaní nakoniec zaberú viac času než nastavenie samotnej platformy.
+
+Pri každej ponuke sa preto opýtajte, kto pripraví presmerovania, kto vyčistí dáta a čo sa stane s parametrami, ktoré dnes nie sú v poliach.
+
 ## Čo v cenníkoch nenájdete: práca okolo e-shopu
 
 Predstavte si 20 objednávok denne a 5 minút na každú: prepísať ju do fakturácie, odpísať tovar zo skladu, skontrolovať, či sedí stav v e-shope. To je 100 minút denne, za päťdňový týždeň vyše osem hodín. Pätina úväzku, ktorú nikto nevidí na faktúre, plus chyby z prepisovania: tovar predaný dvakrát, faktúra s preklepom, vrátené peniaze.
 
-Tento náklad rastie s počtom objednávok, mesačný poplatok platformy nie. Preto sa vyplatí rátať ho pri výbere rovnako ako cenník.
+Tento náklad rastie s počtom objednávok, mesačný poplatok platformy nie. Pri 15 € za hodinu práce vrátane odvodov sú to zhruba 36 hodín a 540 € mesačne, za tri roky 19 500 €. To je viac než trojročný poplatok ktorejkoľvek platformy v tabuľke nižšie.
+
+Či sa oplatí prepojenie, ktoré túto prácu odstráni, zistíte jednoduchým výpočtom: cenu prepojenia vydeľte tým, koľko ušetrí za mesiac (ušetrené hodiny krát cena hodiny). Výsledok je počet mesiacov, za ktorý sa zaplatí. Porovnajte ho s tým, ako dlho plánujete na platforme zostať.
 
 Ako na to v praxi: e-shop Gyron na WooCommerce mal sklad a ceny v pokladni Dotypos a zamestnanci odpisovali každú objednávku ručne, zhruba 35 hodín za štvrťrok. Prepojenie na mieru trvalo týždeň vývoja a dva dni testovania a odpisovanie dnes nerobí nikto ([prípadová štúdia Gyron](/sk/pripadove-studie/gyron-prepojenie-dotypos-woocommerce/)). Ako prepojiť e-shop s Money S3, Pohodou alebo SuperFaktúrou, popisujeme v [samostatnom návode](/sk/blog/prepojenie-woocommerce-money-s3-pohoda-superfaktura/).
 
@@ -114,12 +132,19 @@ Shoptet a Upgates sú uvedené bez DPH. Pri ročnej platbe sú všetky tri lacne
 
 Zo samotnej tabuľky však nevyberajte. Ak na Upgates alebo Shoptete budete každý týždeň osem hodín prepisovať objednávky, ten rozdiel v poplatkoch zaplatíte inde.
 
+## Spočítajte si svoj e-shop
+
+Zadajte svoje čísla. Kalkulačka vyberie najmenší balík Shoptetu a Upgates, do ktorého sa zmestia vaše produkty, a najlacnejší balík Shopify pre váš obrat kartou. Ručnú prácu ráta zvlášť, pretože ju platíte pri každej platforme rovnako, kým ju niečo neodstráni.
+
+<EshopCostCalculator lang="sk" />
+
 ## Ako sa rozhodnúť
 
-1. **Spočítajte objednávky a ručnú prácu.** Koľko objednávok denne a koľko minút práce na každú mimo e-shopu.
+1. **Spočítajte objednávky a ručnú prácu.** Koľko objednávok denne a koľko minút práce na každú mimo e-shopu. Dosaďte ich do kalkulačky vyššie.
 2. **Zistite, ako zákazníci platia.** Pri Shopify rozhoduje podiel platieb kartou.
-3. **Spíšte, čo musí e-shop robiť navyše.** B2B ceny, viac skladov, prepojenie s účtovníctvom. Pri každej veci si overte, či ju platforma vie, či na ňu existuje doplnok, alebo či ju budete obchádzať ručne.
-4. **Porovnajte tri roky, nie prvý mesiac.** Poplatky, doplnky, percentá z obratu aj hodiny ľudí.
+3. **Pri presune sa pýtajte na dáta.** Kto pripraví presmerovania a kto vyčistí a doplní produktové dáta.
+4. **Spíšte, čo musí e-shop robiť navyše.** B2B ceny, viac skladov, prepojenie s účtovníctvom. Pri každej veci si overte, či ju platforma vie, či na ňu existuje doplnok, alebo či ju budete obchádzať ručne.
+5. **Porovnajte tri roky, nie prvý mesiac.** Poplatky, doplnky, percentá z obratu aj hodiny ľudí.
 
 Ak vám po tomto vychádza Shoptet alebo Upgates bez úprav, nepotrebujete nás. Ak vám vychádza platforma s prepojením alebo e-shop na mieru, popíšte nám, ako predávate. Počas bezplatného 30-minútového hovoru vám povieme, ktorou cestou ísť, a pred začiatkom prác dostanete plán a cenu. Viac o tom, ako staviame e-shopy: [Tvorba e-shopu na mieru](/sk/sluzby/tvorba-eshopu/).
 
@@ -127,6 +152,7 @@ Ak vám po tomto vychádza Shoptet alebo Upgates bez úprav, nepotrebujete nás.
 
 Cenníky a dokumentácia výrobcov, overené 13. novembra 2026. Cenníky sa menia, pred rozhodnutím si overte aktuálny stav.
 
+- Google: [presun webu so zmenou adries](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
 - Shoptet: [cenník](https://www.shoptet.sk/cennik/), [doplnky](https://doplnky.shoptet.sk/)
 - Upgates: [cenník](https://www.upgates.sk/cennik/)
 - Shopify: [cenník](https://www.shopify.com/sk/pricing), [poplatky pri inej platobnej bráne](https://help.shopify.com/en/manual/your-account/manage-billing/billing-charges/types-of-charges/third-party-charges/third-party-transaction-fees), [krajiny so Shopify Payments](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries)

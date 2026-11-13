@@ -1063,6 +1063,84 @@ a.row:focus-visible .row__slide {
 .prose strong {
   font-weight: 700;
 }
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--text-ui);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.prose th,
+.prose td {
+  padding: 0.6rem 1rem 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.prose thead th {
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom-color: var(--ink);
+}
+
+/* Calculator inside a post */
+.calc {
+  margin-block: 2.2em;
+  padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  border-top: 2px solid var(--color-zerava);
+}
+.calc__title {
+  font-size: var(--text-m);
+  font-weight: 700;
+}
+.calc__form {
+  display: grid;
+  gap: 1.25rem var(--spacing-gutter);
+  margin-top: 1.25rem;
+}
+@media (min-width: 640px) {
+  .calc__form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.calc .field input {
+  font-variant-numeric: tabular-nums;
+}
+.prose .calc__table {
+  display: table;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+.calc__table td,
+.calc__table thead th:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+.prose .calc__table td,
+.prose .calc__table th {
+  padding-right: 0;
+  padding-left: 0.75rem;
+}
+.prose .calc__table th:first-child {
+  padding-left: 0;
+}
+.calc__manual th,
+.calc__manual td {
+  font-weight: 700;
+  border-bottom: 0;
+}
+.calc__hours {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+}
+.calc__note {
+  margin-top: 1rem;
+  font-size: var(--text-ui);
+  color: var(--muted);
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -1,0 +1,100 @@
+---
+import type { Lang } from '../i18n';
+import { eshopCost, type CostInput } from '../lib/eshop-cost';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const copy = {
+  sk: {
+    title: 'Kalkulačka: koľko vás e-shop stojí za 3 roky',
+    products: 'Počet produktov',
+    cardTurnover: 'Obrat zaplatený kartou za mesiac (€)',
+    ordersPerDay: 'Objednávok za pracovný deň',
+    minutesPerOrder: 'Minút ručnej práce na objednávku',
+    hourlyCost: 'Cena hodiny práce (€)',
+    platform: 'Platforma a balík',
+    monthly: 'Mesačne',
+    threeYears: 'Za 3 roky',
+    from: 'od',
+    manual: 'Ručná práca okolo objednávok',
+    hours: 'h mesačne',
+    note: 'Poplatky platforiem pri mesačnej platbe, Shoptet a Upgates bez DPH. Shopify vrátane percenta z platieb kartou cez inú bránu než Shopify Payments, ktoré na Slovensku nefunguje. Bez poplatkov platobnej brány, doplnkov a dizajnu. Ceny overené 13. 11. 2026.',
+  },
+  en: {
+    title: 'Calculator: what your store costs over 3 years',
+    products: 'Number of products',
+    cardTurnover: 'Turnover paid by card per month (€)',
+    ordersPerDay: 'Orders per working day',
+    minutesPerOrder: 'Minutes of manual work per order',
+    hourlyCost: 'Cost of an hour of work (€)',
+    platform: 'Platform and plan',
+    monthly: 'Monthly',
+    threeYears: 'Over 3 years',
+    from: 'from',
+    manual: 'Manual work around orders',
+    hours: 'h a month',
+    note: 'Platform fees on monthly billing, Shoptet and Upgates excluding VAT. Shopify includes its share of card payments made through a gateway other than Shopify Payments, which is not available in Slovakia. Gateway fees, add-ons and design not included. Prices checked on 13 Nov 2026.',
+  },
+}[lang];
+
+const names = { shoptet: 'Shoptet', upgates: 'Upgates', shopify: 'Shopify' };
+const defaults: CostInput = { products: 800, cardTurnover: 10_000, ordersPerDay: 20, minutesPerOrder: 5, hourlyCost: 15 };
+const fields = Object.keys(defaults) as (keyof CostInput)[];
+const { platforms, manual } = eshopCost(defaults);
+const money = new Intl.NumberFormat(lang === 'sk' ? 'sk-SK' : 'en-IE', {
+  style: 'currency',
+  currency: 'EUR',
+  maximumFractionDigits: 0,
+});
+const plan = (r: (typeof platforms)[number]) => `${names[r.platform]} ${r.from ? `${copy.from} ` : ''}${r.plan}`;
+---
+
+<section class="calc" data-tone="base" data-calc data-lang={lang} data-from={copy.from} aria-labelledby={`calc-${lang}`}>
+  <h3 id={`calc-${lang}`} class="calc__title">{copy.title}</h3>
+  <form class="calc__form">
+    {
+      fields.map((f) => (
+        <div class="field">
+          <label for={`calc-${f}-${lang}`} class="label text-muted">
+            {copy[f]}
+          </label>
+          <input id={`calc-${f}-${lang}`} name={f} type="number" inputmode="numeric" min="0" step="any" value={defaults[f]} />
+        </div>
+      ))
+    }
+  </form>
+  <table class="calc__table">
+    <thead>
+      <tr>
+        <th scope="col">{copy.platform}</th>
+        <th scope="col">{copy.monthly}</th>
+        <th scope="col">{copy.threeYears}</th>
+      </tr>
+    </thead>
+    <tbody data-rows>
+      {
+        platforms.map((r) => (
+          <tr data-row={r.platform} data-name={names[r.platform]}>
+            <th scope="row" data-cell="plan">{plan(r)}</th>
+            <td data-cell="monthly">{money.format(r.monthly)}</td>
+            <td data-cell="threeYears">{money.format(r.threeYears)}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+    <tbody>
+      <tr class="calc__manual">
+        <th scope="row">
+          {copy.manual}
+          <span class="calc__hours"><span data-cell="hours">{Math.round(manual.hoursPerMonth)}</span> {copy.hours}</span>
+        </th>
+        <td data-cell="manualMonthly">{money.format(manual.monthly)}</td>
+        <td data-cell="manualThreeYears">{money.format(manual.threeYears)}</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="calc__note">{copy.note}</p>
+</section>
