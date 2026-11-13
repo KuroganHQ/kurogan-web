@@ -1085,7 +1085,6 @@ a.row:focus-visible .row__slide {
   border-bottom-color: var(--ink);
 }
 
-/* Calculator inside a post */
 .calc {
   margin-block: 2.2em;
   padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
