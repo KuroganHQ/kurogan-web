@@ -13,7 +13,7 @@ export const en: Dict = {
     accessibility: '/accessibility/',
   },
   meta: {
-    title: 'Kurogan | Fixes and new features for your existing software',
+    title: 'Kurogan | Software maintenance, bug fixing and new features',
     description:
       'We take over your existing software on any stack, fix bugs and add features without a rewrite from scratch. Bug response within 30 minutes, 24/7.',
   },
