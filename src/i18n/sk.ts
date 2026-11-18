@@ -11,7 +11,7 @@ export const sk = {
     accessibility: '/sk/vyhlasenie-o-pristupnosti/',
   },
   meta: {
-    title: 'Kurogan | Opravy a nové funkcie pre existujúci softvér',
+    title: 'Kurogan | Údržba softvéru, opravy chýb a nové funkcie',
     description:
       'Prevezmeme váš existujúci softvér na akejkoľvek technológii, opravíme chyby a pridáme funkcie bez prepisu od nuly. Reakcia na chybu do 30 minút nonstop.',
   },

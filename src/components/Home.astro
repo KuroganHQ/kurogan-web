@@ -1,4 +1,6 @@
 ---
+import { Picture } from 'astro:assets';
+import founderPhoto from '../assets/matej-cerny.jpg';
 import { services, site } from '../data/site';
 import { ids, routeAlternates, t, type Lang } from '../i18n';
 import { getServicePages, getStudies, servicePageHref, studyHref } from '../lib/content';
@@ -201,7 +203,7 @@ const faqLd = {
         <div class="founder__photo">
           {
             site.founder.photo ? (
-              <img src={site.founder.photo} alt={d.founder.photo} width="750" height="1000" loading="lazy" decoding="async" />
+              <Picture src={founderPhoto} alt={d.founder.photo} formats={['avif', 'webp']} widths={[375, 750]} sizes="(min-width: 768px) 25vw, 16rem" loading="lazy" decoding="async" />
             ) : (
               <Placeholder label={d.founder.photo} />
             )
@@ -415,6 +417,9 @@ const faqLd = {
     place-items: center;
     aspect-ratio: 3 / 4;
     background: color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+  .founder__photo picture {
+    display: contents;
   }
   .founder__photo img {
     width: 100%;
