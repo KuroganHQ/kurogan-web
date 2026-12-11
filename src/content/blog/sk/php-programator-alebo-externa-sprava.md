@@ -26,7 +26,7 @@ V druhom modelovom režime na tej istej administrácii denne meníte pravidlá e
 | Ako vzniká zadanie | Zadáte samostatnú úlohu a poviete, ako overíte výsledok. | Zadanie a poradie prác sa menia podľa spätnej väzby. |
 | Čo si dohodnete | Rozsah správy a podmienky reakcie a opravy. | Vyhradenú kapacitu a účasť na rozhodnutiach tímu. |
 
-Vývojár v tíme nemusí byť zamestnanec. Matej Černý pracuje v tomto režime aj ako externý člen tímu na B2B faktúru cez Cerny Systems s.r.o. Dohadujete si jeho kapacitu na vývoj, nie lehoty prevádzkovej podpory. Ak režimy spojíte, určte, kto prijíma hlásenia, kto nasadzuje opravy a kto rozhodne, či má chyba prednosť pred plánovaným vývojom.
+Vývojár v tíme nemusí byť zamestnanec. Jednou z možností je B2B spolupráca s Matejom Černým ako externým členom tímu na faktúru cez Cerny Systems s.r.o. Pri takomto režime si dohodnete kapacitu na vývoj, nie lehoty prevádzkovej podpory. Ak režimy spojíte, určte, kto prijíma hlásenia, kto nasadzuje opravy a kto rozhodne, či má chyba prednosť pred plánovaným vývojom.
 
 ## Checklist pred rozhodnutím
 
@@ -46,4 +46,4 @@ Nehľadajte hranicu v počte úloh. Ak vás trápi najmä to, že chyby nemá kt
 2. **Prevzatie do správy.** Pri [prevzatí softvéru](/sk/sluzby/prevzatie-softveru/) si odovzdáme kód, prístupy a postup nasadzovania. Dohodneme rozsah podpory a podmienky služby (SLA).
 3. **Požiadavky v Kumibe.** V klientskom systéme zadáte chybu alebo zmenu a vidíte, čo je nové, na čom sa pracuje a čo je už nasadené.
 
-Pri [správe a podpore softvéru](/sk/sluzby/sprava-a-podpora/) opravujeme kritické chyby v produkcii do pár hodín podľa dohodnutého SLA. Pri systémoch, ktoré poznáme a máme v správe, dodávame menšie zmeny do dvoch dní. Doplnenie stĺpca môže byť menšia zmena; celé nové rozhranie pre sklad nie. Na neznámy systém, ktorý sme ešte neprevzali, sa tieto lehoty nevzťahujú.
+Pri [správe a podpore softvéru](/sk/sluzby/sprava-a-podpora/) opravujeme kritické chyby v produkcii do pár hodín podľa dohodnutého SLA. Pri systémoch, ktoré poznáme a máme v správe, dodávame väčšinu nových funkcií do dvoch dní. Väčšiu funkciu, napríklad nové rozhranie pre sklad, rozdelíme: do dvoch dní dodáme prvú použiteľnú časť, nie celé rozhranie. Na neznámy systém, ktorý sme ešte neprevzali, sa tieto lehoty nevzťahujú.

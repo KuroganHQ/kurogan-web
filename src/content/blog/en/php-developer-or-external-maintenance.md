@@ -26,7 +26,7 @@ In a second example using the same admin system, the team changes shipping rules
 | How work is defined | Describe a standalone task and how you will check the result. | Refine the requirements and order of work as feedback comes in. |
 | What you agree on | Maintenance scope and response and repair terms. | Dedicated development time and participation in team decisions. |
 
-A developer on the team does not have to be an employee. Matej Černý also works as a contractor embedded in a team under a B2B agreement through Cerny Systems s.r.o. You agree on development time, not operational support deadlines. If you combine the two arrangements, decide who takes incident reports, who deploys fixes, and who decides whether a bug takes priority over planned work.
+A developer on the team does not have to be an employee. One option is a B2B agreement with Matej Černý to join the team as a contractor, invoiced through Cerny Systems s.r.o. Under that arrangement, you agree on development time, not operational support deadlines. If you combine the two arrangements, decide who takes incident reports, who deploys fixes, and who decides whether a bug takes priority over planned work.
 
 ## Checklist before you decide
 
@@ -46,4 +46,4 @@ Do not set a cutoff based on the number of tasks. If the main problem is that no
 2. **Handover.** During [software takeover](/services/software-takeover/), we take over the code, access and deployment process. We agree on the scope of support and the service-level agreement (SLA).
 3. **Requests in Kumiba.** In our client portal, you can report a bug or request a change and see what is new, what is in progress and what has shipped.
 
-Under our [software maintenance and support service](/services/software-maintenance/), we fix critical production bugs within a few hours under the agreed SLA. For systems we know and maintain, we deliver small changes within two days. Adding a column can be a small change; a whole new warehouse interface is not. These timelines do not apply to a system we do not yet know or maintain.
+Under our [software maintenance and support service](/services/software-maintenance/), we fix critical production bugs within a few hours under the agreed SLA. For systems we know and maintain, we deliver most new features within two days. We split larger features, such as a new warehouse interface, into parts and deliver the first usable part within two days, not the entire interface. These timelines do not apply to a system we do not yet know or maintain.
