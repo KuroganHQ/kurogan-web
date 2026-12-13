@@ -56,6 +56,10 @@ to stay. The other three hosts are Worker custom domains.
 Asset routing can't match on host, so the Worker runs before every request except `/_astro/*` and `/fonts/*`
 and hands the rest to the assets. `public/_headers`, the 404 page and trailing-slash redirects apply as on Pages.
 
+`.github/workflows/deploy.yml` deploys production on every push to `main` and uploads the preview on every
+pull request from this repository. It needs the Actions secret `CLOUDFLARE_API_TOKEN` (a token that can edit
+Workers). The commands below do the same by hand.
+
 Production on `kurogan.com`:
 
 ```sh
