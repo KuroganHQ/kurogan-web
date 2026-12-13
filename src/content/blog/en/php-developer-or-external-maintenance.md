@@ -5,7 +5,6 @@ lang: en
 translationKey: php-developer-or-maintenance
 service: podpora
 pubDate: 2026-12-11
-draft: true
 ---
 
 If your PHP system is running and you mainly need bug fixes and small changes, external maintenance may be enough. If a developer needs to work with your product team every day to decide what to change and in what order, make dedicated development time available within the team. Decide based on the work, not the type of contract.

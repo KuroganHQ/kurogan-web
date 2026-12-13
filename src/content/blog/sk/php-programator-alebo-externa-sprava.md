@@ -5,7 +5,6 @@ lang: sk
 translationKey: php-developer-or-maintenance
 service: podpora
 pubDate: 2026-12-11
-draft: true
 ---
 
 Ak váš PHP systém beží a potrebujete riešiť chyby a zadávať menšie zmeny, môže vám stačiť externá správa. Ak má programátor denne s produktovým tímom rozhodovať, čo sa má zmeniť a v akom poradí, vyhraďte mu kapacitu priamo v tíme. Rozhoduje práca, ktorú potrebujete pokryť, nie forma zmluvy.
