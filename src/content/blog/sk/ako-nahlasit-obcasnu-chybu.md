@@ -5,7 +5,6 @@ lang: sk
 translationKey: report-intermittent-bug
 service: podpora
 pubDate: 2026-12-14
-draft: true
 ---
 
 Do hlásenia chyby napíšte, kde nastala, čo ste urobili, čo ste čakali a čo sa stalo namiesto toho. Ak sa neobjaví zakaždým, uveďte čas výskytu s časovým pásmom a čo chyba blokuje. Správca môže podľa času a prostredia hľadať súvisiacu udalosť. Interné logy mu posielať nemusíte.
