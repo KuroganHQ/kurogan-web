@@ -5,7 +5,6 @@ lang: en
 translationKey: report-intermittent-bug
 service: podpora
 pubDate: 2026-12-14
-draft: true
 ---
 
 Tell the developer where the bug happened, what you did, what you expected, and what happened instead. If it only happens sometimes, include when it happened, with the time zone, and what it blocks. Your maintenance provider can use the time and environment to look for a matching error event. You don't need to send internal logs.
