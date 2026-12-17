@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vite-plus/test';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 import worker, { type Env } from './worker';
 
 type Sent = Parameters<Env['EMAIL']['send']>[0];
@@ -173,5 +173,90 @@ describe('hosts', () => {
     expect(res.status).toBe(301);
     expect(res.headers.get('Location')).toBe('/sk/blog/');
     expect(res.headers.get('X-Content-Type-Options')).toBe('nosniff');
+  });
+});
+
+describe('markdown for AI agents', () => {
+  const edge = (reply: () => Response | Promise<Response>) => {
+    const calls: Request[] = [];
+    vi.stubGlobal('fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
+      calls.push(new Request(input, init));
+      return reply();
+    });
+    return calls;
+  };
+  const markdown = () => new Response('# Kurogan', { headers: { 'Content-Type': 'text/markdown' } });
+  const go = (url: string, headers: Record<string, string> = {}, method = 'GET') =>
+    worker.fetch(new Request(url, { method, headers }), fakeEnv().env);
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('serves .md mirrors, llms.txt and the markdown sitemap from the crawlprint edge', async () => {
+    const calls = edge(markdown);
+    for (const path of ['/sk/blog/x.md?a=1', '/llms.txt', '/sitemap-md.xml']) {
+      const res = await go('https://kurogan.com' + path);
+      expect(await res.text()).toBe('# Kurogan');
+    }
+    expect(calls.map((c) => c.url)).toEqual([
+      'https://crawlprint.opulon.org/sk/blog/x.md?a=1',
+      'https://crawlprint.opulon.org/llms.txt',
+      'https://crawlprint.opulon.org/sitemap-md.xml',
+    ]);
+  });
+
+  it('names kurogan.com as the site and drops host headers the client sent', async () => {
+    const calls = edge(markdown);
+    await go('https://kurogan.com/llms.txt', { 'X-Crawlprint-Host': 'opulon.org', 'X-Forwarded-Host': 'opulon.org' });
+    expect(calls[0].headers.get('X-Crawlprint-Host')).toBe('kurogan.com');
+    expect(calls[0].headers.get('X-Forwarded-Host')).toBeNull();
+  });
+
+  it('serves a page as markdown to an AI assistant or a client that asks for markdown', async () => {
+    const calls = edge(markdown);
+    const asking: Record<string, string>[] = [
+      { 'User-Agent': 'Mozilla/5.0 (compatible; ChatGPT-User/1.0)' },
+      { Accept: 'text/markdown' },
+    ];
+    for (const headers of asking) {
+      const res = await go('https://kurogan.com/sk/', headers);
+      expect(await res.text()).toBe('# Kurogan');
+    }
+    expect(calls).toHaveLength(2);
+    expect(calls[0].headers.get('User-Agent')).toContain('ChatGPT-User');
+  });
+
+  it('serves browsers, classic crawlers and non-page files from the assets without calling the edge', async () => {
+    const calls = edge(markdown);
+    const cases: [string, Record<string, string>, string?][] = [
+      ['/sk/', { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) Chrome/140.0' }],
+      ['/sk/', { 'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1)' }],
+      ['/og/sk.jpg', { 'User-Agent': 'ChatGPT-User/1.0' }],
+      ['/sk/', { Accept: 'text/markdown' }, 'POST'],
+    ];
+    for (const [path, headers, method] of cases) {
+      const res = await go('https://kurogan.com' + path, headers, method);
+      expect(await res.text()).toBe('asset ' + path);
+    }
+    expect(calls).toHaveLength(0);
+  });
+
+  it('answers the edge fetching the page for conversion with HTML instead of looping back', async () => {
+    const calls = edge(markdown);
+    const res = await go('https://kurogan.com/sk/', { 'User-Agent': 'ChatGPT-User/1.0', 'CF-Worker': 'opulon.org' });
+    expect(await res.text()).toBe('asset /sk/');
+    expect(calls).toHaveLength(0);
+  });
+
+  it('falls back to the assets when the edge fails or does not know the site', async () => {
+    const replies = [
+      () => new Response('crawlprint: hostname not configured', { status: 404 }),
+      () => new Response(null, { status: 502 }),
+      () => Promise.reject(new Error('down')),
+    ];
+    for (const reply of replies) {
+      edge(reply);
+      const res = await go('https://kurogan.com/sk/', { 'User-Agent': 'ChatGPT-User/1.0' });
+      expect(await res.text()).toBe('asset /sk/');
+    }
   });
 });

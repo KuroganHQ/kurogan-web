@@ -50,6 +50,12 @@ One Cloudflare Worker, `kurogan-web` (account "MatCer - personal"), serves `dist
 - The contact form posts same-origin to `/api/contact`, which emails each submission from `form@kurogan.com` to
   `info@kurogan.com` through the Email Service `send_email` binding.
 
+- AI agents get markdown from crawlprint, the same setup as opulon.org. `.md` page mirrors, `/llms.txt`,
+  `/sitemap-md.xml`, any page asked for with `Accept: text/markdown` and any page fetched by an AI assistant or AI
+  search bot are answered by the crawlprint edge (`crawlprint.opulon.org`, account SDG), which converts our own
+  HTML. The site is the tenant `kurogan.com` in the platform's `TENANTS` KV (`agentDelivery: assistant, search`).
+  If the edge fails or does not know the host, the request is served from the assets as usual.
+
 `kurogan.com` is attached as the route `kurogan.com/*`, which needs the zone's proxied apex record left from Pages
 to stay. The other three hosts are Worker custom domains.
 
