@@ -18,6 +18,11 @@ const REDIRECTS: Record<string, string> = {
   'www.kurogan.sk': 'https://kurogan.com/sk',
   'www.kurogan.com': 'https://kurogan.com',
 };
+const EDGE = 'https://crawlprint.opulon.org';
+const EDGE_PATHS = new Set(['/llms.txt', '/sitemap-md.xml']);
+const EDGE_HEADERS = ['user-agent', 'accept', 'accept-language', 'x-crawlprint-probe'];
+const AI_AGENT_RE =
+  /oai-searchbot|chatgpt-user|claude-searchbot|claude-user|perplexity-user|perplexitybot|meta-externalfetcher|duckassistbot/i;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Browsers submit textarea newlines as CRLF while maxlength counts them as one char.
@@ -75,12 +80,47 @@ const contact = async (request: Request, env: Env, origin: string): Promise<Resp
   }
 };
 
+const wantsMarkdown = (request: Request, pathname: string) => {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return false;
+  // Cloudflare sets CF-Worker on Worker subrequests: this is the edge fetching our HTML to convert.
+  if (request.headers.has('CF-Worker')) return false;
+  if (pathname.endsWith('.md') || EDGE_PATHS.has(pathname)) return true;
+  if (pathname.slice(pathname.lastIndexOf('/')).includes('.')) return false;
+  return (
+    /text\/markdown/i.test(request.headers.get('Accept') ?? '') ||
+    AI_AGENT_RE.test(request.headers.get('User-Agent') ?? '')
+  );
+};
+
+const markdown = async (request: Request, url: URL): Promise<Response | null> => {
+  const headers = new Headers({ 'X-Crawlprint-Host': url.hostname });
+  for (const name of EDGE_HEADERS) {
+    const value = request.headers.get(name);
+    if (value) headers.set(name, value);
+  }
+  try {
+    const res = await fetch(EDGE + url.pathname + url.search, {
+      method: request.method,
+      headers,
+      signal: AbortSignal.timeout(5000),
+    });
+    return res.ok ? res : null;
+  } catch (err) {
+    console.error('crawlprint edge failed', String(err));
+    return null;
+  }
+};
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const target = url.origin === 'http://kurogan.com' ? 'https://kurogan.com' : REDIRECTS[url.hostname];
     if (target) return Response.redirect(target + url.pathname + url.search, 301);
     if (url.pathname === '/api/contact') return contact(request, env, url.origin);
+    if (wantsMarkdown(request, url.pathname)) {
+      const md = await markdown(request, url);
+      if (md) return md;
+    }
     const res = await env.ASSETS.fetch(request);
     // Workers assets answer trailing-slash redirects with 307 and offer no setting for 301.
     return res.status === 307 ? new Response(null, { status: 301, headers: res.headers }) : res;
