@@ -24,14 +24,14 @@ Testing took two days after development. That is what happened on this project, 
 
 ## What should you see after placing, saving and cancelling the order?
 
-**Illustrative example:** Use the same matched product with a starting stock of 10 in both systems and place a test order for one unit. In this example, cancelling the order returns the unit to stock. Agree separately what a refund should do if refunds are part of the fix.
+**Illustrative example:** Track the same matched product in the POS and online store. In this example, both systems start with 10 in stock before the order, and cancelling it returns the ordered unit to stock. Agree separately what a refund should do if refunds are part of the fix.
 
-Fill in before testing: **test order ID:** ___ · **product or SKU:** ___ · **status that triggers deduction:** ___ · **where to check in the POS and store:** ___ · **agreed time for stock to sync:** ___. Do not use customer data.
+Fill in before creating the order: **product or SKU:** ___ · **status that triggers deduction:** ___ · **where to check in the POS and store:** ___ · **agreed time for stock to sync:** ___. Leave **test order ID:** ___ blank until you create the order. Do not use customer data.
 
 | Step | Expected: POS / store | Actual: order status, time checked, POS / store | Pass / fail / not verified |
 | --- | --- | --- | --- |
-| Check the product's starting stock. | 10 / 10 | ___ | ___ |
-| Move the order to the status that triggers the deduction. | 9 / 9 | ___ | ___ |
+| Read and record stock in both systems before creating the order. | 10 / 10 | ___ | ___ |
+| Create a test order for one unit and record its assigned ID. If the initial status does not trigger the deduction, move the order to the agreed status. | 9 / 9 | ___ | ___ |
 | Save the same order again. Do not create another order. | 9 / 9 | ___ | ___ |
 | Cancel the same order. | 10 / 10 | ___ | ___ |
 

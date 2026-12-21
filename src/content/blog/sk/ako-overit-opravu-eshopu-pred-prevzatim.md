@@ -8,11 +8,11 @@ pubDate: 2026-12-21
 draft: true
 ---
 
-Opravu e-shopu prevezmite až vtedy, keď v bezpečnom teste zopakujete pôvodný problém a všetky dohodnuté povinné kontroly dopadnú podľa očakávania. Pri oprave skladu nestačí, že objednávka prešla. Skontrolujte, či sa správny tovar odpísal raz, ďalšie uloženie nič nezmenilo a storno vrátilo kus do skladu, ak to tak máte dohodnuté.
+V bezpečnom teste zopakujte kroky, pri ktorých sa chyba prejavovala. Opravu e-shopu prevezmite, len ak sa chyba nevráti a všetky dohodnuté povinné kontroly dopadnú podľa očakávania. Pri oprave skladu nestačí, že objednávka prešla. Skontrolujte, či sa správny tovar odpísal raz, ďalšie uloženie nič nezmenilo a storno vrátilo kus do skladu, ak to tak máte dohodnuté.
 
 ## Čo si dohodnúť skôr, než otvoríte testovaciu objednávku?
 
-1. **Ktorý problém zopakujete?** Ak sa sklad pred opravou znížil druhý raz pri uložení tej istej objednávky, zopakujte práve toto uloženie.
+1. **Ktoré kroky zopakujete?** Ak sa sklad pred opravou znížil druhý raz pri uložení tej istej objednávky, zopakujte práve toto uloženie a overte, že sklad už druhý raz neklesne.
 2. **Kedy a čo sa má zmeniť?** Zapíšte stav objednávky, ktorý spúšťa odpis, a dohodnite sa, čo má so skladom urobiť storno. Určte, kde v pokladni a e-shope uvidíte výsledok a dokedy sa má zmena prejaviť v oboch systémoch. Ak si nie ste istí, odkiaľ skladový údaj prichádza, pomôže [sprievodca prepojením e-shopu so skladom](/sk/blog/prepojenie-woocommerce-money-s3-pohoda-superfaktura/).
 3. **Kde sa dá testovať bez zásahu do prevádzky?** Vypýtajte si od dodávateľa testovacie prostredie a testovacie údaje. Overte, že skúška nezmení skutočný sklad, nevykoná platbu, nespustí expedíciu ani neodošle správu zákazníkovi. Krok, ktorý neviete spraviť bezpečne, označte ako **neoverený**.
 
@@ -24,14 +24,14 @@ Po vývoji nasledovali dva dni testovania. To je údaj o tomto projekte, nie odp
 
 ## Čo má majiteľ vidieť pri objednávke, opakovanom uložení a storne?
 
-**Ilustračný príklad:** Použite ten istý spárovaný produkt s východiskovým stavom 10 kusov v oboch systémoch a vytvorte testovaciu objednávku na jeden kus. V ukážke storno vracia kus do skladu. To, čo má spraviť refundácia, si dohodnite zvlášť, ak patrí do opravy.
+**Ilustračný príklad:** V pokladni aj e-shope sledujte ten istý spárovaný produkt. V ukážke má pred objednávkou 10 kusov v oboch systémoch a storno vracia objednaný kus do skladu. To, čo má spraviť refundácia, si dohodnite zvlášť, ak patrí do opravy.
 
-Pred testom doplňte: **ID testovacej objednávky:** ___ · **produkt alebo SKU:** ___ · **stav spúšťajúci odpis:** ___ · **miesto kontroly v pokladni a e-shope:** ___ · **dohodnutý čas na zosúladenie:** ___. Nepoužívajte údaje zákazníkov.
+Pred vytvorením objednávky doplňte: **produkt alebo SKU:** ___ · **stav spúšťajúci odpis:** ___ · **miesto kontroly v pokladni a e-shope:** ___ · **dohodnutý čas na zosúladenie:** ___. Pole **ID testovacej objednávky:** ___ vyplňte až po vytvorení objednávky. Nepoužívajte údaje zákazníkov.
 
 | Krok | Očakávanie: pokladňa / e-shop | Skutočnosť: stav objednávky, čas kontroly, pokladňa / e-shop | Prešlo / neprešlo / neoverené |
 | --- | --- | --- | --- |
-| Overte východiskový stav produktu. | 10 / 10 | ___ | ___ |
-| Prepnite objednávku do stavu, ktorý spúšťa odpis. | 9 / 9 | ___ | ___ |
+| Pred vytvorením objednávky odčítajte a zapíšte sklad v oboch systémoch. | 10 / 10 | ___ | ___ |
+| Vytvorte testovaciu objednávku na jeden kus a zapíšte pridelené ID. Ak prvý stav ešte nespúšťa odpis, prepnite objednávku do dohodnutého stavu. | 9 / 9 | ___ | ___ |
 | Znova uložte tú istú objednávku. Nevytvárajte ďalšiu. | 9 / 9 | ___ | ___ |
 | Stornujte tú istú objednávku. | 10 / 10 | ___ | ___ |
 
