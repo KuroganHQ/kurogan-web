@@ -5,7 +5,6 @@ lang: sk
 translationKey: verify-online-store-fix
 service: podpora
 pubDate: 2026-12-21
-draft: true
 ---
 
 V bezpečnom teste zopakujte kroky, pri ktorých sa chyba prejavovala. Opravu e-shopu prevezmite, len ak sa chyba nevráti a všetky dohodnuté povinné kontroly dopadnú podľa očakávania. Pri oprave skladu nestačí, že objednávka prešla. Skontrolujte, či sa správny tovar odpísal raz, ďalšie uloženie nič nezmenilo a storno vrátilo kus do skladu, ak to tak máte dohodnuté.

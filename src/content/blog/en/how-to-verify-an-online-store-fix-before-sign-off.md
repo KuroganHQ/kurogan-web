@@ -5,7 +5,6 @@ lang: en
 translationKey: verify-online-store-fix
 service: podpora
 pubDate: 2026-12-21
-draft: true
 ---
 
 Before signing off on an online store fix, repeat the steps that caused the original problem in a safe test environment and make sure every required check gives the agreed result. For a stock fix, placing an order is not enough. Check that the right item comes out of stock once, saving the order again changes nothing, and cancelling it puts the item back if that is what you agreed.
