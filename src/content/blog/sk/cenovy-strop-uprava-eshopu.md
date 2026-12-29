@@ -5,7 +5,6 @@ lang: sk
 translationKey: online-store-change-price-cap
 service: podpora
 pubDate: 2026-12-28
-draft: true
 ---
 
 Cenový strop si dohodnite písomne ako najvyššiu cenu za konkrétnu úpravu e-shopu. Pred objednaním si potvrďte, čo má po úprave fungovať, čo maximálna suma zahŕňa a ako sa vypočíta cena pod stropom. Ak sa má dohodnutý rozsah zmeniť, práce navyše schváľte skôr, než sa do nich dodávateľ pustí.
